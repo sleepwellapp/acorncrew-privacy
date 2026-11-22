@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <!--
   Acorn Crew : politique de confidentialité, 9 langues (en, fr, es, de, pt-BR, ja, ko, it, zh-TW : celles du jeu, ui27).
-  Date d'effet : 2026-11-09 (la précédente : 2026-11-06, qui disait encore « ni pub ni achat » ; mission fr07).
+  Date d'effet : 2026-11-21 (fr67 : le jeu se relie au profil Google Play Jeux, connexion automatique de Google, rien vers un serveur à nous ;
+  fr69, le même jour : la partie gardée aussi dans les Jeux sauvegardés de Google Play Jeux du joueur, un instantané « acorncrew », sans serveur à nous) ;
+  la précédente : 2026-11-16 (fr59 : 5 minutes d'écart entre deux pubs au lieu de 3), puis 2026-11-09 (fr07), avant elle 2026-11-06, qui disait encore « ni pub ni achat ».
   Une page statique : ni police, ni script, ni image venus d'ailleurs ; aucun traceur. Le petit script en bas choisit
   la langue (?lang=xx, sinon #xx, sinon la langue du téléphone, sinon en) ; sans script, les 9 langues s'affichent.
   Le lien « Politique de confidentialité » des réglages ouvre Balance.PrivacyUrl + "?lang=" + Loc.Lang
@@ -16,7 +18,7 @@
     (Assets/**/*Dependencies.xml) : play-services-ads 25.4.0, user-messaging-platform 4.0.0, firebase-analytics 24.0.0,
     firebase-crashlytics-ndk 21.0.1 ; aucun adaptateur de médiation (AdMob seule régie). Unity IAP 5.4.3, Play Billing 9.
   - Les pubs : docs/PUBS.md ; Core/Balance.cs (RewardedLifeFromLevel 20, RewardedLifeDailyCap 10, InterstitialFromLevel 35,
-    InterstitialEveryNLevels 3, InterstitialMinGapSeconds 180, FirstSessionAds 0, BannerEnabled false) ; Core/AdPolicy.cs.
+    InterstitialEveryNLevels 3, InterstitialMinGapSeconds 300 (180 jusqu'au 16 nov., fr59), FirstSessionAds 0, BannerEnabled false) ; Core/AdPolicy.cs.
     La régie ne naît qu'au niveau 20, à l'accueil ou sur la carte (View/Pubs.cs : avant, ni SDK, ni formulaire, ni réseau).
   - Le consentement des pubs : Ads/UmpConsentProvider.cs (UMP, TCF v2.2 ; formulaire publié dans la console AdMob, une
     fois s'il est requis ; aucune requête avant CanRequestAds ; TagForUnderAgeOfConsent = false). Le rouvrir : Réglages,
@@ -25,6 +27,8 @@
   - Les achats : docs/ACHATS.md (remove_ads, pass_<aaaa>_<mm>, lives_refill, coins_s/m/l), Iap/UnityIapStore.cs ;
     Core/Shop.cs garde une empreinte FNV-1a du jeton de commande, jamais le jeton en clair ; View/Achats.cs envoie
     coins_buy (paquet, pièces, niveau ; jamais le prix ni le reçu : Core/MeasurePlan.cs) après « oui » seulement.
+  - fr69 : la partie (le texte de save.txt) aussi dans les Jeux sauvegardés de Google Play Jeux, joueur connecté seulement :
+    View/PlayJeux.Nuage.cs, Core/CloudSave.cs, Plugins/Android/AcornJeux/AcornJeuxNuage.java ; de l'appareil à Google, aucun serveur à nous.
   - Sauvegarde locale, sans compte ni serveur : View/Saves.cs, Core/Save.cs ; allowBackup="true"
     (Assets/Plugins/Android/AcornMesure.androidlib/AndroidManifest.xml).
   - Firebase Analytics + Crashlytics, Android seulement, après « oui » seulement : docs/ANALYTICS.md §2-§4, §7, §8 ;
@@ -114,13 +118,13 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== ENGLISH -->
 <section id="en" lang="en">
 <h1>Acorn Crew — Privacy Policy</h1>
-<p class="date">Effective date: November 9, 2026</p>
+<p class="date">Effective date: November 21, 2026</p>
 <p><strong>Acorn Crew</strong> (Android package <code>com.goodapps.acorncrew</code>) is a puzzle game published by GoodApps Studio (“we”). This page explains, in plain words, what the game keeps on your device, what it sends, to whom, and the choices you have.</p>
 
 <div class="short">
 <h2>In short</h2>
 <ul>
-<li><strong>No account</strong>, no sign-in. Your progress stays <strong>on your device</strong>.</li>
+<li><strong>No account to create</strong>, no password. Your progress stays <strong>on your device</strong>. If you use <strong>Google Play Games</strong>, the game links to your Play Games profile (Google signs you in by itself) and keeps a copy of your progress there; nothing is sent to a server of ours.</li>
 <li>The game shows <strong>ads served by Google AdMob</strong>: videos you choose to watch (from level 20) and, from level 35, a full-screen ad between some levels. Google’s ad service receives your IP address, how you interact with ads, technical data and your device’s <strong>advertising ID</strong>. Where the law requires it (EU, UK, Switzerland…), <strong>Google’s consent form</strong> asks you first, and you can reopen it in Settings → <strong>“Ad choices”</strong>.</li>
 <li><strong>In-app purchases</strong> (such as “No ads”) are optional and processed by <strong>Google Play</strong>. We never see your payment details.</li>
 <li>Gameplay statistics and crash reports go to Google Firebase <strong>only if you choose “Yes, happy to”</strong>. They never include your advertising ID and are never used for ads.</li>
@@ -130,14 +134,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 
 <h2>1. What stays on your device</h2>
 <p>The game saves your progress in a file in the app’s private storage: level reached, coins, boosters, stars, village, albums, outfits, lives, sound, music and vibration settings, your answer to the statistics question with the date you gave it, the ad counters (when the last ad was shown, how many videos you watched today, whether you own “No ads”), and the purchases you own, each with a short fingerprint of its order (never the order itself, never any payment information) so that nothing is credited twice. It also keeps a local log of the last few hundred game events (for example, a level won), used only on the device.</p>
-<p>We never receive this file: we have no game server. If your phone’s system backup is turned on, it may include a copy in your own Google account; we have no access to it.</p>
+<p>We never receive this file: we have no game server. If your phone’s system backup is turned on, it may include a copy in your own Google account; we have no access to it. If you use Google Play Games, the game also keeps your progress in your Google Play Games space (Saved Games, in your Google account), so you find it on another phone signed in to the same account; the most advanced progress is kept. It goes from your phone to Google directly, with no server of ours, and we have no access to it.</p>
 <p>Uninstalling the game, or clearing its data, deletes all of it. Purchases that last (“No ads”, the premium pass of the month) come back with <strong>“Restore purchases”</strong> in Settings.</p>
 
 <h2>2. Ads</h2>
 <p><strong>Who serves them:</strong> Google AdMob (the Google Mobile Ads SDK), the only ad network in the game. There are no banners.</p>
 <ul>
 <li><strong>From level 20</strong>, in the “Your lives” panel, the button <strong>“Watch a video (+1)”</strong> gives you one life for a video. It is always your choice, at most 10 a day.</li>
-<li><strong>From level 35</strong>, a full-screen ad may appear when you move on after winning a level: at most one every 3 levels won and 3 minutes apart. Never after a lost level, never during your first session, never on event levels.</li>
+<li><strong>From level 35</strong>, a full-screen ad may appear when you move on after winning a level: at most one every 3 levels won and 5 minutes apart. Never after a lost level, never during your first session, never on event levels.</li>
 <li>Before you reach level 20, the ad service is not even started: no ad data leaves your device.</li>
 </ul>
 <p><strong>What Google’s ad service collects</strong> (Google’s own list for its SDK): your <strong>IP address</strong>, which may be used to estimate your general location; <strong>interactions</strong> such as app launch, taps and video views; <strong>diagnostics</strong> such as app launch time, hangs and energy use; and <strong>identifiers</strong>: your device’s <strong>advertising ID</strong> and app set ID. This data is encrypted in transit (TLS). Google uses it to show and measure ads and to prevent fraud, under its own privacy policy.</p>
@@ -216,13 +220,13 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== FRANÇAIS -->
 <section id="fr" lang="fr">
 <h1>Acorn Crew — Politique de confidentialité</h1>
-<p class="date">Date d’effet : 9 novembre 2026</p>
+<p class="date">Date d’effet : 21 novembre 2026</p>
 <p><strong>Acorn Crew</strong> (package Android <code>com.goodapps.acorncrew</code>) est un jeu de réflexion édité par GoodApps Studio (« nous »). Cette page explique simplement ce que le jeu garde sur votre appareil, ce qu’il envoie, à qui, et ce que vous pouvez choisir.</p>
 
 <div class="short">
 <h2>L’essentiel</h2>
 <ul>
-<li><strong>Aucun compte</strong>, aucune connexion. Votre progression reste <strong>sur votre appareil</strong>.</li>
+<li><strong>Aucun compte à créer</strong>, aucun mot de passe. Votre progression reste <strong>sur votre appareil</strong>. Si vous utilisez <strong>Google Play Jeux</strong>, le jeu se relie à votre profil Play Jeux (Google vous connecte tout seul) et y garde une copie de votre partie ; rien n’est envoyé à un serveur à nous.</li>
 <li>Le jeu affiche des <strong>publicités servies par Google AdMob</strong> : des vidéos que vous choisissez de regarder (dès le niveau 20) et, dès le niveau 35, une pub plein écran entre certains niveaux. La régie de Google reçoit votre adresse IP, vos interactions avec les pubs, des données techniques et l’<strong>identifiant publicitaire</strong> de l’appareil. Là où la loi l’exige (UE, Royaume-Uni, Suisse…), le <strong>formulaire de consentement de Google</strong> vous demande d’abord votre accord, et vous le rouvrez dans les Réglages → <strong>« Choix des pubs »</strong>.</li>
 <li>Les <strong>achats intégrés</strong> (comme « Sans pub ») sont facultatifs et traités par <strong>Google Play</strong>. Nous ne voyons jamais vos données de paiement.</li>
 <li>Les statistiques de jeu et les rapports de plantage partent vers Google Firebase <strong>seulement si vous choisissez « Oui, volontiers »</strong>. Ils ne contiennent jamais votre identifiant publicitaire et ne servent jamais à la publicité.</li>
@@ -232,14 +236,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 
 <h2>1. Ce qui reste sur votre appareil</h2>
 <p>Le jeu enregistre votre progression dans un fichier de l’espace privé de l’application : niveau atteint, pièces, boosters, étoiles, village, albums, garde-robe, vies, réglages du son, de la musique et de la vibration, votre réponse à la question des statistiques avec le jour où vous l’avez donnée, les compteurs des pubs (heure de la dernière pub, vidéos regardées aujourd’hui, achat « Sans pub » ou non), et les achats que vous possédez, chacun avec une courte empreinte de sa commande (jamais la commande elle-même, jamais une donnée de paiement), pour que rien ne soit crédité deux fois. Il tient aussi un journal local des quelques centaines de derniers événements de jeu (par exemple un niveau gagné), qui ne sert que sur l’appareil.</p>
-<p>Ce fichier ne nous parvient jamais : nous n’avons pas de serveur de jeu. Si la sauvegarde système de votre téléphone est activée, elle peut en garder une copie dans votre propre compte Google ; nous n’y avons pas accès.</p>
+<p>Ce fichier ne nous parvient jamais : nous n’avons pas de serveur de jeu. Si la sauvegarde système de votre téléphone est activée, elle peut en garder une copie dans votre propre compte Google ; nous n’y avons pas accès. Si vous utilisez Google Play Jeux, le jeu garde aussi votre partie dans votre espace Google Play Jeux (les Jeux sauvegardés, dans votre compte Google), pour que vous la retrouviez sur un autre téléphone connecté au même compte ; la partie la plus avancée est gardée. Elle va de votre téléphone à Google directement, sans serveur à nous, et nous n’y avons pas accès.</p>
 <p>Désinstaller le jeu, ou effacer ses données, supprime tout. Les achats qui durent (« Sans pub », le pass premium du mois) reviennent avec <strong>« Restaurer mes achats »</strong> dans les Réglages.</p>
 
 <h2>2. La publicité</h2>
 <p><strong>Qui la sert :</strong> Google AdMob (le SDK Google Mobile Ads), seule régie du jeu. Il n’y a pas de bannière.</p>
 <ul>
 <li><strong>Dès le niveau 20</strong>, dans le panneau « Tes vies », le bouton <strong>« Une petite vidéo (+1) »</strong> donne une vie contre une vidéo. C’est toujours votre choix, 10 fois par jour au plus.</li>
-<li><strong>Dès le niveau 35</strong>, une pub plein écran peut apparaître quand vous passez à la suite après un niveau gagné : une au plus tous les 3 niveaux gagnés, à 3 minutes d’écart au moins. Jamais après un niveau perdu, jamais pendant votre première séance, jamais sur un niveau d’événement.</li>
+<li><strong>Dès le niveau 35</strong>, une pub plein écran peut apparaître quand vous passez à la suite après un niveau gagné : une au plus tous les 3 niveaux gagnés, à 5 minutes d’écart au moins. Jamais après un niveau perdu, jamais pendant votre première séance, jamais sur un niveau d’événement.</li>
 <li>Avant le niveau 20, la régie n’est même pas lancée : aucune donnée publicitaire ne quitte l’appareil.</li>
 </ul>
 <p><strong>Ce que la régie de Google collecte</strong> (la liste de Google pour son SDK) : votre <strong>adresse IP</strong>, qui peut servir à estimer votre position générale ; des <strong>interactions</strong> comme le lancement de l’appli, les taps et les vidéos vues ; des <strong>diagnostics</strong> comme le temps de lancement, les blocages et la consommation d’énergie ; des <strong>identifiants</strong> : l’<strong>identifiant publicitaire</strong> de l’appareil et l’app set ID. Ces données sont chiffrées en transit (TLS). Google s’en sert pour afficher et mesurer les pubs et pour lutter contre la fraude, selon ses propres règles de confidentialité.</p>
@@ -318,13 +322,13 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== ESPAÑOL -->
 <section id="es" lang="es">
 <h1>Acorn Crew — Política de privacidad</h1>
-<p class="date">Fecha de entrada en vigor: 9 de noviembre de 2026</p>
+<p class="date">Fecha de entrada en vigor: 21 de noviembre de 2026</p>
 <p><strong>Acorn Crew</strong> (paquete Android <code>com.goodapps.acorncrew</code>) es un juego de puzles publicado por GoodApps Studio («nosotros»). Esta página explica, con palabras sencillas, qué guarda el juego en tu dispositivo, qué envía, a quién, y qué puedes elegir.</p>
 
 <div class="short">
 <h2>En resumen</h2>
 <ul>
-<li><strong>Sin cuenta</strong>, sin inicio de sesión. Tu progreso se queda <strong>en tu dispositivo</strong>.</li>
+<li><strong>Sin cuenta que crear</strong>, sin contraseña. Tu progreso se queda <strong>en tu dispositivo</strong>. Si usas <strong>Google Play Juegos</strong>, el juego se vincula a tu perfil de Play Juegos (Google inicia la sesión por sí solo) y guarda allí una copia de tu partida; no se envía nada a ningún servidor nuestro.</li>
 <li>El juego muestra <strong>anuncios servidos por Google AdMob</strong>: vídeos que eliges ver (desde el nivel 20) y, desde el nivel 35, un anuncio a pantalla completa entre algunos niveles. El servicio de anuncios de Google recibe tu dirección IP, tus interacciones con los anuncios, datos técnicos y el <strong>ID de publicidad</strong> del dispositivo. Donde la ley lo exige (UE, Reino Unido, Suiza…), el <strong>formulario de consentimiento de Google</strong> te pregunta primero, y puedes volver a abrirlo en Ajustes → <strong>«Opciones de anuncios»</strong>.</li>
 <li>Las <strong>compras integradas</strong> (como «Sin anuncios») son opcionales y las procesa <strong>Google Play</strong>. Nunca vemos tus datos de pago.</li>
 <li>Las estadísticas de juego y los informes de fallos se envían a Google Firebase <strong>solo si eliges «Sí, claro»</strong>. Nunca incluyen tu ID de publicidad y nunca se usan para anuncios.</li>
@@ -334,14 +338,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 
 <h2>1. Lo que se queda en tu dispositivo</h2>
 <p>El juego guarda tu progreso en un archivo del almacenamiento privado de la app: nivel alcanzado, monedas, potenciadores, estrellas, aldea, álbumes, vestuario, vidas, ajustes de sonido, música y vibración, tu respuesta a la pregunta de las estadísticas con la fecha en que la diste, los contadores de anuncios (cuándo se mostró el último, cuántos vídeos viste hoy, si tienes «Sin anuncios») y las compras que posees, cada una con una huella breve de su pedido (nunca el pedido en sí, nunca datos de pago), para que nada se acredite dos veces. También guarda un registro local de los últimos cientos de eventos de juego (por ejemplo, un nivel ganado), que solo se usa en el dispositivo.</p>
-<p>Nunca recibimos este archivo: no tenemos servidor de juego. Si la copia de seguridad del sistema de tu teléfono está activada, puede guardar una copia en tu propia cuenta de Google; no tenemos acceso a ella.</p>
+<p>Nunca recibimos este archivo: no tenemos servidor de juego. Si la copia de seguridad del sistema de tu teléfono está activada, puede guardar una copia en tu propia cuenta de Google; no tenemos acceso a ella. Si usas Google Play Juegos, el juego también guarda tu partida en tu espacio de Google Play Juegos (Juegos guardados, en tu cuenta de Google), para que la recuperes en otro teléfono con la misma cuenta; se conserva la partida más avanzada. Va de tu teléfono a Google directamente, sin ningún servidor nuestro, y no tenemos acceso a ella.</p>
 <p>Desinstalar el juego, o borrar sus datos, lo elimina todo. Las compras que duran («Sin anuncios», el pase prémium del mes) vuelven con <strong>«Restaurar compras»</strong> en Ajustes.</p>
 
 <h2>2. Anuncios</h2>
 <p><strong>Quién los sirve:</strong> Google AdMob (el SDK de Google Mobile Ads), la única red publicitaria del juego. No hay banners.</p>
 <ul>
 <li><strong>Desde el nivel 20</strong>, en el panel «Tus vidas», el botón <strong>«Ver un vídeo (+1)»</strong> te da una vida a cambio de un vídeo. Siempre es tu elección, como máximo 10 al día.</li>
-<li><strong>Desde el nivel 35</strong>, puede aparecer un anuncio a pantalla completa al continuar tras ganar un nivel: como máximo uno cada 3 niveles ganados y con 3 minutos de separación. Nunca tras un nivel perdido, nunca en tu primera sesión, nunca en niveles de evento.</li>
+<li><strong>Desde el nivel 35</strong>, puede aparecer un anuncio a pantalla completa al continuar tras ganar un nivel: como máximo uno cada 3 niveles ganados y con 5 minutos de separación. Nunca tras un nivel perdido, nunca en tu primera sesión, nunca en niveles de evento.</li>
 <li>Antes del nivel 20, el servicio de anuncios ni siquiera se inicia: ningún dato publicitario sale del dispositivo.</li>
 </ul>
 <p><strong>Lo que recoge el servicio de anuncios de Google</strong> (la lista de Google para su SDK): tu <strong>dirección IP</strong>, que puede usarse para estimar tu ubicación general; <strong>interacciones</strong> como el inicio de la app, los toques y los vídeos vistos; <strong>diagnósticos</strong> como el tiempo de inicio, los bloqueos y el consumo de energía; e <strong>identificadores</strong>: el <strong>ID de publicidad</strong> del dispositivo y el app set ID. Estos datos se cifran en tránsito (TLS). Google los usa para mostrar y medir anuncios y para prevenir el fraude, según su propia política de privacidad.</p>
@@ -420,13 +424,13 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== DEUTSCH -->
 <section id="de" lang="de">
 <h1>Acorn Crew — Datenschutzerklärung</h1>
-<p class="date">Gültig ab: 9. November 2026</p>
+<p class="date">Gültig ab: 21. November 2026</p>
 <p><strong>Acorn Crew</strong> (Android-Paket <code>com.goodapps.acorncrew</code>) ist ein Puzzlespiel von GoodApps Studio („wir“). Diese Seite erklärt in einfachen Worten, was das Spiel auf deinem Gerät speichert, was es sendet, an wen, und welche Wahl du hast.</p>
 
 <div class="short">
 <h2>Kurz gesagt</h2>
 <ul>
-<li><strong>Kein Konto</strong>, keine Anmeldung. Dein Fortschritt bleibt <strong>auf deinem Gerät</strong>.</li>
+<li><strong>Kein Konto nötig</strong>, kein Passwort. Dein Fortschritt bleibt <strong>auf deinem Gerät</strong>. Wenn du <strong>Google Play Spiele</strong> nutzt, verbindet sich das Spiel mit deinem Play Spiele-Profil (Google meldet dich selbst an) und legt dort eine Kopie deines Spielstands ab; an einen Server von uns wird nichts gesendet.</li>
 <li>Das Spiel zeigt <strong>Werbung von Google AdMob</strong>: Videos, die du freiwillig ansiehst (ab Level 20), und ab Level 35 eine Vollbildanzeige zwischen manchen Levels. Der Werbedienst von Google erhält deine IP-Adresse, deine Interaktionen mit der Werbung, technische Daten und die <strong>Werbe-ID</strong> des Geräts. Wo das Gesetz es verlangt (EU, Vereinigtes Königreich, Schweiz …), fragt dich zuerst das <strong>Einwilligungsformular von Google</strong>; du öffnest es wieder unter Einstellungen → <strong>„Werbe-Einstellungen“</strong>.</li>
 <li><strong>In-App-Käufe</strong> (etwa „Ohne Werbung“) sind freiwillig und werden von <strong>Google Play</strong> abgewickelt. Deine Zahlungsdaten sehen wir nie.</li>
 <li>Spielstatistiken und Absturzberichte gehen an Google Firebase, <strong>nur wenn du „Ja, gerne“ wählst</strong>. Sie enthalten nie deine Werbe-ID und dienen nie der Werbung.</li>
@@ -436,14 +440,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 
 <h2>1. Was auf deinem Gerät bleibt</h2>
 <p>Das Spiel speichert deinen Fortschritt in einer Datei im privaten Speicher der App: erreichtes Level, Münzen, Booster, Sterne, Dorf, Alben, Garderobe, Leben, Einstellungen für Ton, Musik und Vibration, deine Antwort auf die Statistikfrage mit dem Tag, an dem du sie gegeben hast, die Werbezähler (wann die letzte Anzeige lief, wie viele Videos du heute gesehen hast, ob du „Ohne Werbung“ besitzt) und deine Käufe, jeweils mit einem kurzen Fingerabdruck der Bestellung (nie die Bestellung selbst, nie Zahlungsdaten), damit nichts doppelt gutgeschrieben wird. Außerdem führt es ein lokales Protokoll der letzten paar hundert Spielereignisse (zum Beispiel ein gewonnenes Level), das nur auf dem Gerät genutzt wird.</p>
-<p>Diese Datei erreicht uns nie: Wir haben keinen Spielserver. Ist die Systemsicherung deines Telefons eingeschaltet, kann sie eine Kopie in deinem eigenen Google-Konto aufbewahren; darauf haben wir keinen Zugriff.</p>
+<p>Diese Datei erreicht uns nie: Wir haben keinen Spielserver. Ist die Systemsicherung deines Telefons eingeschaltet, kann sie eine Kopie in deinem eigenen Google-Konto aufbewahren; darauf haben wir keinen Zugriff. Wenn du Google Play Spiele nutzt, speichert das Spiel deinen Spielstand außerdem in deinem Bereich von Google Play Spiele (gespeicherte Spiele, in deinem Google-Konto), damit du ihn auf einem anderen Telefon mit demselben Konto wiederfindest; der weiter fortgeschrittene Spielstand bleibt erhalten. Er geht direkt von deinem Telefon zu Google, ohne einen Server von uns, und wir haben keinen Zugriff darauf.</p>
 <p>Deinstallierst du das Spiel oder löschst seine Daten, ist alles weg. Dauerhafte Käufe („Ohne Werbung“, der Premium-Pass des Monats) holst du mit <strong>„Käufe wiederherstellen“</strong> in den Einstellungen zurück.</p>
 
 <h2>2. Werbung</h2>
 <p><strong>Wer sie ausliefert:</strong> Google AdMob (das Google Mobile Ads SDK), das einzige Werbenetzwerk im Spiel. Es gibt keine Banner.</p>
 <ul>
 <li><strong>Ab Level 20</strong> gibt dir im Feld „Deine Leben“ die Schaltfläche <strong>„Video ansehen (+1)“</strong> ein Leben für ein Video. Das ist immer deine Wahl, höchstens 10 Mal am Tag.</li>
-<li><strong>Ab Level 35</strong> kann eine Vollbildanzeige erscheinen, wenn du nach einem gewonnenen Level weitermachst: höchstens eine alle 3 gewonnenen Level und mit 3 Minuten Abstand. Nie nach einem verlorenen Level, nie in deiner ersten Sitzung, nie bei Event-Levels.</li>
+<li><strong>Ab Level 35</strong> kann eine Vollbildanzeige erscheinen, wenn du nach einem gewonnenen Level weitermachst: höchstens eine alle 3 gewonnenen Level und mit 5 Minuten Abstand. Nie nach einem verlorenen Level, nie in deiner ersten Sitzung, nie bei Event-Levels.</li>
 <li>Vor Level 20 wird der Werbedienst gar nicht gestartet: Keine Werbedaten verlassen dein Gerät.</li>
 </ul>
 <p><strong>Was der Werbedienst von Google erhebt</strong> (Googles eigene Liste für sein SDK): deine <strong>IP-Adresse</strong>, mit der dein ungefährer Standort geschätzt werden kann; <strong>Interaktionen</strong> wie App-Start, Tippen und angesehene Videos; <strong>Diagnosedaten</strong> wie Startzeit, Hänger und Energieverbrauch; sowie <strong>Kennungen</strong>: die <strong>Werbe-ID</strong> des Geräts und die App-Set-ID. Diese Daten werden bei der Übertragung verschlüsselt (TLS). Google nutzt sie, um Werbung anzuzeigen und zu messen und um Betrug zu verhindern, nach seiner eigenen Datenschutzerklärung.</p>
@@ -522,13 +526,13 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== PORTUGUÊS (BRASIL) -->
 <section id="pt-BR" lang="pt-BR">
 <h1>Acorn Crew — Política de privacidade</h1>
-<p class="date">Data de vigência: 9 de novembro de 2026</p>
+<p class="date">Data de vigência: 21 de novembro de 2026</p>
 <p><strong>Acorn Crew</strong> (pacote Android <code>com.goodapps.acorncrew</code>) é um jogo de quebra-cabeça publicado pela GoodApps Studio (“nós”). Esta página explica, em palavras simples, o que o jogo guarda no seu dispositivo, o que envia, para quem, e quais escolhas você tem.</p>
 
 <div class="short">
 <h2>Em resumo</h2>
 <ul>
-<li><strong>Sem conta</strong>, sem login. Seu progresso fica <strong>no seu dispositivo</strong>.</li>
+<li><strong>Nenhuma conta para criar</strong>, nenhuma senha. Seu progresso fica <strong>no seu dispositivo</strong>. Se você usa o <strong>Google Play Games</strong>, o jogo se conecta ao seu perfil do Play Games (o Google faz o login sozinho) e guarda ali uma cópia do seu progresso; nada é enviado a um servidor nosso.</li>
 <li>O jogo mostra <strong>anúncios exibidos pelo Google AdMob</strong>: vídeos que você escolhe assistir (a partir do nível 20) e, a partir do nível 35, um anúncio em tela cheia entre alguns níveis. O serviço de anúncios do Google recebe seu endereço IP, suas interações com os anúncios, dados técnicos e o <strong>ID de publicidade</strong> do aparelho. Onde a lei exige (UE, Reino Unido, Suíça…), o <strong>formulário de consentimento do Google</strong> pergunta primeiro, e você pode reabri-lo em Configurações → <strong>“Escolhas de anúncios”</strong>.</li>
 <li>As <strong>compras no app</strong> (como “Sem anúncios”) são opcionais e processadas pelo <strong>Google Play</strong>. Nunca vemos seus dados de pagamento.</li>
 <li>Estatísticas de jogo e relatórios de falhas vão para o Google Firebase <strong>somente se você escolher “Sim, claro”</strong>. Eles nunca incluem seu ID de publicidade e nunca são usados para anúncios.</li>
@@ -538,14 +542,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 
 <h2>1. O que fica no seu dispositivo</h2>
 <p>O jogo salva seu progresso em um arquivo no armazenamento privado do app: nível alcançado, moedas, boosters, estrelas, vila, álbuns, guarda-roupa, vidas, configurações de som, música e vibração, sua resposta à pergunta das estatísticas com a data em que você respondeu, os contadores de anúncios (quando foi o último, quantos vídeos você viu hoje, se você tem “Sem anúncios”) e as compras que você possui, cada uma com uma impressão digital curta do pedido (nunca o pedido em si, nunca dados de pagamento), para que nada seja creditado duas vezes. Ele também mantém um registro local das últimas centenas de eventos do jogo (por exemplo, um nível vencido), usado só no dispositivo.</p>
-<p>Nunca recebemos esse arquivo: não temos servidor de jogo. Se o backup do sistema do seu celular estiver ativado, ele pode guardar uma cópia na sua própria conta Google; não temos acesso a ela.</p>
+<p>Nunca recebemos esse arquivo: não temos servidor de jogo. Se o backup do sistema do seu celular estiver ativado, ele pode guardar uma cópia na sua própria conta Google; não temos acesso a ela. Se você usa o Google Play Games, o jogo também guarda seu progresso no seu espaço do Google Play Games (Jogos salvos, na sua conta Google), para você recuperá-lo em outro celular com a mesma conta; o progresso mais avançado é mantido. Ele vai do seu celular direto para o Google, sem nenhum servidor nosso, e não temos acesso a ele.</p>
 <p>Desinstalar o jogo, ou limpar os dados dele, apaga tudo. As compras que duram (“Sem anúncios”, o passe premium do mês) voltam com <strong>“Restaurar compras”</strong> nas Configurações.</p>
 
 <h2>2. Anúncios</h2>
 <p><strong>Quem os exibe:</strong> o Google AdMob (o SDK Google Mobile Ads), a única rede de anúncios do jogo. Não há banners.</p>
 <ul>
 <li><strong>A partir do nível 20</strong>, no painel “Suas vidas”, o botão <strong>“Ver um vídeo (+1)”</strong> dá uma vida em troca de um vídeo. É sempre escolha sua, no máximo 10 por dia.</li>
-<li><strong>A partir do nível 35</strong>, um anúncio em tela cheia pode aparecer quando você segue em frente depois de vencer um nível: no máximo um a cada 3 níveis vencidos e com 3 minutos de intervalo. Nunca depois de um nível perdido, nunca na sua primeira sessão, nunca em níveis de evento.</li>
+<li><strong>A partir do nível 35</strong>, um anúncio em tela cheia pode aparecer quando você segue em frente depois de vencer um nível: no máximo um a cada 3 níveis vencidos e com 5 minutos de intervalo. Nunca depois de um nível perdido, nunca na sua primeira sessão, nunca em níveis de evento.</li>
 <li>Antes do nível 20, o serviço de anúncios nem é iniciado: nenhum dado de anúncio sai do seu dispositivo.</li>
 </ul>
 <p><strong>O que o serviço de anúncios do Google coleta</strong> (a lista do próprio Google para o SDK): seu <strong>endereço IP</strong>, que pode ser usado para estimar sua localização geral; <strong>interações</strong> como abertura do app, toques e vídeos assistidos; <strong>diagnósticos</strong> como tempo de abertura, travamentos e consumo de energia; e <strong>identificadores</strong>: o <strong>ID de publicidade</strong> do aparelho e o app set ID. Esses dados são criptografados em trânsito (TLS). O Google os usa para exibir e medir anúncios e prevenir fraudes, de acordo com a própria política de privacidade.</p>
@@ -624,13 +628,13 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== ITALIANO -->
 <section id="it" lang="it">
 <h1>Acorn Crew — Informativa sulla privacy</h1>
-<p class="date">Data di entrata in vigore: 9 novembre 2026</p>
+<p class="date">Data di entrata in vigore: 21 novembre 2026</p>
 <p><strong>Acorn Crew</strong> (pacchetto Android <code>com.goodapps.acorncrew</code>) è un gioco rompicapo pubblicato da GoodApps Studio («noi»). Questa pagina spiega, con parole semplici, che cosa il gioco conserva sul tuo dispositivo, che cosa invia, a chi, e quali scelte hai.</p>
 
 <div class="short">
 <h2>In breve</h2>
 <ul>
-<li><strong>Nessun account</strong>, nessun accesso. I tuoi progressi restano <strong>sul tuo dispositivo</strong>.</li>
+<li><strong>Nessun account da creare</strong>, nessuna password. I tuoi progressi restano <strong>sul tuo dispositivo</strong>. Se usi <strong>Google Play Giochi</strong>, il gioco si collega al tuo profilo Play Giochi (Google ti fa accedere da solo) e vi conserva una copia dei tuoi progressi; nulla viene inviato a un nostro server.</li>
 <li>Il gioco mostra <strong>annunci forniti da Google AdMob</strong>: video che scegli di guardare (dal livello 20) e, dal livello 35, un annuncio a schermo intero tra alcuni livelli. Il servizio pubblicitario di Google riceve il tuo indirizzo IP, le tue interazioni con gli annunci, dati tecnici e l’<strong>ID pubblicità</strong> del dispositivo. Dove la legge lo richiede (UE, Regno Unito, Svizzera…), il <strong>modulo di consenso di Google</strong> te lo chiede prima, e puoi riaprirlo in Impostazioni → <strong>«Scelte sugli annunci»</strong>.</li>
 <li>Gli <strong>acquisti in-app</strong> (come «Senza pubblicità») sono facoltativi e gestiti da <strong>Google Play</strong>. Non vediamo mai i tuoi dati di pagamento.</li>
 <li>Statistiche di gioco e rapporti sugli arresti anomali vanno a Google Firebase <strong>solo se scegli «Sì, volentieri»</strong>. Non contengono mai il tuo ID pubblicità e non servono mai alla pubblicità.</li>
@@ -640,14 +644,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 
 <h2>1. Che cosa resta sul tuo dispositivo</h2>
 <p>Il gioco salva i tuoi progressi in un file nella memoria privata dell’app: livello raggiunto, monete, potenziamenti, stelle, villaggio, album, guardaroba, vite, impostazioni di suono, musica e vibrazione, la tua risposta alla domanda sulle statistiche con il giorno in cui l’hai data, i contatori degli annunci (quando è stato mostrato l’ultimo, quanti video hai guardato oggi, se possiedi «Senza pubblicità») e gli acquisti che possiedi, ciascuno con una breve impronta del suo ordine (mai l’ordine stesso, mai dati di pagamento), perché nulla venga accreditato due volte. Tiene anche un registro locale delle ultime centinaia di eventi di gioco (per esempio un livello vinto), usato solo sul dispositivo.</p>
-<p>Non riceviamo mai questo file: non abbiamo un server di gioco. Se il backup di sistema del telefono è attivo, può conservarne una copia nel tuo account Google; noi non vi abbiamo accesso.</p>
+<p>Non riceviamo mai questo file: non abbiamo un server di gioco. Se il backup di sistema del telefono è attivo, può conservarne una copia nel tuo account Google; noi non vi abbiamo accesso. Se usi Google Play Giochi, il gioco conserva i tuoi progressi anche nel tuo spazio di Google Play Giochi (Giochi salvati, nel tuo account Google), così li ritrovi su un altro telefono con lo stesso account; vengono tenuti i progressi più avanzati. Vanno dal tuo telefono direttamente a Google, senza nessun nostro server, e noi non vi abbiamo accesso.</p>
 <p>Disinstallare il gioco, o cancellarne i dati, elimina tutto. Gli acquisti che durano («Senza pubblicità», il pass premium del mese) tornano con <strong>«Ripristina acquisti»</strong> nelle Impostazioni.</p>
 
 <h2>2. Annunci</h2>
 <p><strong>Chi li fornisce:</strong> Google AdMob (l’SDK Google Mobile Ads), l’unica rete pubblicitaria del gioco. Non ci sono banner.</p>
 <ul>
 <li><strong>Dal livello 20</strong>, nel pannello «Le tue vite», il pulsante <strong>«Guarda un video (+1)»</strong> ti dà una vita in cambio di un video. È sempre una tua scelta, al massimo 10 al giorno.</li>
-<li><strong>Dal livello 35</strong>, un annuncio a schermo intero può apparire quando prosegui dopo aver vinto un livello: al massimo uno ogni 3 livelli vinti e a 3 minuti di distanza. Mai dopo un livello perso, mai nella tua prima sessione, mai nei livelli evento.</li>
+<li><strong>Dal livello 35</strong>, un annuncio a schermo intero può apparire quando prosegui dopo aver vinto un livello: al massimo uno ogni 3 livelli vinti e a 5 minuti di distanza. Mai dopo un livello perso, mai nella tua prima sessione, mai nei livelli evento.</li>
 <li>Prima del livello 20 il servizio pubblicitario non viene nemmeno avviato: nessun dato pubblicitario lascia il dispositivo.</li>
 </ul>
 <p><strong>Che cosa raccoglie il servizio pubblicitario di Google</strong> (l’elenco di Google per il suo SDK): il tuo <strong>indirizzo IP</strong>, che può servire a stimare la tua posizione generale; <strong>interazioni</strong> come l’avvio dell’app, i tocchi e i video visti; <strong>diagnostica</strong> come il tempo di avvio, i blocchi e il consumo di energia; e <strong>identificatori</strong>: l’<strong>ID pubblicità</strong> del dispositivo e l’app set ID. Questi dati sono crittografati in transito (TLS). Google li usa per mostrare e misurare gli annunci e prevenire le frodi, secondo la propria informativa sulla privacy.</p>
@@ -726,13 +730,13 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== 日本語 -->
 <section id="ja" lang="ja">
 <h1>Acorn Crew — プライバシーポリシー</h1>
-<p class="date">施行日：2026年11月9日</p>
+<p class="date">施行日：2026年11月21日</p>
 <p><strong>Acorn Crew</strong>（Android パッケージ <code>com.goodapps.acorncrew</code>）は、GoodApps Studio（以下「当社」）が配信するパズルゲームです。このページでは、ゲームが端末に保存するもの、送信するものとその送信先、そしてあなたが選べることを、わかりやすく説明します。</p>
 
 <div class="short">
 <h2>概要</h2>
 <ul>
-<li><strong>アカウント不要</strong>、ログインもありません。進行状況は<strong>あなたの端末に</strong>保存されます。</li>
+<li><strong>アカウント作成は不要</strong>、パスワードもありません。進行状況は<strong>あなたの端末に</strong>保存されます。<strong>Google Play ゲーム</strong>をお使いの場合、ゲームはあなたの Play ゲームのプロフィールと連携します（ログインは Google が自動で行います）。進行状況のコピーもそこに保存されます。当社のサーバーには何も送信されません。</li>
 <li>このゲームには <strong>Google AdMob が配信する広告</strong>があります。自分で選んで見る動画（レベル20から）と、レベル35からは一部のレベルの合間に表示される全画面広告です。Google の広告サービスは、IP アドレス、広告の操作、技術データ、端末の<strong>広告 ID</strong> を受け取ります。法律で必要な地域（EU、英国、スイスなど）では、まず <strong>Google の同意フォーム</strong>が表示され、設定 →<strong>「広告の設定」</strong>からいつでも開き直せます。</li>
 <li><strong>アプリ内購入</strong>（「広告なし」など）は任意で、<strong>Google Play</strong> が処理します。当社が支払い情報を見ることはありません。</li>
 <li>プレイ統計とクラッシュレポートは、<strong>「はい、協力する」を選んだ場合にのみ</strong> Google Firebase に送信されます。広告 ID は含まれず、広告には一切使われません。</li>
@@ -742,14 +746,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 
 <h2>1. 端末に残るもの</h2>
 <p>ゲームはアプリ専用の保存領域にあるファイルに進行状況を保存します。到達レベル、コイン、ブースター、星、村、アルバム、着せ替え、ライフ、サウンド・音楽・振動の設定、統計についての回答とその日付、広告のカウンター（最後の広告の時刻、今日見た動画の数、「広告なし」の有無）、そして所有している購入品とその注文の短い指紋（注文そのものや支払い情報は保存しません。二重付与を防ぐためのものです）。また、直近数百件のゲーム内イベント（例：レベルクリア）のローカル記録も保持しますが、端末内でのみ使われます。</p>
-<p>このファイルが当社に届くことはありません。ゲームサーバーはありません。端末のシステムバックアップがオンの場合、あなた自身の Google アカウントにコピーが保存されることがありますが、当社はアクセスできません。</p>
+<p>このファイルが当社に届くことはありません。ゲームサーバーはありません。端末のシステムバックアップがオンの場合、あなた自身の Google アカウントにコピーが保存されることがありますが、当社はアクセスできません。Google Play ゲームをお使いの場合、ゲームは進行状況をあなたの Google Play ゲームの領域（保存したゲーム、あなたの Google アカウント内）にも保存します。同じアカウントの別のスマートフォンでも続きから遊べ、より進んだ進行状況が残ります。データはスマートフォンから Google へ直接送られ、当社のサーバーは使わず、当社はアクセスできません。</p>
 <p>アンインストールまたはデータ消去で、すべて削除されます。継続する購入品（「広告なし」、その月のプレミアムパス）は、設定の<strong>「購入を復元」</strong>で元に戻せます。</p>
 
 <h2>2. 広告</h2>
 <p><strong>配信元：</strong>Google AdMob（Google Mobile Ads SDK）。ゲーム内の唯一の広告ネットワークです。バナー広告はありません。</p>
 <ul>
 <li><strong>レベル20から</strong>、「ライフ」パネルの<strong>「動画を見る（+1）」</strong>ボタンで、動画1本と引き換えにライフが1つもらえます。見るかどうかは常にあなたの自由で、1日最大10回です。</li>
-<li><strong>レベル35から</strong>、レベルをクリアして先に進むときに全画面広告が表示されることがあります。クリア3回につき最大1回、間隔は3分以上です。負けたレベルの後、最初のセッション中、イベントレベルでは表示されません。</li>
+<li><strong>レベル35から</strong>、レベルをクリアして先に進むときに全画面広告が表示されることがあります。クリア3回につき最大1回、間隔は5分以上です。負けたレベルの後、最初のセッション中、イベントレベルでは表示されません。</li>
 <li>レベル20に達するまでは、広告サービス自体が起動しません。広告のデータは端末の外に出ません。</li>
 </ul>
 <p><strong>Google の広告サービスが収集するもの</strong>（Google が自社 SDK について公開している一覧）：おおよその位置の推定に使われることがある <strong>IP アドレス</strong>、アプリの起動・タップ・動画の視聴などの<strong>操作</strong>、起動時間・フリーズ・電力消費などの<strong>診断情報</strong>、そして端末の<strong>広告 ID</strong> と app set ID などの<strong>識別子</strong>。これらは通信時に暗号化（TLS）されます。Google はこれらを、広告の表示と効果測定、不正防止のために、Google 自身のプライバシーポリシーに基づいて使用します。</p>
@@ -828,13 +832,13 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== 한국어 -->
 <section id="ko" lang="ko">
 <h1>Acorn Crew — 개인정보 처리방침</h1>
-<p class="date">시행일: 2026년 11월 9일</p>
+<p class="date">시행일: 2026년 11월 21일</p>
 <p><strong>Acorn Crew</strong>(Android 패키지 <code>com.goodapps.acorncrew</code>)는 GoodApps Studio(이하 “당사”)가 배포하는 퍼즐 게임입니다. 이 페이지는 게임이 기기에 저장하는 것, 보내는 것과 받는 곳, 그리고 여러분이 선택할 수 있는 것을 쉬운 말로 설명합니다.</p>
 
 <div class="short">
 <h2>요약</h2>
 <ul>
-<li><strong>계정 없음</strong>, 로그인 없음. 진행 상황은 <strong>여러분의 기기에</strong> 남습니다.</li>
+<li><strong>계정을 만들 필요 없음</strong>, 비밀번호 없음. 진행 상황은 <strong>여러분의 기기에</strong> 남습니다. <strong>Google Play 게임즈</strong>를 사용하면 게임이 여러분의 Play 게임즈 프로필과 연결됩니다(로그인은 Google이 알아서 합니다). 진행 상황의 사본도 그곳에 보관됩니다. 저희 서버로는 아무것도 보내지 않습니다.</li>
 <li>이 게임에는 <strong>Google AdMob이 제공하는 광고</strong>가 있습니다. 직접 선택해서 보는 동영상(레벨 20부터)과, 레벨 35부터 일부 레벨 사이에 나오는 전면 광고입니다. Google 광고 서비스는 IP 주소, 광고와의 상호작용, 기술 데이터, 기기의 <strong>광고 ID</strong>를 받습니다. 법이 요구하는 곳(EU, 영국, 스위스 등)에서는 <strong>Google 동의 양식</strong>이 먼저 묻고, 설정 → <strong>“광고 설정”</strong>에서 다시 열 수 있습니다.</li>
 <li><strong>인앱 구매</strong>(“광고 없이” 등)는 선택 사항이며 <strong>Google Play</strong>가 처리합니다. 당사는 결제 정보를 절대 보지 않습니다.</li>
 <li>플레이 통계와 비정상 종료 보고서는 <strong>“네, 좋아요”를 선택한 경우에만</strong> Google Firebase로 전송됩니다. 광고 ID는 절대 포함되지 않고, 광고에 절대 쓰이지 않습니다.</li>
@@ -844,14 +848,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 
 <h2>1. 기기에 남는 것</h2>
 <p>게임은 앱 전용 저장 공간의 파일에 진행 상황을 저장합니다. 도달한 레벨, 코인, 부스터, 별, 마을, 앨범, 옷장, 하트, 소리·음악·진동 설정, 통계 질문에 대한 답과 답한 날짜, 광고 카운터(마지막 광고 시각, 오늘 본 동영상 수, “광고 없이” 보유 여부), 그리고 보유한 구매 항목과 각 주문의 짧은 지문(주문 자체나 결제 정보는 저장하지 않으며, 중복 지급을 막기 위한 것입니다). 또한 최근 수백 건의 게임 이벤트(예: 레벨 클리어)를 기기 안에서만 쓰는 로컬 기록으로 보관합니다.</p>
-<p>이 파일은 당사에 전달되지 않습니다. 게임 서버가 없습니다. 휴대전화의 시스템 백업이 켜져 있으면 여러분의 Google 계정에 사본이 보관될 수 있으며, 당사는 접근할 수 없습니다.</p>
+<p>이 파일은 당사에 전달되지 않습니다. 게임 서버가 없습니다. 휴대전화의 시스템 백업이 켜져 있으면 여러분의 Google 계정에 사본이 보관될 수 있으며, 당사는 접근할 수 없습니다. Google Play 게임즈를 사용하면 게임은 진행 상황을 여러분의 Google Play 게임즈 공간(저장된 게임, 여러분의 Google 계정 안)에도 보관합니다. 같은 계정의 다른 휴대전화에서도 이어서 할 수 있으며, 더 많이 진행된 기록이 남습니다. 데이터는 휴대전화에서 Google로 바로 가며, 저희 서버는 거치지 않고, 당사는 접근할 수 없습니다.</p>
 <p>게임을 삭제하거나 데이터를 지우면 모두 삭제됩니다. 계속 유지되는 구매(“광고 없이”, 이달의 프리미엄 패스)는 설정의 <strong>“구매 복원”</strong>으로 되찾을 수 있습니다.</p>
 
 <h2>2. 광고</h2>
 <p><strong>제공자:</strong> Google AdMob(Google Mobile Ads SDK), 게임의 유일한 광고 네트워크입니다. 배너 광고는 없습니다.</p>
 <ul>
 <li><strong>레벨 20부터</strong> “내 하트” 패널의 <strong>“동영상 보기 (+1)”</strong> 버튼으로 동영상 1편을 보고 하트 1개를 받습니다. 언제나 여러분의 선택이며, 하루 최대 10번입니다.</li>
-<li><strong>레벨 35부터</strong> 레벨을 클리어하고 넘어갈 때 전면 광고가 나올 수 있습니다. 클리어 3번에 최대 1번, 3분 이상 간격입니다. 실패한 레벨 뒤, 첫 세션 동안, 이벤트 레벨에서는 절대 나오지 않습니다.</li>
+<li><strong>레벨 35부터</strong> 레벨을 클리어하고 넘어갈 때 전면 광고가 나올 수 있습니다. 클리어 3번에 최대 1번, 5분 이상 간격입니다. 실패한 레벨 뒤, 첫 세션 동안, 이벤트 레벨에서는 절대 나오지 않습니다.</li>
 <li>레벨 20에 도달하기 전에는 광고 서비스가 아예 시작되지 않습니다. 광고 데이터가 기기 밖으로 나가지 않습니다.</li>
 </ul>
 <p><strong>Google 광고 서비스가 수집하는 것</strong>(Google이 자사 SDK에 대해 공개한 목록): 대략적인 위치 추정에 쓰일 수 있는 <strong>IP 주소</strong>, 앱 실행·탭·동영상 시청 같은 <strong>상호작용</strong>, 실행 시간·멈춤·전력 사용 같은 <strong>진단 정보</strong>, 그리고 기기의 <strong>광고 ID</strong>와 app set ID 같은 <strong>식별자</strong>. 이 데이터는 전송 중 암호화(TLS)됩니다. Google은 Google 자체 개인정보처리방침에 따라 광고 표시와 측정, 부정행위 방지에 이를 사용합니다.</p>
@@ -930,13 +934,13 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== 繁體中文（台灣） -->
 <section id="zh-TW" lang="zh-TW">
 <h1>Acorn Crew — 隱私權政策</h1>
-<p class="date">生效日期：2026 年 11 月 9 日</p>
+<p class="date">生效日期：2026 年 11 月 21 日</p>
 <p><strong>Acorn Crew</strong>（Android 套件 <code>com.goodapps.acorncrew</code>）是由 GoodApps Studio（以下稱「我們」）發行的益智遊戲。本頁以淺白的文字說明：遊戲在你的裝置上保存什麼、傳送什麼、傳給誰，以及你可以做哪些選擇。</p>
 
 <div class="short">
 <h2>重點摘要</h2>
 <ul>
-<li><strong>不需要帳號</strong>，也不用登入。你的進度<strong>保存在你的裝置上</strong>。</li>
+<li><strong>不需要建立帳號</strong>，也不用密碼。你的進度<strong>保存在你的裝置上</strong>。如果你使用 <strong>Google Play 遊戲</strong>，遊戲會連結你的 Play 遊戲個人資料（由 Google 自動登入），並在那裡保留一份進度副本，不會傳送任何資料到我們的伺服器。</li>
 <li>遊戲中有<strong>由 Google AdMob 提供的廣告</strong>：你自己選擇觀看的影片（第 20 關起），以及從第 35 關起，在部分關卡之間出現的全螢幕廣告。Google 的廣告服務會收到你的 IP 位址、你與廣告的互動、技術資料，以及裝置的<strong>廣告 ID</strong>。在法律要求的地區（歐盟、英國、瑞士等），會先出現 <strong>Google 的同意表單</strong>，你也可以在「設定」→<strong>「廣告選項」</strong>重新開啟。</li>
 <li><strong>應用程式內購買</strong>（例如「免廣告」）完全自由選擇，由 <strong>Google Play</strong> 處理。我們永遠看不到你的付款資料。</li>
 <li>遊戲統計與當機報告<strong>只有在你選擇「好，我願意」時</strong>才會傳送到 Google Firebase。其中絕不包含你的廣告 ID，也絕不用於廣告。</li>
@@ -946,14 +950,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 
 <h2>1. 留在你裝置上的資料</h2>
 <p>遊戲會把進度存在應用程式私人儲存空間中的一個檔案裡：達到的關卡、金幣、道具、星星、村莊、相簿、衣櫥、生命、音效／音樂／震動設定、你對統計問題的回答與回答日期、廣告計數（上次廣告的時間、今天看過幾支影片、是否擁有「免廣告」），以及你擁有的購買項目，每一項附上訂單的簡短指紋（絕不保存訂單本身或任何付款資料），以免重複發放。遊戲也會保留最近數百筆遊戲事件（例如過關）的本機紀錄，只在裝置上使用。</p>
-<p>這個檔案永遠不會傳給我們：我們沒有遊戲伺服器。如果你的手機開啟了系統備份，備份可能會在你自己的 Google 帳戶中保留一份副本；我們無法存取。</p>
+<p>這個檔案永遠不會傳給我們：我們沒有遊戲伺服器。如果你的手機開啟了系統備份，備份可能會在你自己的 Google 帳戶中保留一份副本；我們無法存取。如果你使用 Google Play 遊戲，遊戲也會把進度保存在你的 Google Play 遊戲空間（已儲存的遊戲，在你的 Google 帳戶中），讓你在登入同一帳戶的另一支手機上找回進度；會保留進度較多的那一份。資料從你的手機直接傳到 Google，不經過我們的伺服器，我們也無法存取。</p>
 <p>解除安裝遊戲或清除其資料，就會刪除全部內容。可長期保有的購買（「免廣告」、當月的進階通行證）可以在設定中用<strong>「恢復購買」</strong>取回。</p>
 
 <h2>2. 廣告</h2>
 <p><strong>提供者：</strong>Google AdMob（Google Mobile Ads SDK），是遊戲中唯一的廣告聯播網。沒有橫幅廣告。</p>
 <ul>
 <li><strong>第 20 關起</strong>，在「你的生命」面板中，<strong>「看段影片（+1）」</strong>按鈕可用一支影片換一條生命。看不看永遠由你決定，每天最多 10 次。</li>
-<li><strong>第 35 關起</strong>，在過關後繼續前進時，可能會出現全螢幕廣告：每過 3 關最多一次，且間隔至少 3 分鐘。輸掉關卡後、第一次遊玩期間、活動關卡中都絕不會出現。</li>
+<li><strong>第 35 關起</strong>，在過關後繼續前進時，可能會出現全螢幕廣告：每過 3 關最多一次，且間隔至少 5 分鐘。輸掉關卡後、第一次遊玩期間、活動關卡中都絕不會出現。</li>
 <li>在到達第 20 關之前，廣告服務根本不會啟動：沒有任何廣告資料會離開你的裝置。</li>
 </ul>
 <p><strong>Google 廣告服務蒐集的資料</strong>（Google 為其 SDK 公布的清單）：你的 <strong>IP 位址</strong>，可能用來推估大致位置；<strong>互動</strong>，例如啟動應用程式、點按與觀看影片；<strong>診斷資料</strong>，例如啟動時間、卡頓與耗電；以及<strong>識別碼</strong>：裝置的<strong>廣告 ID</strong> 與 app set ID。這些資料在傳輸時會加密（TLS）。Google 依其自身的隱私權政策，將其用於顯示與評估廣告，以及防範詐欺。</p>
@@ -1031,7 +1035,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 
 </main>
 <footer>
-<p>Acorn Crew · <code>com.goodapps.acorncrew</code> · GoodApps Studio · 2026-11-09</p>
+<p>Acorn Crew · <code>com.goodapps.acorncrew</code> · GoodApps Studio · 2026-11-21</p>
 </footer>
 <script>
 (function () {
