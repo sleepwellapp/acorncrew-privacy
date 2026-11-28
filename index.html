@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Acorn Crew : politique de confidentialité, 9 langues (en, fr, es, de, pt-BR, ja, ko, it, zh-TW : celles du jeu, ui27).
-  Date d'effet : 2026-11-27 (fr92 : Unity Ads et AppLovin enchérissent sur les pubs par la médiation d'AdMob ; ce que collectent leurs SDK, d'après leurs pages relues le jour même ; un refus ne leur laisse que des pubs contextuelles) ; avant, 2026-11-25 (mon16 : les réglages de pubs et de pièces lus par le SDK Firebase Remote Config après le oui, pour les essais A/B ; acq01 : la carte « Nos autres jeux », xpromo_open et xpromo_tap, et la liste lue à Firebase Remote Config après le oui) ; avant, 2026-11-22 (fr73 : la carte de notation de Google Play et l'événement review_ask ; fr72 : envoyer un dessin fini à un ami, par la feuille de partage d'Android, et l'événement image_share) ;
+  Date d'effet : 2026-11-28 (mon23 : AppLovin retirée, fermée aux nouveaux éditeurs ; Unity Ads seule enchérit par AdMob) ; avant, 2026-11-27 (fr92 : Unity Ads et AppLovin enchérissent sur les pubs par la médiation d'AdMob ; ce que collectent leurs SDK, d'après leurs pages relues le jour même ; un refus ne leur laisse que des pubs contextuelles) ; avant, 2026-11-25 (mon16 : les réglages de pubs et de pièces lus par le SDK Firebase Remote Config après le oui, pour les essais A/B ; acq01 : la carte « Nos autres jeux », xpromo_open et xpromo_tap, et la liste lue à Firebase Remote Config après le oui) ; avant, 2026-11-22 (fr73 : la carte de notation de Google Play et l'événement review_ask ; fr72 : envoyer un dessin fini à un ami, par la feuille de partage d'Android, et l'événement image_share) ;
   avant : 2026-11-21 (fr67 : le jeu se relie au profil Google Play Jeux, connexion automatique de Google, rien vers un serveur à nous ;
   fr69, le même jour : la partie gardée aussi dans les Jeux sauvegardés de Google Play Jeux du joueur, un instantané « acorncrew », sans serveur à nous) ;
   la précédente : 2026-11-16 (fr59 : 5 minutes d'écart entre deux pubs au lieu de 3), puis 2026-11-09 (fr07), avant elle 2026-11-06, qui disait encore « ni pub ni achat ».
@@ -17,8 +17,8 @@
     ACCESS_ADSERVICES_ATTRIBUTION, ACCESS_ADSERVICES_TOPICS. AD_ID est gardée : la régie la lit, on le déclare.
   - Defines Android : ACORN_ADMOB;ACORN_IAP;ACORN_FIREBASE (ProjectSettings/ProjectSettings.asset). Dépendances
     (Assets/**/*Dependencies.xml) : play-services-ads 25.4.0, user-messaging-platform 4.0.0, firebase-analytics 24.0.0,
-    firebase-crashlytics-ndk 21.0.1 ; depuis fr92 (27 nov.), deux adaptateurs de médiation d'AdMob (Assets/Editor/AcornMediationDependencies.xml) :
-    com.google.ads.mediation:unity 4.20.1.0 + com.unity3d.ads:unity-ads 4.20.1, com.google.ads.mediation:applovin 13.6.4.2 (applovin-sdk 13.6.4). Unity IAP 5.4.3, Play Billing 9.
+    firebase-crashlytics-ndk 21.0.1 ; depuis fr92 (27 nov.), l'adaptateur de médiation d'AdMob pour Unity Ads (Assets/Editor/AcornMediationDependencies.xml) :
+    com.google.ads.mediation:unity 4.20.1.0 + com.unity3d.ads:unity-ads 4.20.1 (celui d'AppLovin, retiré le 28 nov. par mon23). Unity IAP 5.4.3, Play Billing 9.
   - Les pubs : docs/PUBS.md ; Core/Balance.cs (RewardedLifeFromLevel 20, RewardedFromLevel 5 et RewardedWinFromLevel 7 depuis mon15, RewardedLifeDailyCap 10, InterstitialFromLevel 15 (35 jusqu'à mon15),
     InterstitialEveryNLevels 3, InterstitialMinGapSeconds 300 (180 jusqu'au 16 nov., fr59), FirstSessionAds 0, BannerEnabled false) ; Core/AdPolicy.cs.
     La régie ne naît qu'au niveau 5 (20 jusqu'à mon15, 24 nov.), à l'accueil ou sur la carte (View/Pubs.cs : avant, ni SDK, ni formulaire, ni réseau).
@@ -60,16 +60,8 @@
     Installation-specific ID: Used for operational purposes related to the serving of contextual advertisements »).
     Refus : « If a user opts out or if consent data is missing, only contextual ads are shown » (docs.unity.com, ads-unity
     4.20, intro-to-dev-consent ; docs/PUBS.md, mon21).
-  - AppLovin : AUCUNE page de déclaration Play publiée le 27 nov. (support.applovin.com/en/max/android/overview/
-    data-and-privacy-policies rend « 404 Page not found », max.applovin.com/documentation/... une page vide). Source
-    retenue : sa politique https://legal.applovin.com/privacy/ (Content Effective Date : August 6, 2026), « If you are a
-    consumer who downloads and uses an application which contains the AppLovin SDK [...] we may collect » : marque, modèle,
-    système ; écran, batterie, stockage, mémoire ; pays, fuseau, langue ; réseau ; adresse IP ; « Advertising IDs
-    (IDFA/GAID/Amazon Advertising ID) » ; « App Set IDs » ; « Name, properties, performance, session information » de
-    l'appli ; « Email addresses, phone numbers, and Publisher User IDs (if provided by publisher) » : le jeu n'en donne
-    aucun. Usages : servir et mesurer les pubs, sécurité et fraude, personnalisation. Refus : « If the user does not consent
-    to interest-based advertising, set the user consent flag accordingly, then initialize the AppLovin SDK and start
-    requesting ads » (developers.axon.ai, MAX Android, Privacy ; docs/PUBS.md, mon21) ; l'adaptateur de Google lit l'UMP.
+  - AppLovin : retirée le 28 nov. (mon23) avant toute mise en service : AppLovin n'accepte plus de nouveaux éditeurs
+    (réponse au fondateur le 28 nov.), elle n'aurait jamais servi de pub. Son SDK n'est plus dans le build.
   - UMP / RGPD : https://developers.google.com/admob/android/privacy ; usage des données par Google :
     https://policies.google.com/technologies/partner-sites ; conservation : https://policies.google.com/technologies/retention
   - Firebase : https://firebase.google.com/support/privacy ; https://firebase.google.com/docs/android/play-data-disclosure
@@ -86,7 +78,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Acorn Crew privacy policy: no account, local save, ads by Google AdMob (with Unity Ads and AppLovin bidding through it) and Google's consent form, purchases through Google Play, statistics only with your consent.">
+<meta name="description" content="Acorn Crew privacy policy: no account, local save, ads by Google AdMob (with Unity Ads bidding through it) and Google's consent form, purchases through Google Play, statistics only with your consent.">
 <title>Acorn Crew — Privacy Policy · Politique de confidentialité</title>
 <style>
 :root{color-scheme:light dark;--bg:#fbf6ec;--fg:#3a2918;--mute:#7b6750;--accent:#8c4a12;--line:#e5d9c4;--chip:#fff}
@@ -140,14 +132,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== ENGLISH -->
 <section id="en" lang="en">
 <h1>Acorn Crew — Privacy Policy</h1>
-<p class="date">Effective date: November 27, 2026</p>
+<p class="date">Effective date: November 28, 2026</p>
 <p><strong>Acorn Crew</strong> (Android package <code>com.goodapps.acorncrew</code>) is a puzzle game published by GoodApps Studio (“we”). This page explains, in plain words, what the game keeps on your device, what it sends, to whom, and the choices you have.</p>
 
 <div class="short">
 <h2>In short</h2>
 <ul>
 <li><strong>No account to create</strong>, no password. Your progress stays <strong>on your device</strong>. If you use <strong>Google Play Games</strong>, the game links to your Play Games profile (Google signs you in by itself) and keeps a copy of your progress there; nothing is sent to a server of ours.</li>
-<li>The game shows <strong>ads served by Google AdMob</strong>: videos you choose to watch (from level 5) and, from level 15, a full-screen ad between some levels. Google’s ad service, and the two networks that bid through it (Unity Ads, AppLovin), receive your IP address, how you interact with ads, technical data and your device’s <strong>advertising ID</strong>. Where the law requires it (EU, UK, Switzerland…), <strong>Google’s consent form</strong> asks you first, and you can reopen it in Settings → <strong>“Ad choices”</strong>.</li>
+<li>The game shows <strong>ads served by Google AdMob</strong>: videos you choose to watch (from level 5) and, from level 15, a full-screen ad between some levels. Google’s ad service, and the network that bids through it (Unity Ads), receive your IP address, how you interact with ads, technical data and your device’s <strong>advertising ID</strong>. Where the law requires it (EU, UK, Switzerland…), <strong>Google’s consent form</strong> asks you first, and you can reopen it in Settings → <strong>“Ad choices”</strong>.</li>
 <li><strong>In-app purchases</strong> (such as “No ads”) are optional and processed by <strong>Google Play</strong>. We never see your payment details.</li>
 <li>Gameplay statistics and crash reports go to Google Firebase <strong>only if you choose “Yes, happy to”</strong>. They never include your advertising ID and are never used for ads.</li>
 <li>Never your name, email or contacts. We never sell data.</li>
@@ -162,15 +154,15 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p><strong>Sending a picture to a friend:</strong> when you tap the share icon on a finished picture, the game draws an image of it (the picture, the name of the game, a link to its Google Play page), keeps it in its private cache (the next one replaces it) and opens Android’s share sheet. The image goes only to the app and the people you choose there; nothing leaves if you close the sheet, and we never receive it.</p>
 
 <h2>2. Ads</h2>
-<p><strong>Who serves them:</strong> Google AdMob (the Google Mobile Ads SDK). For each ad, AdMob runs an auction in which two other ad networks can also bid, through Google’s mediation: <strong>Unity Ads</strong> (Unity Technologies) and <strong>AppLovin</strong> (AppLovin Corp.). The winning ad is shown in the same places, listed below. There are no other networks and no banners.</p>
+<p><strong>Who serves them:</strong> Google AdMob (the Google Mobile Ads SDK). For each ad, AdMob runs an auction in which another ad network can also bid, through Google’s mediation: <strong>Unity Ads</strong> (Unity Technologies). The winning ad is shown in the same places, listed below. There are no other networks and no banners.</p>
 <ul>
 <li><strong>From level 20</strong>, in the “Your lives” panel, the button <strong>“Watch a video (+1)”</strong> gives you one life for a video. It is always your choice, at most 10 a day.</li>
 <li><strong>From level 15</strong>, a full-screen ad may appear when you move on after winning a level: at most one every 3 levels won and 5 minutes apart. Never after a lost level, never during your first session, never on event levels.</li>
 <li>Before you reach level 5, the ad service is not even started: no ad data leaves your device.</li>
 </ul>
 <p><strong>What Google’s ad service collects</strong> (Google’s own list for its SDK): your <strong>IP address</strong>, which may be used to estimate your general location; <strong>interactions</strong> such as app launch, taps and video views; <strong>diagnostics</strong> such as app launch time, hangs and energy use; and <strong>identifiers</strong>: your device’s <strong>advertising ID</strong> and app set ID. This data is encrypted in transit (TLS). Google uses it to show and measure ads and to prevent fraud, under its own privacy policy.</p>
-<p><strong>What Unity Ads and AppLovin collect</strong> (their own lists, read on November 27, 2026): when the game asks for an ad, their SDKs receive your <strong>IP address</strong> (approximate location: country, time zone), <strong>device data</strong> (model, Android version, language, screen, network, battery, memory), <strong>diagnostics</strong> (ad loading and performance), <strong>identifiers</strong> (advertising ID, app set ID, an identifier of their own), how you <strong>interact with their ads</strong> (views, taps, completed videos) and how much the game is used. Unity Ads also lists purchase history in its declaration. The game never gives them your name, email or phone number. They use this data to show, measure and analyse ads, to prevent fraud and, if you accept it or outside the places where Google’s form appears, to tailor ads to your interests, under their own privacy policies (<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>, <a href="https://legal.applovin.com/privacy/">AppLovin</a>). Unity Ads states that it encrypts this data in transit.</p>
-<p><strong>Google’s consent form:</strong> in the European Economic Area, the United Kingdom, Switzerland and other places where Google requires it, Google’s form opens once, the first time ads can appear (on the home screen or the map, never during a level). No ad is requested before you answer. You choose whether Google may personalise ads and use your data for the purposes it lists. If you refuse, Google may still show non-personalised or limited ads, which use less data (for example to count ads and prevent fraud). Your answer reaches Unity Ads and AppLovin through the signal of Google’s form: if you refuse, they can only bid with ads that are not based on your interests (contextual ads).</p>
+<p><strong>What Unity Ads collects</strong> (its own list, read on November 27, 2026): when the game asks for an ad, its SDK receives your <strong>IP address</strong> (approximate location: country, time zone), <strong>device data</strong> (model, Android version, language, screen, network, battery, memory), <strong>diagnostics</strong> (ad loading and performance), <strong>identifiers</strong> (advertising ID, app set ID, an identifier of its own), how you <strong>interact with its ads</strong> (views, taps, completed videos) and how much the game is used. It also lists purchase history in its declaration. The game never gives it your name, email or phone number. It uses this data to show, measure and analyse ads, to prevent fraud and, if you accept it or outside the places where Google’s form appears, to tailor ads to your interests, under its own privacy policy (<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>). Unity Ads states that it encrypts this data in transit.</p>
+<p><strong>Google’s consent form:</strong> in the European Economic Area, the United Kingdom, Switzerland and other places where Google requires it, Google’s form opens once, the first time ads can appear (on the home screen or the map, never during a level). No ad is requested before you answer. You choose whether Google may personalise ads and use your data for the purposes it lists. If you refuse, Google may still show non-personalised or limited ads, which use less data (for example to count ads and prevent fraud). Your answer reaches Unity Ads through the signal of Google’s form: if you refuse, it can only bid with ads that are not based on your interests (contextual ads).</p>
 <p><strong>Change your ad choices:</strong> Settings → <strong>“Ad choices”</strong> reopens Google’s form (the line appears where the form applies). On any Android phone, you can also reset or delete your advertising ID in the system settings (Privacy → Ads, or Google → Ads, depending on the phone).</p>
 <p><strong>“No ads”:</strong> this purchase removes the ads between levels for good. The videos you choose to watch stay available, so the ad service stays active for them.</p>
 <p>Ads and statistics are two separate choices: saying yes to statistics does not personalise ads, and accepting ads does not turn statistics on.</p>
@@ -213,14 +205,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <ul>
 <li><strong>Analytics:</strong> detailed event data is kept for 2 months, then deleted. Aggregated reports (totals such as “number of players who reached level 10”) contain no identifier and may be kept longer.</li>
 <li><strong>Crashlytics:</strong> crash reports and their identifiers are kept for 90 days.</li>
-<li><strong>Ads:</strong> Google keeps the data its ad service collects according to its own retention rules (link below). Unity Ads and AppLovin keep theirs under their own policies (linked in section 2).</li>
+<li><strong>Ads:</strong> Google keeps the data its ad service collects according to its own retention rules (link below). Unity Ads keeps its own under its own policy (linked in section 2).</li>
 </ul>
 <p>Saying no stops any new statistics; what was sent before follows these periods. Because this data contains no name or contact details, we usually cannot tell which data is yours. If you would like us to try to delete it, write to us (see Contact).</p>
 
 <h2>8. Who processes the data, and where</h2>
 <p><strong>Statistics:</strong> Google processes them on our behalf, as a service provider (“data processor”), under the Firebase terms and their data processing and security terms. We have switched off advertising signals in Firebase: your statistics are never linked to ads.</p>
-<p><strong>Ads:</strong> Google receives the ad data described in section 2 and uses it for ads, measurement and fraud prevention under its own policies, including its EU user consent policy. Unity Ads (Unity Technologies) and AppLovin (AppLovin Corp.) receive the data described in section 2 and use it under their own policies; they may process it outside the EU, notably in the United States. <strong>Purchases:</strong> Google Play handles payments.</p>
-<p>Data is encrypted in transit and may be processed in any country where Google has facilities, with the safeguards set out in Google’s terms. We share no data outside these Google services and the two ad networks named in section 2, and we never sell it.</p>
+<p><strong>Ads:</strong> Google receives the ad data described in section 2 and uses it for ads, measurement and fraud prevention under its own policies, including its EU user consent policy. Unity Ads (Unity Technologies) receives the data described in section 2 and uses it under its own policy; it may process it outside the EU, notably in the United States. <strong>Purchases:</strong> Google Play handles payments.</p>
+<p>Data is encrypted in transit and may be processed in any country where Google has facilities, with the safeguards set out in Google’s terms. We share no data outside these Google services and Unity Ads, the ad network named in section 2, and we never sell it.</p>
 <p>More: <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Privacy and Security in Firebase</a> · <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">How Google uses information from apps that use its services</a> · <a href="https://policies.google.com/technologies/retention" rel="noopener noreferrer">How Google retains data</a> · <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a></p>
 
 <h2>9. Permissions</h2>
@@ -233,7 +225,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p>Acorn Crew is currently published on Android (Google Play) only. This page will be updated before any other version is released.</p>
 
 <h2>12. Your rights</h2>
-<p>Depending on where you live (for example under the GDPR in Europe), you can ask to access, correct or delete your data, or object to its use. You can withdraw your consent at any time in Settings (see section 6), without losing anything in the game. You can also complain to your data protection authority (in France, the CNIL). For Unity Ads and AppLovin, you can also write to them directly (their policies are linked in section 2).</p>
+<p>Depending on where you live (for example under the GDPR in Europe), you can ask to access, correct or delete your data, or object to its use. You can withdraw your consent at any time in Settings (see section 6), without losing anything in the game. You can also complain to your data protection authority (in France, the CNIL). For Unity Ads, you can also write to it directly (its policy is linked in section 2).</p>
 
 <h2>13. Changes</h2>
 <p>If this policy changes, we will update this page and the date at the top before the version concerned is released.</p>
@@ -245,14 +237,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== FRANÇAIS -->
 <section id="fr" lang="fr">
 <h1>Acorn Crew — Politique de confidentialité</h1>
-<p class="date">Date d’effet : 27 novembre 2026</p>
+<p class="date">Date d’effet : 28 novembre 2026</p>
 <p><strong>Acorn Crew</strong> (package Android <code>com.goodapps.acorncrew</code>) est un jeu de réflexion édité par GoodApps Studio (« nous »). Cette page explique simplement ce que le jeu garde sur votre appareil, ce qu’il envoie, à qui, et ce que vous pouvez choisir.</p>
 
 <div class="short">
 <h2>L’essentiel</h2>
 <ul>
 <li><strong>Aucun compte à créer</strong>, aucun mot de passe. Votre progression reste <strong>sur votre appareil</strong>. Si vous utilisez <strong>Google Play Jeux</strong>, le jeu se relie à votre profil Play Jeux (Google vous connecte tout seul) et y garde une copie de votre partie ; rien n’est envoyé à un serveur à nous.</li>
-<li>Le jeu affiche des <strong>publicités servies par Google AdMob</strong> : des vidéos que vous choisissez de regarder (dès le niveau 5) et, dès le niveau 15, une pub plein écran entre certains niveaux. La régie de Google, et les deux régies qui enchérissent par elle (Unity Ads, AppLovin), reçoivent votre adresse IP, vos interactions avec les pubs, des données techniques et l’<strong>identifiant publicitaire</strong> de l’appareil. Là où la loi l’exige (UE, Royaume-Uni, Suisse…), le <strong>formulaire de consentement de Google</strong> vous demande d’abord votre accord, et vous le rouvrez dans les Réglages → <strong>« Choix des pubs »</strong>.</li>
+<li>Le jeu affiche des <strong>publicités servies par Google AdMob</strong> : des vidéos que vous choisissez de regarder (dès le niveau 5) et, dès le niveau 15, une pub plein écran entre certains niveaux. La régie de Google, et la régie qui enchérit par elle (Unity Ads), reçoivent votre adresse IP, vos interactions avec les pubs, des données techniques et l’<strong>identifiant publicitaire</strong> de l’appareil. Là où la loi l’exige (UE, Royaume-Uni, Suisse…), le <strong>formulaire de consentement de Google</strong> vous demande d’abord votre accord, et vous le rouvrez dans les Réglages → <strong>« Choix des pubs »</strong>.</li>
 <li>Les <strong>achats intégrés</strong> (comme « Sans pub ») sont facultatifs et traités par <strong>Google Play</strong>. Nous ne voyons jamais vos données de paiement.</li>
 <li>Les statistiques de jeu et les rapports de plantage partent vers Google Firebase <strong>seulement si vous choisissez « Oui, volontiers »</strong>. Ils ne contiennent jamais votre identifiant publicitaire et ne servent jamais à la publicité.</li>
 <li>Jamais votre nom, votre e-mail ni vos contacts. Nous ne vendons aucune donnée.</li>
@@ -267,15 +259,15 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p><strong>Envoyer un dessin à un ami :</strong> quand vous touchez l’icône de partage d’un dessin fini, le jeu en dessine une image (le dessin, le nom du jeu, un lien vers sa page Google Play), la garde dans son cache privé (la suivante la remplace) et ouvre la feuille de partage d’Android. L’image ne part que vers l’appli et les personnes que vous y choisissez ; rien ne part si vous fermez la feuille, et elle ne nous parvient jamais.</p>
 
 <h2>2. La publicité</h2>
-<p><strong>Qui la sert :</strong> Google AdMob (le SDK Google Mobile Ads). Pour chaque pub, AdMob organise une enchère où deux autres régies peuvent aussi enchérir, par la médiation de Google : <strong>Unity Ads</strong> (Unity Technologies) et <strong>AppLovin</strong> (AppLovin Corp.). La pub retenue s’affiche aux mêmes endroits, décrits ci-dessous. Aucune autre régie, aucune bannière.</p>
+<p><strong>Qui la sert :</strong> Google AdMob (le SDK Google Mobile Ads). Pour chaque pub, AdMob organise une enchère où une autre régie peut aussi enchérir, par la médiation de Google : <strong>Unity Ads</strong> (Unity Technologies). La pub retenue s’affiche aux mêmes endroits, décrits ci-dessous. Aucune autre régie, aucune bannière.</p>
 <ul>
 <li><strong>Dès le niveau 20</strong>, dans le panneau « Tes vies », le bouton <strong>« Une petite vidéo (+1) »</strong> donne une vie contre une vidéo. C’est toujours votre choix, 10 fois par jour au plus.</li>
 <li><strong>Dès le niveau 15</strong>, une pub plein écran peut apparaître quand vous passez à la suite après un niveau gagné : une au plus tous les 3 niveaux gagnés, à 5 minutes d’écart au moins. Jamais après un niveau perdu, jamais pendant votre première séance, jamais sur un niveau d’événement.</li>
 <li>Avant le niveau 5, la régie n’est même pas lancée : aucune donnée publicitaire ne quitte l’appareil.</li>
 </ul>
 <p><strong>Ce que la régie de Google collecte</strong> (la liste de Google pour son SDK) : votre <strong>adresse IP</strong>, qui peut servir à estimer votre position générale ; des <strong>interactions</strong> comme le lancement de l’appli, les taps et les vidéos vues ; des <strong>diagnostics</strong> comme le temps de lancement, les blocages et la consommation d’énergie ; des <strong>identifiants</strong> : l’<strong>identifiant publicitaire</strong> de l’appareil et l’app set ID. Ces données sont chiffrées en transit (TLS). Google s’en sert pour afficher et mesurer les pubs et pour lutter contre la fraude, selon ses propres règles de confidentialité.</p>
-<p><strong>Ce que collectent Unity Ads et AppLovin</strong> (leurs propres listes, relues le 27 novembre 2026) : quand le jeu demande une pub, leurs SDK reçoivent votre <strong>adresse IP</strong> (position approximative : pays, fuseau horaire), des <strong>données de l’appareil</strong> (modèle, version d’Android, langue, écran, réseau, batterie, mémoire), des <strong>diagnostics</strong> (chargement et performances des pubs), des <strong>identifiants</strong> (identifiant publicitaire, app set ID, un identifiant qui leur est propre), vos <strong>interactions avec leurs pubs</strong> (vues, taps, vidéos regardées jusqu’au bout) et le temps passé dans le jeu. Unity Ads cite aussi l’historique d’achats dans sa déclaration. Le jeu ne leur donne jamais votre nom, votre e-mail ni votre numéro de téléphone. Elles s’en servent pour afficher, mesurer et analyser les pubs, lutter contre la fraude et, si vous l’acceptez ou hors des pays où le formulaire de Google s’affiche, adapter les pubs à vos centres d’intérêt, selon leurs propres politiques de confidentialité (<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>, <a href="https://legal.applovin.com/privacy/">AppLovin</a>). Unity Ads déclare chiffrer ces données pendant leur transfert.</p>
-<p><strong>Le formulaire de consentement de Google :</strong> dans l’Espace économique européen, au Royaume-Uni, en Suisse et partout où Google l’exige, son formulaire s’ouvre une fois, la première fois qu’une pub peut apparaître (à l’accueil ou sur la carte, jamais pendant un niveau). Aucune pub n’est demandée avant votre réponse. Vous choisissez si Google peut personnaliser les pubs et utiliser vos données pour les finalités qu’il liste. Si vous refusez, Google peut encore afficher des pubs non personnalisées ou limitées, qui utilisent moins de données (par exemple pour compter les pubs et lutter contre la fraude). Votre réponse parvient à Unity Ads et AppLovin par le signal du formulaire de Google : si vous refusez, elles ne peuvent enchérir qu’avec des pubs qui ne reposent pas sur vos centres d’intérêt (pubs contextuelles).</p>
+<p><strong>Ce que collecte Unity Ads</strong> (sa propre liste, relue le 27 novembre 2026) : quand le jeu demande une pub, son SDK reçoit votre <strong>adresse IP</strong> (position approximative : pays, fuseau horaire), des <strong>données de l’appareil</strong> (modèle, version d’Android, langue, écran, réseau, batterie, mémoire), des <strong>diagnostics</strong> (chargement et performances des pubs), des <strong>identifiants</strong> (identifiant publicitaire, app set ID, un identifiant qui lui est propre), vos <strong>interactions avec ses pubs</strong> (vues, taps, vidéos regardées jusqu’au bout) et le temps passé dans le jeu. Sa déclaration cite aussi l’historique d’achats. Le jeu ne lui donne jamais votre nom, votre e-mail ni votre numéro de téléphone. Unity Ads s’en sert pour afficher, mesurer et analyser les pubs, lutter contre la fraude et, si vous l’acceptez ou hors des pays où le formulaire de Google s’affiche, adapter les pubs à vos centres d’intérêt, selon sa propre politique de confidentialité (<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>). Unity Ads déclare chiffrer ces données pendant leur transfert.</p>
+<p><strong>Le formulaire de consentement de Google :</strong> dans l’Espace économique européen, au Royaume-Uni, en Suisse et partout où Google l’exige, son formulaire s’ouvre une fois, la première fois qu’une pub peut apparaître (à l’accueil ou sur la carte, jamais pendant un niveau). Aucune pub n’est demandée avant votre réponse. Vous choisissez si Google peut personnaliser les pubs et utiliser vos données pour les finalités qu’il liste. Si vous refusez, Google peut encore afficher des pubs non personnalisées ou limitées, qui utilisent moins de données (par exemple pour compter les pubs et lutter contre la fraude). Votre réponse parvient à Unity Ads par le signal du formulaire de Google : si vous refusez, elle ne peut enchérir qu’avec des pubs qui ne reposent pas sur vos centres d’intérêt (pubs contextuelles).</p>
 <p><strong>Changer vos choix :</strong> Réglages → <strong>« Choix des pubs »</strong> rouvre le formulaire de Google (la ligne apparaît là où le formulaire s’applique). Sur tout téléphone Android, vous pouvez aussi réinitialiser ou supprimer votre identifiant publicitaire dans les paramètres du système (Confidentialité → Annonces, ou Google → Annonces, selon le téléphone).</p>
 <p><strong>« Sans pub » :</strong> cet achat retire pour de bon les pubs entre les niveaux. Les vidéos que vous choisissez de regarder restent proposées : la régie reste donc active pour elles.</p>
 <p>Pubs et statistiques sont deux choix séparés : dire oui aux statistiques ne personnalise pas les pubs, et accepter les pubs n’allume pas les statistiques.</p>
@@ -318,14 +310,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <ul>
 <li><strong>Analytics :</strong> les données détaillées des événements sont gardées 2 mois, puis effacées. Les rapports agrégés (des totaux comme « nombre de joueurs arrivés au niveau 10 ») ne contiennent aucun identifiant et peuvent être gardés plus longtemps.</li>
 <li><strong>Crashlytics :</strong> les rapports de plantage et leurs identifiants sont gardés 90 jours.</li>
-<li><strong>Pubs :</strong> Google garde les données de sa régie selon ses propres règles de conservation (lien plus bas). Unity Ads et AppLovin gardent les leurs selon leurs propres politiques (liens au §2).</li>
+<li><strong>Pubs :</strong> Google garde les données de sa régie selon ses propres règles de conservation (lien plus bas). Unity Ads garde les siennes selon sa propre politique (lien au §2).</li>
 </ul>
 <p>Dire non arrête toute nouvelle statistique ; ce qui est déjà parti suit ces durées. Ces données ne contenant ni nom ni coordonnées, nous ne savons en général pas lesquelles sont les vôtres. Si vous souhaitez que nous essayions de les effacer, écrivez-nous (voir Contact).</p>
 
 <h2>8. Qui traite les données, et où</h2>
 <p><strong>Statistiques :</strong> Google les traite pour notre compte, comme sous-traitant (« data processor »), selon les conditions de Firebase et ses conditions de traitement et de sécurité des données. Nous avons coupé les signaux publicitaires dans Firebase : vos statistiques ne sont jamais reliées aux pubs.</p>
-<p><strong>Pubs :</strong> Google reçoit les données décrites au §2 et s’en sert pour la publicité, la mesure et la lutte contre la fraude selon ses propres règles, dont sa politique de consentement des utilisateurs de l’UE. Unity Ads (Unity Technologies) et AppLovin (AppLovin Corp.) reçoivent les données décrites au §2 et s’en servent selon leurs propres politiques ; elles peuvent les traiter hors de l’UE, notamment aux États-Unis. <strong>Achats :</strong> Google Play traite les paiements.</p>
-<p>Les données sont chiffrées en transit et peuvent être traitées dans tout pays où Google a des installations, avec les garanties prévues par les conditions de Google. Nous ne partageons aucune donnée en dehors de ces services de Google et des deux régies nommées au §2, et nous n’en vendons jamais.</p>
+<p><strong>Pubs :</strong> Google reçoit les données décrites au §2 et s’en sert pour la publicité, la mesure et la lutte contre la fraude selon ses propres règles, dont sa politique de consentement des utilisateurs de l’UE. Unity Ads (Unity Technologies) reçoit les données décrites au §2 et s’en sert selon sa propre politique ; elle peut les traiter hors de l’UE, notamment aux États-Unis. <strong>Achats :</strong> Google Play traite les paiements.</p>
+<p>Les données sont chiffrées en transit et peuvent être traitées dans tout pays où Google a des installations, avec les garanties prévues par les conditions de Google. Nous ne partageons aucune donnée en dehors de ces services de Google et d’Unity Ads, la régie nommée au §2, et nous n’en vendons jamais.</p>
 <p>En savoir plus : <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Confidentialité et sécurité dans Firebase</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=fr" rel="noopener noreferrer">Comment Google utilise les données des applis qui utilisent ses services</a> · <a href="https://policies.google.com/technologies/retention?hl=fr" rel="noopener noreferrer">Comment Google conserve les données</a> · <a href="https://policies.google.com/privacy?hl=fr" rel="noopener noreferrer">Règles de confidentialité de Google</a></p>
 
 <h2>9. Autorisations</h2>
@@ -338,7 +330,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p>Acorn Crew n’est publié aujourd’hui que sur Android (Google Play). Cette page sera mise à jour avant la sortie de toute autre version.</p>
 
 <h2>12. Vos droits</h2>
-<p>Selon l’endroit où vous vivez (par exemple avec le RGPD en Europe), vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, ou vous opposer à leur utilisation. Vous pouvez retirer votre consentement à tout moment dans les Réglages (voir §6), sans rien perdre dans le jeu. Vous pouvez aussi saisir votre autorité de protection des données (en France, la CNIL). Pour Unity Ads et AppLovin, vous pouvez aussi leur écrire directement (leurs politiques sont liées au §2).</p>
+<p>Selon l’endroit où vous vivez (par exemple avec le RGPD en Europe), vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, ou vous opposer à leur utilisation. Vous pouvez retirer votre consentement à tout moment dans les Réglages (voir §6), sans rien perdre dans le jeu. Vous pouvez aussi saisir votre autorité de protection des données (en France, la CNIL). Pour Unity Ads, vous pouvez aussi lui écrire directement (sa politique est liée au §2).</p>
 
 <h2>13. Modifications</h2>
 <p>Si cette politique change, nous mettrons à jour cette page et la date en haut avant la sortie de la version concernée.</p>
@@ -350,14 +342,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== ESPAÑOL -->
 <section id="es" lang="es">
 <h1>Acorn Crew — Política de privacidad</h1>
-<p class="date">Fecha de entrada en vigor: 27 de noviembre de 2026</p>
+<p class="date">Fecha de entrada en vigor: 28 de noviembre de 2026</p>
 <p><strong>Acorn Crew</strong> (paquete Android <code>com.goodapps.acorncrew</code>) es un juego de puzles publicado por GoodApps Studio («nosotros»). Esta página explica, con palabras sencillas, qué guarda el juego en tu dispositivo, qué envía, a quién, y qué puedes elegir.</p>
 
 <div class="short">
 <h2>En resumen</h2>
 <ul>
 <li><strong>Sin cuenta que crear</strong>, sin contraseña. Tu progreso se queda <strong>en tu dispositivo</strong>. Si usas <strong>Google Play Juegos</strong>, el juego se vincula a tu perfil de Play Juegos (Google inicia la sesión por sí solo) y guarda allí una copia de tu partida; no se envía nada a ningún servidor nuestro.</li>
-<li>El juego muestra <strong>anuncios servidos por Google AdMob</strong>: vídeos que eliges ver (desde el nivel 5) y, desde el nivel 15, un anuncio a pantalla completa entre algunos niveles. El servicio de anuncios de Google, y las dos redes que pujan a través de él (Unity Ads, AppLovin), reciben tu dirección IP, tus interacciones con los anuncios, datos técnicos y el <strong>ID de publicidad</strong> del dispositivo. Donde la ley lo exige (UE, Reino Unido, Suiza…), el <strong>formulario de consentimiento de Google</strong> te pregunta primero, y puedes volver a abrirlo en Ajustes → <strong>«Opciones de anuncios»</strong>.</li>
+<li>El juego muestra <strong>anuncios servidos por Google AdMob</strong>: vídeos que eliges ver (desde el nivel 5) y, desde el nivel 15, un anuncio a pantalla completa entre algunos niveles. El servicio de anuncios de Google, y la red que puja a través de él (Unity Ads), reciben tu dirección IP, tus interacciones con los anuncios, datos técnicos y el <strong>ID de publicidad</strong> del dispositivo. Donde la ley lo exige (UE, Reino Unido, Suiza…), el <strong>formulario de consentimiento de Google</strong> te pregunta primero, y puedes volver a abrirlo en Ajustes → <strong>«Opciones de anuncios»</strong>.</li>
 <li>Las <strong>compras integradas</strong> (como «Sin anuncios») son opcionales y las procesa <strong>Google Play</strong>. Nunca vemos tus datos de pago.</li>
 <li>Las estadísticas de juego y los informes de fallos se envían a Google Firebase <strong>solo si eliges «Sí, claro»</strong>. Nunca incluyen tu ID de publicidad y nunca se usan para anuncios.</li>
 <li>Nunca tu nombre, tu correo ni tus contactos. Nunca vendemos datos.</li>
@@ -372,15 +364,15 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p><strong>Enviar un dibujo a un amigo:</strong> cuando tocas el icono de compartir de un dibujo terminado, el juego crea una imagen (el dibujo, el nombre del juego, un enlace a su página de Google Play), la guarda en su caché privada (la siguiente la reemplaza) y abre el menú para compartir de Android. La imagen solo va a la app y a las personas que elijas allí; no sale nada si cierras el menú, y nunca nos llega.</p>
 
 <h2>2. Anuncios</h2>
-<p><strong>Quién los sirve:</strong> Google AdMob (el SDK de Google Mobile Ads). Para cada anuncio, AdMob organiza una subasta en la que otras dos redes publicitarias también pueden pujar, mediante la mediación de Google: <strong>Unity Ads</strong> (Unity Technologies) y <strong>AppLovin</strong> (AppLovin Corp.). El anuncio ganador se muestra en los mismos lugares, descritos abajo. No hay otras redes ni banners.</p>
+<p><strong>Quién los sirve:</strong> Google AdMob (el SDK de Google Mobile Ads). Para cada anuncio, AdMob organiza una subasta en la que otra red publicitaria también puede pujar, mediante la mediación de Google: <strong>Unity Ads</strong> (Unity Technologies). El anuncio ganador se muestra en los mismos lugares, descritos abajo. No hay otras redes ni banners.</p>
 <ul>
 <li><strong>Desde el nivel 20</strong>, en el panel «Tus vidas», el botón <strong>«Ver un vídeo (+1)»</strong> te da una vida a cambio de un vídeo. Siempre es tu elección, como máximo 10 al día.</li>
 <li><strong>Desde el nivel 15</strong>, puede aparecer un anuncio a pantalla completa al continuar tras ganar un nivel: como máximo uno cada 3 niveles ganados y con 5 minutos de separación. Nunca tras un nivel perdido, nunca en tu primera sesión, nunca en niveles de evento.</li>
 <li>Antes del nivel 5, el servicio de anuncios ni siquiera se inicia: ningún dato publicitario sale del dispositivo.</li>
 </ul>
 <p><strong>Lo que recoge el servicio de anuncios de Google</strong> (la lista de Google para su SDK): tu <strong>dirección IP</strong>, que puede usarse para estimar tu ubicación general; <strong>interacciones</strong> como el inicio de la app, los toques y los vídeos vistos; <strong>diagnósticos</strong> como el tiempo de inicio, los bloqueos y el consumo de energía; e <strong>identificadores</strong>: el <strong>ID de publicidad</strong> del dispositivo y el app set ID. Estos datos se cifran en tránsito (TLS). Google los usa para mostrar y medir anuncios y para prevenir el fraude, según su propia política de privacidad.</p>
-<p><strong>Lo que recogen Unity Ads y AppLovin</strong> (sus propias listas, leídas el 27 de noviembre de 2026): cuando el juego pide un anuncio, sus SDK reciben tu <strong>dirección IP</strong> (ubicación aproximada: país, zona horaria), <strong>datos del dispositivo</strong> (modelo, versión de Android, idioma, pantalla, red, batería, memoria), <strong>diagnósticos</strong> (carga y rendimiento de los anuncios), <strong>identificadores</strong> (ID de publicidad, app set ID, un identificador propio), tus <strong>interacciones con sus anuncios</strong> (vistas, toques, vídeos vistos hasta el final) y cuánto se usa el juego. Unity Ads también menciona el historial de compras en su declaración. El juego nunca les da tu nombre, tu correo ni tu número de teléfono. Usan estos datos para mostrar, medir y analizar anuncios, prevenir el fraude y, si lo aceptas o fuera de los lugares donde aparece el formulario de Google, adaptar los anuncios a tus intereses, según sus propias políticas de privacidad (<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>, <a href="https://legal.applovin.com/privacy/">AppLovin</a>). Unity Ads declara que cifra estos datos durante la transferencia.</p>
-<p><strong>El formulario de consentimiento de Google:</strong> en el Espacio Económico Europeo, el Reino Unido, Suiza y otros lugares donde Google lo exige, su formulario se abre una vez, la primera vez que pueden aparecer anuncios (en la pantalla de inicio o en el mapa, nunca durante un nivel). No se pide ningún anuncio antes de tu respuesta. Tú eliges si Google puede personalizar los anuncios y usar tus datos para los fines que indica. Si te niegas, Google puede seguir mostrando anuncios no personalizados o limitados, que usan menos datos (por ejemplo, para contar anuncios y prevenir el fraude). Tu respuesta llega a Unity Ads y AppLovin mediante la señal del formulario de Google: si te niegas, solo pueden pujar con anuncios que no se basan en tus intereses (anuncios contextuales).</p>
+<p><strong>Lo que recoge Unity Ads</strong> (su propia lista, leída el 27 de noviembre de 2026): cuando el juego pide un anuncio, su SDK recibe tu <strong>dirección IP</strong> (ubicación aproximada: país, zona horaria), <strong>datos del dispositivo</strong> (modelo, versión de Android, idioma, pantalla, red, batería, memoria), <strong>diagnósticos</strong> (carga y rendimiento de los anuncios), <strong>identificadores</strong> (ID de publicidad, app set ID, un identificador propio), tus <strong>interacciones con sus anuncios</strong> (vistas, toques, vídeos vistos hasta el final) y cuánto se usa el juego. Su declaración también menciona el historial de compras. El juego nunca le da tu nombre, tu correo ni tu número de teléfono. Unity Ads usa estos datos para mostrar, medir y analizar anuncios, prevenir el fraude y, si lo aceptas o fuera de los lugares donde aparece el formulario de Google, adaptar los anuncios a tus intereses, según su propia política de privacidad (<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>). Unity Ads declara que cifra estos datos durante la transferencia.</p>
+<p><strong>El formulario de consentimiento de Google:</strong> en el Espacio Económico Europeo, el Reino Unido, Suiza y otros lugares donde Google lo exige, su formulario se abre una vez, la primera vez que pueden aparecer anuncios (en la pantalla de inicio o en el mapa, nunca durante un nivel). No se pide ningún anuncio antes de tu respuesta. Tú eliges si Google puede personalizar los anuncios y usar tus datos para los fines que indica. Si te niegas, Google puede seguir mostrando anuncios no personalizados o limitados, que usan menos datos (por ejemplo, para contar anuncios y prevenir el fraude). Tu respuesta llega a Unity Ads mediante la señal del formulario de Google: si te niegas, solo puede pujar con anuncios que no se basan en tus intereses (anuncios contextuales).</p>
 <p><strong>Cambiar tus opciones:</strong> Ajustes → <strong>«Opciones de anuncios»</strong> vuelve a abrir el formulario de Google (la línea aparece donde se aplica el formulario). En cualquier teléfono Android también puedes restablecer o eliminar tu ID de publicidad en los ajustes del sistema (Privacidad → Anuncios, o Google → Anuncios, según el teléfono).</p>
 <p><strong>«Sin anuncios»:</strong> esta compra quita para siempre los anuncios entre niveles. Los vídeos que eliges ver siguen disponibles, así que el servicio de anuncios sigue activo para ellos.</p>
 <p>Anuncios y estadísticas son dos elecciones separadas: aceptar las estadísticas no personaliza los anuncios, y aceptar los anuncios no activa las estadísticas.</p>
@@ -423,14 +415,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <ul>
 <li><strong>Analytics:</strong> los datos detallados de eventos se guardan 2 meses y luego se borran. Los informes agregados (totales como «número de jugadores que llegaron al nivel 10») no contienen ningún identificador y pueden guardarse más tiempo.</li>
 <li><strong>Crashlytics:</strong> los informes de fallos y sus identificadores se guardan 90 días.</li>
-<li><strong>Anuncios:</strong> Google guarda los datos que recoge su servicio de anuncios según sus propias reglas de conservación (enlace abajo). Unity Ads y AppLovin conservan los suyos según sus propias políticas (enlaces en el apartado 2).</li>
+<li><strong>Anuncios:</strong> Google guarda los datos que recoge su servicio de anuncios según sus propias reglas de conservación (enlace abajo). Unity Ads conserva los suyos según su propia política (enlace en el apartado 2).</li>
 </ul>
 <p>Decir que no detiene cualquier estadística nueva; lo enviado antes sigue estos plazos. Como estos datos no contienen nombre ni datos de contacto, normalmente no podemos saber cuáles son los tuyos. Si quieres que intentemos borrarlos, escríbenos (ver Contacto).</p>
 
 <h2>8. Quién trata los datos, y dónde</h2>
 <p><strong>Estadísticas:</strong> Google las trata en nuestro nombre, como proveedor de servicios («encargado del tratamiento»), según las condiciones de Firebase y sus condiciones de tratamiento y seguridad de datos. Hemos desactivado las señales publicitarias en Firebase: tus estadísticas nunca se vinculan a los anuncios.</p>
-<p><strong>Anuncios:</strong> Google recibe los datos descritos en el apartado 2 y los usa para publicidad, medición y prevención del fraude según sus propias políticas, incluida su política de consentimiento de usuarios de la UE. Unity Ads (Unity Technologies) y AppLovin (AppLovin Corp.) reciben los datos descritos en el apartado 2 y los usan según sus propias políticas; pueden tratarlos fuera de la UE, sobre todo en Estados Unidos. <strong>Compras:</strong> Google Play gestiona los pagos.</p>
-<p>Los datos se cifran en tránsito y pueden tratarse en cualquier país donde Google tenga instalaciones, con las garantías previstas en las condiciones de Google. No compartimos datos fuera de estos servicios de Google y de las dos redes publicitarias nombradas en el apartado 2, y nunca los vendemos.</p>
+<p><strong>Anuncios:</strong> Google recibe los datos descritos en el apartado 2 y los usa para publicidad, medición y prevención del fraude según sus propias políticas, incluida su política de consentimiento de usuarios de la UE. Unity Ads (Unity Technologies) recibe los datos descritos en el apartado 2 y los usa según su propia política; puede tratarlos fuera de la UE, sobre todo en Estados Unidos. <strong>Compras:</strong> Google Play gestiona los pagos.</p>
+<p>Los datos se cifran en tránsito y pueden tratarse en cualquier país donde Google tenga instalaciones, con las garantías previstas en las condiciones de Google. No compartimos datos fuera de estos servicios de Google y de Unity Ads, la red publicitaria nombrada en el apartado 2, y nunca los vendemos.</p>
 <p>Más información: <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Privacidad y seguridad en Firebase</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=es" rel="noopener noreferrer">Cómo usa Google la información de las apps que usan sus servicios</a> · <a href="https://policies.google.com/technologies/retention?hl=es" rel="noopener noreferrer">Cómo conserva Google los datos</a> · <a href="https://policies.google.com/privacy?hl=es" rel="noopener noreferrer">Política de privacidad de Google</a></p>
 
 <h2>9. Permisos</h2>
@@ -443,7 +435,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p>Por ahora Acorn Crew solo está publicado en Android (Google Play). Esta página se actualizará antes de que salga cualquier otra versión.</p>
 
 <h2>12. Tus derechos</h2>
-<p>Según dónde vivas (por ejemplo, con el RGPD en Europa), puedes pedir acceder a tus datos, rectificarlos o borrarlos, u oponerte a su uso. Puedes retirar tu consentimiento en cualquier momento en Ajustes (ver apartado 6), sin perder nada en el juego. También puedes reclamar ante tu autoridad de protección de datos (en España, la AEPD). Para Unity Ads y AppLovin, también puedes escribirles directamente (sus políticas están enlazadas en el apartado 2).</p>
+<p>Según dónde vivas (por ejemplo, con el RGPD en Europa), puedes pedir acceder a tus datos, rectificarlos o borrarlos, u oponerte a su uso. Puedes retirar tu consentimiento en cualquier momento en Ajustes (ver apartado 6), sin perder nada en el juego. También puedes reclamar ante tu autoridad de protección de datos (en España, la AEPD). Para Unity Ads, también puedes escribirle directamente (su política está enlazada en el apartado 2).</p>
 
 <h2>13. Cambios</h2>
 <p>Si esta política cambia, actualizaremos esta página y la fecha de arriba antes de que salga la versión afectada.</p>
@@ -455,14 +447,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== DEUTSCH -->
 <section id="de" lang="de">
 <h1>Acorn Crew — Datenschutzerklärung</h1>
-<p class="date">Gültig ab: 27. November 2026</p>
+<p class="date">Gültig ab: 28. November 2026</p>
 <p><strong>Acorn Crew</strong> (Android-Paket <code>com.goodapps.acorncrew</code>) ist ein Puzzlespiel von GoodApps Studio („wir“). Diese Seite erklärt in einfachen Worten, was das Spiel auf deinem Gerät speichert, was es sendet, an wen, und welche Wahl du hast.</p>
 
 <div class="short">
 <h2>Kurz gesagt</h2>
 <ul>
 <li><strong>Kein Konto nötig</strong>, kein Passwort. Dein Fortschritt bleibt <strong>auf deinem Gerät</strong>. Wenn du <strong>Google Play Spiele</strong> nutzt, verbindet sich das Spiel mit deinem Play Spiele-Profil (Google meldet dich selbst an) und legt dort eine Kopie deines Spielstands ab; an einen Server von uns wird nichts gesendet.</li>
-<li>Das Spiel zeigt <strong>Werbung von Google AdMob</strong>: Videos, die du freiwillig ansiehst (ab Level 5), und ab Level 15 eine Vollbildanzeige zwischen manchen Levels. Der Werbedienst von Google und die zwei Netzwerke, die darüber mitbieten (Unity Ads, AppLovin), erhalten deine IP-Adresse, deine Interaktionen mit der Werbung, technische Daten und die <strong>Werbe-ID</strong> des Geräts. Wo das Gesetz es verlangt (EU, Vereinigtes Königreich, Schweiz …), fragt dich zuerst das <strong>Einwilligungsformular von Google</strong>; du öffnest es wieder unter Einstellungen → <strong>„Werbe-Einstellungen“</strong>.</li>
+<li>Das Spiel zeigt <strong>Werbung von Google AdMob</strong>: Videos, die du freiwillig ansiehst (ab Level 5), und ab Level 15 eine Vollbildanzeige zwischen manchen Levels. Der Werbedienst von Google und das Netzwerk, das darüber mitbietet (Unity Ads), erhalten deine IP-Adresse, deine Interaktionen mit der Werbung, technische Daten und die <strong>Werbe-ID</strong> des Geräts. Wo das Gesetz es verlangt (EU, Vereinigtes Königreich, Schweiz …), fragt dich zuerst das <strong>Einwilligungsformular von Google</strong>; du öffnest es wieder unter Einstellungen → <strong>„Werbe-Einstellungen“</strong>.</li>
 <li><strong>In-App-Käufe</strong> (etwa „Ohne Werbung“) sind freiwillig und werden von <strong>Google Play</strong> abgewickelt. Deine Zahlungsdaten sehen wir nie.</li>
 <li>Spielstatistiken und Absturzberichte gehen an Google Firebase, <strong>nur wenn du „Ja, gerne“ wählst</strong>. Sie enthalten nie deine Werbe-ID und dienen nie der Werbung.</li>
 <li>Nie dein Name, deine E-Mail oder deine Kontakte. Wir verkaufen keine Daten.</li>
@@ -477,15 +469,15 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p><strong>Ein Bild an Freunde senden:</strong> Wenn du bei einem fertigen Bild auf das Teilen-Symbol tippst, erstellt das Spiel ein Bild davon (das Bild, den Namen des Spiels, einen Link zu seiner Google-Play-Seite), legt es in seinem privaten Cache ab (das nächste ersetzt es) und öffnet das Teilen-Menü von Android. Das Bild geht nur an die App und die Personen, die du dort auswählst; nichts wird gesendet, wenn du das Menü schließt, und wir erhalten es nie.</p>
 
 <h2>2. Werbung</h2>
-<p><strong>Wer sie ausliefert:</strong> Google AdMob (das Google Mobile Ads SDK). Für jede Anzeige veranstaltet AdMob eine Auktion, bei der über die Mediation von Google zwei weitere Werbenetzwerke mitbieten können: <strong>Unity Ads</strong> (Unity Technologies) und <strong>AppLovin</strong> (AppLovin Corp.). Die siegreiche Anzeige erscheint an denselben Stellen, wie unten beschrieben. Es gibt keine weiteren Netzwerke und keine Banner.</p>
+<p><strong>Wer sie ausliefert:</strong> Google AdMob (das Google Mobile Ads SDK). Für jede Anzeige veranstaltet AdMob eine Auktion, bei der über die Mediation von Google ein weiteres Werbenetzwerk mitbieten kann: <strong>Unity Ads</strong> (Unity Technologies). Die siegreiche Anzeige erscheint an denselben Stellen, wie unten beschrieben. Es gibt keine weiteren Netzwerke und keine Banner.</p>
 <ul>
 <li><strong>Ab Level 20</strong> gibt dir im Feld „Deine Leben“ die Schaltfläche <strong>„Video ansehen (+1)“</strong> ein Leben für ein Video. Das ist immer deine Wahl, höchstens 10 Mal am Tag.</li>
 <li><strong>Ab Level 15</strong> kann eine Vollbildanzeige erscheinen, wenn du nach einem gewonnenen Level weitermachst: höchstens eine alle 3 gewonnenen Level und mit 5 Minuten Abstand. Nie nach einem verlorenen Level, nie in deiner ersten Sitzung, nie bei Event-Levels.</li>
 <li>Vor Level 5 wird der Werbedienst gar nicht gestartet: Keine Werbedaten verlassen dein Gerät.</li>
 </ul>
 <p><strong>Was der Werbedienst von Google erhebt</strong> (Googles eigene Liste für sein SDK): deine <strong>IP-Adresse</strong>, mit der dein ungefährer Standort geschätzt werden kann; <strong>Interaktionen</strong> wie App-Start, Tippen und angesehene Videos; <strong>Diagnosedaten</strong> wie Startzeit, Hänger und Energieverbrauch; sowie <strong>Kennungen</strong>: die <strong>Werbe-ID</strong> des Geräts und die App-Set-ID. Diese Daten werden bei der Übertragung verschlüsselt (TLS). Google nutzt sie, um Werbung anzuzeigen und zu messen und um Betrug zu verhindern, nach seiner eigenen Datenschutzerklärung.</p>
-<p><strong>Was Unity Ads und AppLovin erheben</strong> (ihre eigenen Listen, gelesen am 27. November 2026): Wenn das Spiel eine Anzeige anfordert, erhalten ihre SDKs deine <strong>IP-Adresse</strong> (ungefährer Standort: Land, Zeitzone), <strong>Gerätedaten</strong> (Modell, Android-Version, Sprache, Bildschirm, Netzwerk, Akku, Speicher), <strong>Diagnosedaten</strong> (Laden und Leistung der Anzeigen), <strong>Kennungen</strong> (Werbe-ID, App-Set-ID, eine eigene Kennung), deine <strong>Interaktionen mit ihren Anzeigen</strong> (Aufrufe, Tippen, zu Ende gesehene Videos) und wie viel das Spiel genutzt wird. Unity Ads nennt in seiner Erklärung außerdem den Kaufverlauf. Das Spiel gibt ihnen nie deinen Namen, deine E-Mail-Adresse oder Telefonnummer. Sie nutzen diese Daten, um Anzeigen auszuliefern, zu messen und auszuwerten, Betrug zu verhindern und, wenn du zustimmst oder außerhalb der Länder mit dem Formular von Google, Anzeigen an deine Interessen anzupassen, nach ihren eigenen Datenschutzerklärungen (<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>, <a href="https://legal.applovin.com/privacy/">AppLovin</a>). Unity Ads gibt an, diese Daten bei der Übertragung zu verschlüsseln.</p>
-<p><strong>Das Einwilligungsformular von Google:</strong> Im Europäischen Wirtschaftsraum, im Vereinigten Königreich, in der Schweiz und überall, wo Google es verlangt, öffnet sich sein Formular einmal, wenn zum ersten Mal Werbung erscheinen kann (auf dem Startbildschirm oder der Karte, nie während eines Levels). Vor deiner Antwort wird keine Werbung angefordert. Du entscheidest, ob Google Werbung personalisieren und deine Daten für die genannten Zwecke nutzen darf. Lehnst du ab, kann Google trotzdem nicht personalisierte oder eingeschränkte Werbung zeigen, die weniger Daten nutzt (zum Beispiel zum Zählen von Anzeigen und gegen Betrug). Deine Antwort erreicht Unity Ads und AppLovin über das Signal des Google-Formulars: Lehnst du ab, können sie nur mit Anzeigen mitbieten, die nicht auf deinen Interessen beruhen (kontextbezogene Werbung).</p>
+<p><strong>Was Unity Ads erhebt</strong> (seine eigene Liste, gelesen am 27. November 2026): Wenn das Spiel eine Anzeige anfordert, erhält sein SDK deine <strong>IP-Adresse</strong> (ungefährer Standort: Land, Zeitzone), <strong>Gerätedaten</strong> (Modell, Android-Version, Sprache, Bildschirm, Netzwerk, Akku, Speicher), <strong>Diagnosedaten</strong> (Laden und Leistung der Anzeigen), <strong>Kennungen</strong> (Werbe-ID, App-Set-ID, eine eigene Kennung), deine <strong>Interaktionen mit seinen Anzeigen</strong> (Aufrufe, Tippen, zu Ende gesehene Videos) und wie viel das Spiel genutzt wird. Unity Ads nennt in seiner Erklärung außerdem den Kaufverlauf. Das Spiel gibt ihm nie deinen Namen, deine E-Mail-Adresse oder Telefonnummer. Unity Ads nutzt diese Daten, um Anzeigen auszuliefern, zu messen und auszuwerten, Betrug zu verhindern und, wenn du zustimmst oder außerhalb der Länder mit dem Formular von Google, Anzeigen an deine Interessen anzupassen, nach seiner eigenen Datenschutzerklärung (<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>). Unity Ads gibt an, diese Daten bei der Übertragung zu verschlüsseln.</p>
+<p><strong>Das Einwilligungsformular von Google:</strong> Im Europäischen Wirtschaftsraum, im Vereinigten Königreich, in der Schweiz und überall, wo Google es verlangt, öffnet sich sein Formular einmal, wenn zum ersten Mal Werbung erscheinen kann (auf dem Startbildschirm oder der Karte, nie während eines Levels). Vor deiner Antwort wird keine Werbung angefordert. Du entscheidest, ob Google Werbung personalisieren und deine Daten für die genannten Zwecke nutzen darf. Lehnst du ab, kann Google trotzdem nicht personalisierte oder eingeschränkte Werbung zeigen, die weniger Daten nutzt (zum Beispiel zum Zählen von Anzeigen und gegen Betrug). Deine Antwort erreicht Unity Ads über das Signal des Google-Formulars: Lehnst du ab, kann es nur mit Anzeigen mitbieten, die nicht auf deinen Interessen beruhen (kontextbezogene Werbung).</p>
 <p><strong>Deine Wahl ändern:</strong> Einstellungen → <strong>„Werbe-Einstellungen“</strong> öffnet das Formular von Google erneut (die Zeile erscheint dort, wo das Formular gilt). Auf jedem Android-Telefon kannst du deine Werbe-ID außerdem in den Systemeinstellungen zurücksetzen oder löschen (Datenschutz → Werbung oder Google → Werbung, je nach Telefon).</p>
 <p><strong>„Ohne Werbung“:</strong> Dieser Kauf entfernt die Werbung zwischen den Levels dauerhaft. Die Videos, die du freiwillig ansiehst, bleiben verfügbar; der Werbedienst bleibt dafür also aktiv.</p>
 <p>Werbung und Statistik sind zwei getrennte Entscheidungen: Ein Ja zur Statistik personalisiert keine Werbung, und ein Ja zur Werbung schaltet die Statistik nicht ein.</p>
@@ -528,14 +520,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <ul>
 <li><strong>Analytics:</strong> Detaillierte Ereignisdaten werden 2 Monate gespeichert und dann gelöscht. Zusammengefasste Berichte (Summen wie „Zahl der Spieler, die Level 10 erreicht haben“) enthalten keine Kennung und können länger aufbewahrt werden.</li>
 <li><strong>Crashlytics:</strong> Absturzberichte und ihre Kennungen werden 90 Tage gespeichert.</li>
-<li><strong>Werbung:</strong> Google bewahrt die Daten seines Werbedienstes nach eigenen Aufbewahrungsregeln auf (Link unten). Unity Ads und AppLovin bewahren ihre Daten nach ihren eigenen Richtlinien auf (Links in Abschnitt 2).</li>
+<li><strong>Werbung:</strong> Google bewahrt die Daten seines Werbedienstes nach eigenen Aufbewahrungsregeln auf (Link unten). Unity Ads bewahrt seine Daten nach seinen eigenen Richtlinien auf (Link in Abschnitt 2).</li>
 </ul>
 <p>Ein Nein stoppt jede neue Statistik; bereits Gesendetes folgt diesen Fristen. Da diese Daten weder Namen noch Kontaktdaten enthalten, können wir meist nicht erkennen, welche deine sind. Möchtest du, dass wir versuchen, sie zu löschen, schreib uns (siehe Kontakt).</p>
 
 <h2>8. Wer die Daten verarbeitet, und wo</h2>
 <p><strong>Statistik:</strong> Google verarbeitet sie in unserem Auftrag als Dienstleister („Auftragsverarbeiter“) nach den Firebase-Bedingungen und deren Bedingungen zur Datenverarbeitung und -sicherheit. Wir haben die Werbesignale in Firebase abgeschaltet: Deine Statistik wird nie mit Werbung verknüpft.</p>
-<p><strong>Werbung:</strong> Google erhält die in Abschnitt 2 beschriebenen Daten und nutzt sie für Werbung, Messung und Betrugsprävention nach seinen eigenen Richtlinien, einschließlich seiner Richtlinie zur Einwilligung von Nutzern in der EU. Unity Ads (Unity Technologies) und AppLovin (AppLovin Corp.) erhalten die in Abschnitt 2 beschriebenen Daten und nutzen sie nach ihren eigenen Richtlinien; sie können sie außerhalb der EU verarbeiten, insbesondere in den USA. <strong>Käufe:</strong> Google Play wickelt die Zahlungen ab.</p>
-<p>Die Daten werden bei der Übertragung verschlüsselt und können in jedem Land verarbeitet werden, in dem Google Einrichtungen hat, mit den in den Bedingungen von Google vorgesehenen Garantien. Wir geben keine Daten an andere als diese Google-Dienste und die zwei in Abschnitt 2 genannten Werbenetzwerke weiter und verkaufen sie nie.</p>
+<p><strong>Werbung:</strong> Google erhält die in Abschnitt 2 beschriebenen Daten und nutzt sie für Werbung, Messung und Betrugsprävention nach seinen eigenen Richtlinien, einschließlich seiner Richtlinie zur Einwilligung von Nutzern in der EU. Unity Ads (Unity Technologies) erhält die in Abschnitt 2 beschriebenen Daten und nutzt sie nach seinen eigenen Richtlinien; es kann sie außerhalb der EU verarbeiten, insbesondere in den USA. <strong>Käufe:</strong> Google Play wickelt die Zahlungen ab.</p>
+<p>Die Daten werden bei der Übertragung verschlüsselt und können in jedem Land verarbeitet werden, in dem Google Einrichtungen hat, mit den in den Bedingungen von Google vorgesehenen Garantien. Wir geben keine Daten an andere als diese Google-Dienste und Unity Ads, das in Abschnitt 2 genannte Werbenetzwerk, weiter und verkaufen sie nie.</p>
 <p>Mehr: <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Datenschutz und Sicherheit in Firebase</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=de" rel="noopener noreferrer">Wie Google Daten aus Apps nutzt, die seine Dienste verwenden</a> · <a href="https://policies.google.com/technologies/retention?hl=de" rel="noopener noreferrer">Wie Google Daten aufbewahrt</a> · <a href="https://policies.google.com/privacy?hl=de" rel="noopener noreferrer">Datenschutzerklärung von Google</a></p>
 
 <h2>9. Berechtigungen</h2>
@@ -548,7 +540,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p>Acorn Crew ist derzeit nur für Android (Google Play) veröffentlicht. Diese Seite wird aktualisiert, bevor eine andere Version erscheint.</p>
 
 <h2>12. Deine Rechte</h2>
-<p>Je nach Wohnort (zum Beispiel nach der DSGVO in Europa) kannst du Auskunft, Berichtigung oder Löschung deiner Daten verlangen oder ihrer Nutzung widersprechen. Du kannst deine Einwilligung jederzeit in den Einstellungen widerrufen (siehe Abschnitt 6), ohne im Spiel etwas zu verlieren. Du kannst dich auch bei deiner Datenschutzbehörde beschweren. Bei Unity Ads und AppLovin kannst du dich auch direkt an sie wenden (ihre Richtlinien sind in Abschnitt 2 verlinkt).</p>
+<p>Je nach Wohnort (zum Beispiel nach der DSGVO in Europa) kannst du Auskunft, Berichtigung oder Löschung deiner Daten verlangen oder ihrer Nutzung widersprechen. Du kannst deine Einwilligung jederzeit in den Einstellungen widerrufen (siehe Abschnitt 6), ohne im Spiel etwas zu verlieren. Du kannst dich auch bei deiner Datenschutzbehörde beschweren. An Unity Ads kannst du dich auch direkt wenden (seine Richtlinien sind in Abschnitt 2 verlinkt).</p>
 
 <h2>13. Änderungen</h2>
 <p>Ändert sich diese Erklärung, aktualisieren wir diese Seite und das Datum oben, bevor die betroffene Version erscheint.</p>
@@ -560,14 +552,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== PORTUGUÊS (BRASIL) -->
 <section id="pt-BR" lang="pt-BR">
 <h1>Acorn Crew — Política de privacidade</h1>
-<p class="date">Data de vigência: 27 de novembro de 2026</p>
+<p class="date">Data de vigência: 28 de novembro de 2026</p>
 <p><strong>Acorn Crew</strong> (pacote Android <code>com.goodapps.acorncrew</code>) é um jogo de quebra-cabeça publicado pela GoodApps Studio (“nós”). Esta página explica, em palavras simples, o que o jogo guarda no seu dispositivo, o que envia, para quem, e quais escolhas você tem.</p>
 
 <div class="short">
 <h2>Em resumo</h2>
 <ul>
 <li><strong>Nenhuma conta para criar</strong>, nenhuma senha. Seu progresso fica <strong>no seu dispositivo</strong>. Se você usa o <strong>Google Play Games</strong>, o jogo se conecta ao seu perfil do Play Games (o Google faz o login sozinho) e guarda ali uma cópia do seu progresso; nada é enviado a um servidor nosso.</li>
-<li>O jogo mostra <strong>anúncios exibidos pelo Google AdMob</strong>: vídeos que você escolhe assistir (a partir do nível 5) e, a partir do nível 15, um anúncio em tela cheia entre alguns níveis. O serviço de anúncios do Google, e as duas redes que dão lances por ele (Unity Ads, AppLovin), recebem seu endereço IP, suas interações com os anúncios, dados técnicos e o <strong>ID de publicidade</strong> do aparelho. Onde a lei exige (UE, Reino Unido, Suíça…), o <strong>formulário de consentimento do Google</strong> pergunta primeiro, e você pode reabri-lo em Configurações → <strong>“Escolhas de anúncios”</strong>.</li>
+<li>O jogo mostra <strong>anúncios exibidos pelo Google AdMob</strong>: vídeos que você escolhe assistir (a partir do nível 5) e, a partir do nível 15, um anúncio em tela cheia entre alguns níveis. O serviço de anúncios do Google, e a rede que dá lances por ele (Unity Ads), recebem seu endereço IP, suas interações com os anúncios, dados técnicos e o <strong>ID de publicidade</strong> do aparelho. Onde a lei exige (UE, Reino Unido, Suíça…), o <strong>formulário de consentimento do Google</strong> pergunta primeiro, e você pode reabri-lo em Configurações → <strong>“Escolhas de anúncios”</strong>.</li>
 <li>As <strong>compras no app</strong> (como “Sem anúncios”) são opcionais e processadas pelo <strong>Google Play</strong>. Nunca vemos seus dados de pagamento.</li>
 <li>Estatísticas de jogo e relatórios de falhas vão para o Google Firebase <strong>somente se você escolher “Sim, claro”</strong>. Eles nunca incluem seu ID de publicidade e nunca são usados para anúncios.</li>
 <li>Nunca seu nome, e-mail ou contatos. Nunca vendemos dados.</li>
@@ -582,15 +574,15 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p><strong>Enviar um desenho para um amigo:</strong> quando você toca no ícone de compartilhar de um desenho terminado, o jogo cria uma imagem dele (o desenho, o nome do jogo, um link para a página no Google Play), guarda no cache privado do app (a próxima substitui) e abre o menu de compartilhamento do Android. A imagem só vai para o app e as pessoas que você escolher ali; nada sai se você fechar o menu, e ela nunca chega até nós.</p>
 
 <h2>2. Anúncios</h2>
-<p><strong>Quem os exibe:</strong> o Google AdMob (o SDK Google Mobile Ads). Para cada anúncio, o AdMob faz um leilão em que outras duas redes de anúncios também podem dar lances, pela mediação do Google: <strong>Unity Ads</strong> (Unity Technologies) e <strong>AppLovin</strong> (AppLovin Corp.). O anúncio vencedor aparece nos mesmos lugares, descritos abaixo. Não há outras redes nem banners.</p>
+<p><strong>Quem os exibe:</strong> o Google AdMob (o SDK Google Mobile Ads). Para cada anúncio, o AdMob faz um leilão em que outra rede de anúncios também pode dar lances, pela mediação do Google: <strong>Unity Ads</strong> (Unity Technologies). O anúncio vencedor aparece nos mesmos lugares, descritos abaixo. Não há outras redes nem banners.</p>
 <ul>
 <li><strong>A partir do nível 20</strong>, no painel “Suas vidas”, o botão <strong>“Ver um vídeo (+1)”</strong> dá uma vida em troca de um vídeo. É sempre escolha sua, no máximo 10 por dia.</li>
 <li><strong>A partir do nível 15</strong>, um anúncio em tela cheia pode aparecer quando você segue em frente depois de vencer um nível: no máximo um a cada 3 níveis vencidos e com 5 minutos de intervalo. Nunca depois de um nível perdido, nunca na sua primeira sessão, nunca em níveis de evento.</li>
 <li>Antes do nível 5, o serviço de anúncios nem é iniciado: nenhum dado de anúncio sai do seu dispositivo.</li>
 </ul>
 <p><strong>O que o serviço de anúncios do Google coleta</strong> (a lista do próprio Google para o SDK): seu <strong>endereço IP</strong>, que pode ser usado para estimar sua localização geral; <strong>interações</strong> como abertura do app, toques e vídeos assistidos; <strong>diagnósticos</strong> como tempo de abertura, travamentos e consumo de energia; e <strong>identificadores</strong>: o <strong>ID de publicidade</strong> do aparelho e o app set ID. Esses dados são criptografados em trânsito (TLS). O Google os usa para exibir e medir anúncios e prevenir fraudes, de acordo com a própria política de privacidade.</p>
-<p><strong>O que a Unity Ads e a AppLovin coletam</strong> (as listas delas, lidas em 27 de novembro de 2026): quando o jogo pede um anúncio, os SDKs delas recebem seu <strong>endereço IP</strong> (localização aproximada: país, fuso horário), <strong>dados do aparelho</strong> (modelo, versão do Android, idioma, tela, rede, bateria, memória), <strong>diagnósticos</strong> (carregamento e desempenho dos anúncios), <strong>identificadores</strong> (ID de publicidade, app set ID, um identificador próprio), suas <strong>interações com os anúncios delas</strong> (visualizações, toques, vídeos assistidos até o fim) e quanto o jogo é usado. A Unity Ads também cita o histórico de compras na declaração dela. O jogo nunca passa a elas seu nome, e-mail ou número de telefone. Elas usam esses dados para exibir, medir e analisar anúncios, prevenir fraudes e, se você aceitar ou fora dos lugares onde o formulário do Google aparece, adaptar os anúncios aos seus interesses, conforme as próprias políticas de privacidade (<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>, <a href="https://legal.applovin.com/privacy/">AppLovin</a>). A Unity Ads declara criptografar esses dados em trânsito.</p>
-<p><strong>O formulário de consentimento do Google:</strong> no Espaço Econômico Europeu, no Reino Unido, na Suíça e em outros lugares onde o Google exige, o formulário dele abre uma vez, na primeira vez em que anúncios podem aparecer (na tela inicial ou no mapa, nunca durante um nível). Nenhum anúncio é solicitado antes da sua resposta. Você escolhe se o Google pode personalizar anúncios e usar seus dados para as finalidades que ele lista. Se você recusar, o Google ainda pode mostrar anúncios não personalizados ou limitados, que usam menos dados (por exemplo, para contar anúncios e prevenir fraudes). Sua resposta chega à Unity Ads e à AppLovin pelo sinal do formulário do Google: se você recusar, elas só podem dar lances com anúncios que não se baseiam nos seus interesses (anúncios contextuais).</p>
+<p><strong>O que a Unity Ads coleta</strong> (a lista dela, lida em 27 de novembro de 2026): quando o jogo pede um anúncio, o SDK dela recebe seu <strong>endereço IP</strong> (localização aproximada: país, fuso horário), <strong>dados do aparelho</strong> (modelo, versão do Android, idioma, tela, rede, bateria, memória), <strong>diagnósticos</strong> (carregamento e desempenho dos anúncios), <strong>identificadores</strong> (ID de publicidade, app set ID, um identificador próprio), suas <strong>interações com os anúncios dela</strong> (visualizações, toques, vídeos assistidos até o fim) e quanto o jogo é usado. A Unity Ads também cita o histórico de compras na declaração dela. O jogo nunca passa a ela seu nome, e-mail ou número de telefone. Ela usa esses dados para exibir, medir e analisar anúncios, prevenir fraudes e, se você aceitar ou fora dos lugares onde o formulário do Google aparece, adaptar os anúncios aos seus interesses, conforme a própria política de privacidade (<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>). A Unity Ads declara criptografar esses dados em trânsito.</p>
+<p><strong>O formulário de consentimento do Google:</strong> no Espaço Econômico Europeu, no Reino Unido, na Suíça e em outros lugares onde o Google exige, o formulário dele abre uma vez, na primeira vez em que anúncios podem aparecer (na tela inicial ou no mapa, nunca durante um nível). Nenhum anúncio é solicitado antes da sua resposta. Você escolhe se o Google pode personalizar anúncios e usar seus dados para as finalidades que ele lista. Se você recusar, o Google ainda pode mostrar anúncios não personalizados ou limitados, que usam menos dados (por exemplo, para contar anúncios e prevenir fraudes). Sua resposta chega à Unity Ads pelo sinal do formulário do Google: se você recusar, ela só pode dar lances com anúncios que não se baseiam nos seus interesses (anúncios contextuais).</p>
 <p><strong>Mudar suas escolhas:</strong> Configurações → <strong>“Escolhas de anúncios”</strong> reabre o formulário do Google (a linha aparece onde o formulário se aplica). Em qualquer celular Android, você também pode redefinir ou excluir seu ID de publicidade nas configurações do sistema (Privacidade → Anúncios, ou Google → Anúncios, conforme o aparelho).</p>
 <p><strong>“Sem anúncios”:</strong> essa compra remove de vez os anúncios entre níveis. Os vídeos que você escolhe assistir continuam disponíveis, então o serviço de anúncios continua ativo para eles.</p>
 <p>Anúncios e estatísticas são duas escolhas separadas: aceitar as estatísticas não personaliza anúncios, e aceitar os anúncios não liga as estatísticas.</p>
@@ -633,14 +625,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <ul>
 <li><strong>Analytics:</strong> os dados detalhados de eventos são guardados por 2 meses e depois apagados. Relatórios agregados (totais como “número de jogadores que chegaram ao nível 10”) não contêm identificador e podem ser guardados por mais tempo.</li>
 <li><strong>Crashlytics:</strong> os relatórios de falhas e seus identificadores são guardados por 90 dias.</li>
-<li><strong>Anúncios:</strong> o Google guarda os dados coletados pelo serviço de anúncios conforme as próprias regras de retenção (link abaixo). A Unity Ads e a AppLovin guardam os delas conforme as próprias políticas (links na seção 2).</li>
+<li><strong>Anúncios:</strong> o Google guarda os dados coletados pelo serviço de anúncios conforme as próprias regras de retenção (link abaixo). A Unity Ads guarda os dela conforme a própria política (link na seção 2).</li>
 </ul>
 <p>Dizer não interrompe qualquer nova estatística; o que já foi enviado segue esses prazos. Como esses dados não contêm nome nem contato, normalmente não conseguimos saber quais são os seus. Se quiser que tentemos apagá-los, escreva para nós (veja Contato).</p>
 
 <h2>8. Quem trata os dados, e onde</h2>
 <p><strong>Estatísticas:</strong> o Google as trata em nosso nome, como prestador de serviços (“operador”), conforme os termos do Firebase e seus termos de tratamento e segurança de dados. Desligamos os sinais de publicidade no Firebase: suas estatísticas nunca são ligadas a anúncios.</p>
-<p><strong>Anúncios:</strong> o Google recebe os dados descritos na seção 2 e os usa para publicidade, medição e prevenção de fraudes conforme as próprias políticas, incluindo a política de consentimento de usuários da UE. A Unity Ads (Unity Technologies) e a AppLovin (AppLovin Corp.) recebem os dados descritos na seção 2 e os usam conforme as próprias políticas; podem tratá-los fora da UE, em especial nos Estados Unidos. <strong>Compras:</strong> o Google Play processa os pagamentos.</p>
-<p>Os dados são criptografados em trânsito e podem ser tratados em qualquer país onde o Google tenha instalações, com as salvaguardas previstas nos termos do Google. Não compartilhamos dados com ninguém além desses serviços do Google e das duas redes de anúncios citadas na seção 2, e nunca os vendemos.</p>
+<p><strong>Anúncios:</strong> o Google recebe os dados descritos na seção 2 e os usa para publicidade, medição e prevenção de fraudes conforme as próprias políticas, incluindo a política de consentimento de usuários da UE. A Unity Ads (Unity Technologies) recebe os dados descritos na seção 2 e os usa conforme a própria política; pode tratá-los fora da UE, em especial nos Estados Unidos. <strong>Compras:</strong> o Google Play processa os pagamentos.</p>
+<p>Os dados são criptografados em trânsito e podem ser tratados em qualquer país onde o Google tenha instalações, com as salvaguardas previstas nos termos do Google. Não compartilhamos dados com ninguém além desses serviços do Google e da Unity Ads, a rede de anúncios citada na seção 2, e nunca os vendemos.</p>
 <p>Saiba mais: <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Privacidade e segurança no Firebase</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" rel="noopener noreferrer">Como o Google usa informações de apps que usam seus serviços</a> · <a href="https://policies.google.com/technologies/retention?hl=pt-BR" rel="noopener noreferrer">Como o Google retém dados</a> · <a href="https://policies.google.com/privacy?hl=pt-BR" rel="noopener noreferrer">Política de Privacidade do Google</a></p>
 
 <h2>9. Permissões</h2>
@@ -653,7 +645,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p>No momento, Acorn Crew só está publicado no Android (Google Play). Esta página será atualizada antes do lançamento de qualquer outra versão.</p>
 
 <h2>12. Seus direitos</h2>
-<p>Dependendo de onde você mora (por exemplo, pela LGPD no Brasil ou pelo RGPD na Europa), você pode pedir acesso, correção ou exclusão dos seus dados, ou se opor ao uso deles. Você pode retirar seu consentimento a qualquer momento nas Configurações (veja a seção 6), sem perder nada no jogo. Você também pode reclamar à autoridade de proteção de dados (no Brasil, a ANPD). Para a Unity Ads e a AppLovin, você também pode escrever diretamente a elas (as políticas delas estão na seção 2).</p>
+<p>Dependendo de onde você mora (por exemplo, pela LGPD no Brasil ou pelo RGPD na Europa), você pode pedir acesso, correção ou exclusão dos seus dados, ou se opor ao uso deles. Você pode retirar seu consentimento a qualquer momento nas Configurações (veja a seção 6), sem perder nada no jogo. Você também pode reclamar à autoridade de proteção de dados (no Brasil, a ANPD). Para a Unity Ads, você também pode escrever diretamente a ela (a política dela está na seção 2).</p>
 
 <h2>13. Alterações</h2>
 <p>Se esta política mudar, atualizaremos esta página e a data no topo antes do lançamento da versão afetada.</p>
@@ -665,14 +657,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== ITALIANO -->
 <section id="it" lang="it">
 <h1>Acorn Crew — Informativa sulla privacy</h1>
-<p class="date">Data di entrata in vigore: 27 novembre 2026</p>
+<p class="date">Data di entrata in vigore: 28 novembre 2026</p>
 <p><strong>Acorn Crew</strong> (pacchetto Android <code>com.goodapps.acorncrew</code>) è un gioco rompicapo pubblicato da GoodApps Studio («noi»). Questa pagina spiega, con parole semplici, che cosa il gioco conserva sul tuo dispositivo, che cosa invia, a chi, e quali scelte hai.</p>
 
 <div class="short">
 <h2>In breve</h2>
 <ul>
 <li><strong>Nessun account da creare</strong>, nessuna password. I tuoi progressi restano <strong>sul tuo dispositivo</strong>. Se usi <strong>Google Play Giochi</strong>, il gioco si collega al tuo profilo Play Giochi (Google ti fa accedere da solo) e vi conserva una copia dei tuoi progressi; nulla viene inviato a un nostro server.</li>
-<li>Il gioco mostra <strong>annunci forniti da Google AdMob</strong>: video che scegli di guardare (dal livello 5) e, dal livello 15, un annuncio a schermo intero tra alcuni livelli. Il servizio pubblicitario di Google, e le due reti che fanno offerte tramite esso (Unity Ads, AppLovin), ricevono il tuo indirizzo IP, le tue interazioni con gli annunci, dati tecnici e l’<strong>ID pubblicità</strong> del dispositivo. Dove la legge lo richiede (UE, Regno Unito, Svizzera…), il <strong>modulo di consenso di Google</strong> te lo chiede prima, e puoi riaprirlo in Impostazioni → <strong>«Scelte sugli annunci»</strong>.</li>
+<li>Il gioco mostra <strong>annunci forniti da Google AdMob</strong>: video che scegli di guardare (dal livello 5) e, dal livello 15, un annuncio a schermo intero tra alcuni livelli. Il servizio pubblicitario di Google, e la rete che fa offerte tramite esso (Unity Ads), ricevono il tuo indirizzo IP, le tue interazioni con gli annunci, dati tecnici e l’<strong>ID pubblicità</strong> del dispositivo. Dove la legge lo richiede (UE, Regno Unito, Svizzera…), il <strong>modulo di consenso di Google</strong> te lo chiede prima, e puoi riaprirlo in Impostazioni → <strong>«Scelte sugli annunci»</strong>.</li>
 <li>Gli <strong>acquisti in-app</strong> (come «Senza pubblicità») sono facoltativi e gestiti da <strong>Google Play</strong>. Non vediamo mai i tuoi dati di pagamento.</li>
 <li>Statistiche di gioco e rapporti sugli arresti anomali vanno a Google Firebase <strong>solo se scegli «Sì, volentieri»</strong>. Non contengono mai il tuo ID pubblicità e non servono mai alla pubblicità.</li>
 <li>Mai il tuo nome, la tua email o i tuoi contatti. Non vendiamo mai dati.</li>
@@ -687,15 +679,15 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p><strong>Inviare un disegno a un amico:</strong> quando tocchi l’icona di condivisione di un disegno finito, il gioco ne crea un’immagine (il disegno, il nome del gioco, un link alla sua pagina su Google Play), la tiene nella sua cache privata (la successiva la sostituisce) e apre il menu di condivisione di Android. L’immagine va solo all’app e alle persone che scegli lì; non parte nulla se chiudi il menu, e non ci arriva mai.</p>
 
 <h2>2. Annunci</h2>
-<p><strong>Chi li fornisce:</strong> Google AdMob (l’SDK Google Mobile Ads). Per ogni annuncio, AdMob organizza un’asta in cui possono fare offerte anche altre due reti pubblicitarie, tramite la mediazione di Google: <strong>Unity Ads</strong> (Unity Technologies) e <strong>AppLovin</strong> (AppLovin Corp.). L’annuncio vincente appare negli stessi punti, descritti qui sotto. Nessun’altra rete, nessun banner.</p>
+<p><strong>Chi li fornisce:</strong> Google AdMob (l’SDK Google Mobile Ads). Per ogni annuncio, AdMob organizza un’asta in cui può fare offerte anche un’altra rete pubblicitaria, tramite la mediazione di Google: <strong>Unity Ads</strong> (Unity Technologies). L’annuncio vincente appare negli stessi punti, descritti qui sotto. Nessun’altra rete, nessun banner.</p>
 <ul>
 <li><strong>Dal livello 20</strong>, nel pannello «Le tue vite», il pulsante <strong>«Guarda un video (+1)»</strong> ti dà una vita in cambio di un video. È sempre una tua scelta, al massimo 10 al giorno.</li>
 <li><strong>Dal livello 15</strong>, un annuncio a schermo intero può apparire quando prosegui dopo aver vinto un livello: al massimo uno ogni 3 livelli vinti e a 5 minuti di distanza. Mai dopo un livello perso, mai nella tua prima sessione, mai nei livelli evento.</li>
 <li>Prima del livello 5 il servizio pubblicitario non viene nemmeno avviato: nessun dato pubblicitario lascia il dispositivo.</li>
 </ul>
 <p><strong>Che cosa raccoglie il servizio pubblicitario di Google</strong> (l’elenco di Google per il suo SDK): il tuo <strong>indirizzo IP</strong>, che può servire a stimare la tua posizione generale; <strong>interazioni</strong> come l’avvio dell’app, i tocchi e i video visti; <strong>diagnostica</strong> come il tempo di avvio, i blocchi e il consumo di energia; e <strong>identificatori</strong>: l’<strong>ID pubblicità</strong> del dispositivo e l’app set ID. Questi dati sono crittografati in transito (TLS). Google li usa per mostrare e misurare gli annunci e prevenire le frodi, secondo la propria informativa sulla privacy.</p>
-<p><strong>Cosa raccolgono Unity Ads e AppLovin</strong> (i loro elenchi, letti il 27 novembre 2026): quando il gioco chiede un annuncio, i loro SDK ricevono il tuo <strong>indirizzo IP</strong> (posizione approssimativa: paese, fuso orario), <strong>dati del dispositivo</strong> (modello, versione di Android, lingua, schermo, rete, batteria, memoria), <strong>diagnostica</strong> (caricamento e prestazioni degli annunci), <strong>identificatori</strong> (ID pubblicità, app set ID, un loro identificatore), le tue <strong>interazioni con i loro annunci</strong> (visualizzazioni, tocchi, video guardati fino alla fine) e quanto viene usato il gioco. Unity Ads cita anche la cronologia degli acquisti nella sua dichiarazione. Il gioco non dà mai loro il tuo nome, la tua email o il tuo numero di telefono. Usano questi dati per mostrare, misurare e analizzare gli annunci, prevenire le frodi e, se lo accetti o fuori dai paesi in cui appare il modulo di Google, adattare gli annunci ai tuoi interessi, secondo le loro informative sulla privacy (<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>, <a href="https://legal.applovin.com/privacy/">AppLovin</a>). Unity Ads dichiara di crittografare questi dati durante il trasferimento.</p>
-<p><strong>Il modulo di consenso di Google:</strong> nello Spazio economico europeo, nel Regno Unito, in Svizzera e ovunque Google lo richieda, il suo modulo si apre una volta, la prima volta che possono apparire annunci (nella schermata iniziale o sulla mappa, mai durante un livello). Nessun annuncio viene richiesto prima della tua risposta. Scegli tu se Google può personalizzare gli annunci e usare i tuoi dati per le finalità che elenca. Se rifiuti, Google può comunque mostrare annunci non personalizzati o limitati, che usano meno dati (per esempio per contare gli annunci e prevenire le frodi). La tua risposta arriva a Unity Ads e AppLovin tramite il segnale del modulo di Google: se rifiuti, possono fare offerte solo con annunci non basati sui tuoi interessi (annunci contestuali).</p>
+<p><strong>Cosa raccoglie Unity Ads</strong> (il suo elenco, letto il 27 novembre 2026): quando il gioco chiede un annuncio, il suo SDK riceve il tuo <strong>indirizzo IP</strong> (posizione approssimativa: paese, fuso orario), <strong>dati del dispositivo</strong> (modello, versione di Android, lingua, schermo, rete, batteria, memoria), <strong>diagnostica</strong> (caricamento e prestazioni degli annunci), <strong>identificatori</strong> (ID pubblicità, app set ID, un suo identificatore), le tue <strong>interazioni con i suoi annunci</strong> (visualizzazioni, tocchi, video guardati fino alla fine) e quanto viene usato il gioco. Unity Ads cita anche la cronologia degli acquisti nella sua dichiarazione. Il gioco non gli dà mai il tuo nome, la tua email o il tuo numero di telefono. Unity Ads usa questi dati per mostrare, misurare e analizzare gli annunci, prevenire le frodi e, se lo accetti o fuori dai paesi in cui appare il modulo di Google, adattare gli annunci ai tuoi interessi, secondo la sua informativa sulla privacy (<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>). Unity Ads dichiara di crittografare questi dati durante il trasferimento.</p>
+<p><strong>Il modulo di consenso di Google:</strong> nello Spazio economico europeo, nel Regno Unito, in Svizzera e ovunque Google lo richieda, il suo modulo si apre una volta, la prima volta che possono apparire annunci (nella schermata iniziale o sulla mappa, mai durante un livello). Nessun annuncio viene richiesto prima della tua risposta. Scegli tu se Google può personalizzare gli annunci e usare i tuoi dati per le finalità che elenca. Se rifiuti, Google può comunque mostrare annunci non personalizzati o limitati, che usano meno dati (per esempio per contare gli annunci e prevenire le frodi). La tua risposta arriva a Unity Ads tramite il segnale del modulo di Google: se rifiuti, può fare offerte solo con annunci non basati sui tuoi interessi (annunci contestuali).</p>
 <p><strong>Cambiare le tue scelte:</strong> Impostazioni → <strong>«Scelte sugli annunci»</strong> riapre il modulo di Google (la riga compare dove il modulo si applica). Su qualsiasi telefono Android puoi anche reimpostare o eliminare il tuo ID pubblicità nelle impostazioni di sistema (Privacy → Annunci, oppure Google → Annunci, a seconda del telefono).</p>
 <p><strong>«Senza pubblicità»:</strong> questo acquisto toglie per sempre gli annunci tra un livello e l’altro. I video che scegli di guardare restano disponibili, quindi per loro il servizio pubblicitario resta attivo.</p>
 <p>Annunci e statistiche sono due scelte separate: accettare le statistiche non personalizza gli annunci, e accettare gli annunci non attiva le statistiche.</p>
@@ -738,14 +730,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <ul>
 <li><strong>Analytics:</strong> i dati dettagliati degli eventi sono conservati per 2 mesi, poi cancellati. I report aggregati (totali come «numero di giocatori arrivati al livello 10») non contengono identificatori e possono essere conservati più a lungo.</li>
 <li><strong>Crashlytics:</strong> i rapporti sugli arresti anomali e i loro identificatori sono conservati per 90 giorni.</li>
-<li><strong>Annunci:</strong> Google conserva i dati raccolti dal suo servizio pubblicitario secondo le proprie regole di conservazione (link sotto). Unity Ads e AppLovin conservano i loro secondo le proprie informative (link al punto 2).</li>
+<li><strong>Annunci:</strong> Google conserva i dati raccolti dal suo servizio pubblicitario secondo le proprie regole di conservazione (link sotto). Unity Ads conserva i suoi secondo la propria informativa (link al punto 2).</li>
 </ul>
 <p>Dire no ferma ogni nuova statistica; ciò che è già stato inviato segue questi periodi. Poiché questi dati non contengono né nome né recapiti, di solito non possiamo sapere quali sono i tuoi. Se vuoi che proviamo a cancellarli, scrivici (vedi Contatti).</p>
 
 <h2>8. Chi tratta i dati, e dove</h2>
 <p><strong>Statistiche:</strong> Google le tratta per nostro conto, come fornitore di servizi («responsabile del trattamento»), secondo i termini di Firebase e i relativi termini sul trattamento e la sicurezza dei dati. Abbiamo disattivato i segnali pubblicitari in Firebase: le tue statistiche non sono mai collegate agli annunci.</p>
-<p><strong>Annunci:</strong> Google riceve i dati descritti al punto 2 e li usa per pubblicità, misurazione e prevenzione delle frodi secondo le proprie norme, incluse le norme sul consenso degli utenti dell’UE. Unity Ads (Unity Technologies) e AppLovin (AppLovin Corp.) ricevono i dati descritti al punto 2 e li usano secondo le proprie informative; possono trattarli fuori dall’UE, in particolare negli Stati Uniti. <strong>Acquisti:</strong> Google Play gestisce i pagamenti.</p>
-<p>I dati sono crittografati in transito e possono essere trattati in qualsiasi paese in cui Google ha strutture, con le garanzie previste dai termini di Google. Non condividiamo dati con nessuno al di fuori di questi servizi di Google e delle due reti pubblicitarie indicate al punto 2, e non li vendiamo mai.</p>
+<p><strong>Annunci:</strong> Google riceve i dati descritti al punto 2 e li usa per pubblicità, misurazione e prevenzione delle frodi secondo le proprie norme, incluse le norme sul consenso degli utenti dell’UE. Unity Ads (Unity Technologies) riceve i dati descritti al punto 2 e li usa secondo la propria informativa; può trattarli fuori dall’UE, in particolare negli Stati Uniti. <strong>Acquisti:</strong> Google Play gestisce i pagamenti.</p>
+<p>I dati sono crittografati in transito e possono essere trattati in qualsiasi paese in cui Google ha strutture, con le garanzie previste dai termini di Google. Non condividiamo dati con nessuno al di fuori di questi servizi di Google e di Unity Ads, la rete pubblicitaria indicata al punto 2, e non li vendiamo mai.</p>
 <p>Per saperne di più: <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Privacy e sicurezza in Firebase</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=it" rel="noopener noreferrer">Come Google utilizza le informazioni delle app che usano i suoi servizi</a> · <a href="https://policies.google.com/technologies/retention?hl=it" rel="noopener noreferrer">Come Google conserva i dati</a> · <a href="https://policies.google.com/privacy?hl=it" rel="noopener noreferrer">Norme sulla privacy di Google</a></p>
 
 <h2>9. Autorizzazioni</h2>
@@ -758,7 +750,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p>Al momento Acorn Crew è pubblicato solo su Android (Google Play). Questa pagina sarà aggiornata prima dell’uscita di qualsiasi altra versione.</p>
 
 <h2>12. I tuoi diritti</h2>
-<p>A seconda di dove vivi (per esempio in base al GDPR in Europa), puoi chiedere di accedere ai tuoi dati, rettificarli o cancellarli, oppure opporti al loro uso. Puoi revocare il consenso in qualsiasi momento nelle Impostazioni (vedi punto 6), senza perdere nulla nel gioco. Puoi anche presentare reclamo alla tua autorità per la protezione dei dati (in Italia, il Garante per la protezione dei dati personali). Per Unity Ads e AppLovin puoi anche scrivere direttamente a loro (le loro informative sono collegate al punto 2).</p>
+<p>A seconda di dove vivi (per esempio in base al GDPR in Europa), puoi chiedere di accedere ai tuoi dati, rettificarli o cancellarli, oppure opporti al loro uso. Puoi revocare il consenso in qualsiasi momento nelle Impostazioni (vedi punto 6), senza perdere nulla nel gioco. Puoi anche presentare reclamo alla tua autorità per la protezione dei dati (in Italia, il Garante per la protezione dei dati personali). A Unity Ads puoi anche scrivere direttamente (la sua informativa è collegata al punto 2).</p>
 
 <h2>13. Modifiche</h2>
 <p>Se questa informativa cambia, aggiorneremo questa pagina e la data in alto prima dell’uscita della versione interessata.</p>
@@ -770,14 +762,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== 日本語 -->
 <section id="ja" lang="ja">
 <h1>Acorn Crew — プライバシーポリシー</h1>
-<p class="date">施行日：2026年11月27日</p>
+<p class="date">施行日：2026年11月28日</p>
 <p><strong>Acorn Crew</strong>（Android パッケージ <code>com.goodapps.acorncrew</code>）は、GoodApps Studio（以下「当社」）が配信するパズルゲームです。このページでは、ゲームが端末に保存するもの、送信するものとその送信先、そしてあなたが選べることを、わかりやすく説明します。</p>
 
 <div class="short">
 <h2>概要</h2>
 <ul>
 <li><strong>アカウント作成は不要</strong>、パスワードもありません。進行状況は<strong>あなたの端末に</strong>保存されます。<strong>Google Play ゲーム</strong>をお使いの場合、ゲームはあなたの Play ゲームのプロフィールと連携します（ログインは Google が自動で行います）。進行状況のコピーもそこに保存されます。当社のサーバーには何も送信されません。</li>
-<li>このゲームには <strong>Google AdMob が配信する広告</strong>があります。自分で選んで見る動画（レベル5から）と、レベル15からは一部のレベルの合間に表示される全画面広告です。Google の広告サービスと、それを通じて入札する2つのネットワーク（Unity Ads、AppLovin）は、IP アドレス、広告の操作、技術データ、端末の<strong>広告 ID</strong> を受け取ります。法律で必要な地域（EU、英国、スイスなど）では、まず <strong>Google の同意フォーム</strong>が表示され、設定 →<strong>「広告の設定」</strong>からいつでも開き直せます。</li>
+<li>このゲームには <strong>Google AdMob が配信する広告</strong>があります。自分で選んで見る動画（レベル5から）と、レベル15からは一部のレベルの合間に表示される全画面広告です。Google の広告サービスと、それを通じて入札するネットワーク（Unity Ads）は、IP アドレス、広告の操作、技術データ、端末の<strong>広告 ID</strong> を受け取ります。法律で必要な地域（EU、英国、スイスなど）では、まず <strong>Google の同意フォーム</strong>が表示され、設定 →<strong>「広告の設定」</strong>からいつでも開き直せます。</li>
 <li><strong>アプリ内購入</strong>（「広告なし」など）は任意で、<strong>Google Play</strong> が処理します。当社が支払い情報を見ることはありません。</li>
 <li>プレイ統計とクラッシュレポートは、<strong>「はい、協力する」を選んだ場合にのみ</strong> Google Firebase に送信されます。広告 ID は含まれず、広告には一切使われません。</li>
 <li>名前、メールアドレス、連絡先は一切扱いません。データを販売することはありません。</li>
@@ -792,15 +784,15 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p><strong>友だちに絵を送る：</strong>完成した絵の共有アイコンをタップすると、ゲームはその画像（絵、ゲーム名、Google Play のページへのリンク）を作り、アプリ専用のキャッシュに置き（次の画像で上書きされます）、Android の共有シートを開きます。画像はそこで選んだアプリと相手にだけ送られます。シートを閉じれば何も送られず、私たちが受け取ることもありません。</p>
 
 <h2>2. 広告</h2>
-<p><strong>配信元：</strong>Google AdMob（Google Mobile Ads SDK）。広告ごとに AdMob がオークションを行い、Google のメディエーションを通じて、ほかに2つの広告ネットワークも入札できます：<strong>Unity Ads</strong>（Unity Technologies）と <strong>AppLovin</strong>（AppLovin Corp.）。落札した広告は、下に書いた同じ場面で表示されます。ほかの広告ネットワークやバナー広告はありません。</p>
+<p><strong>配信元：</strong>Google AdMob（Google Mobile Ads SDK）。広告ごとに AdMob がオークションを行い、Google のメディエーションを通じて、ほかに1つの広告ネットワークも入札できます：<strong>Unity Ads</strong>（Unity Technologies）。落札した広告は、下に書いた同じ場面で表示されます。ほかの広告ネットワークやバナー広告はありません。</p>
 <ul>
 <li><strong>レベル20から</strong>、「ライフ」パネルの<strong>「動画を見る（+1）」</strong>ボタンで、動画1本と引き換えにライフが1つもらえます。見るかどうかは常にあなたの自由で、1日最大10回です。</li>
 <li><strong>レベル15から</strong>、レベルをクリアして先に進むときに全画面広告が表示されることがあります。クリア3回につき最大1回、間隔は5分以上です。負けたレベルの後、最初のセッション中、イベントレベルでは表示されません。</li>
 <li>レベル5に達するまでは、広告サービス自体が起動しません。広告のデータは端末の外に出ません。</li>
 </ul>
 <p><strong>Google の広告サービスが収集するもの</strong>（Google が自社 SDK について公開している一覧）：おおよその位置の推定に使われることがある <strong>IP アドレス</strong>、アプリの起動・タップ・動画の視聴などの<strong>操作</strong>、起動時間・フリーズ・電力消費などの<strong>診断情報</strong>、そして端末の<strong>広告 ID</strong> と app set ID などの<strong>識別子</strong>。これらは通信時に暗号化（TLS）されます。Google はこれらを、広告の表示と効果測定、不正防止のために、Google 自身のプライバシーポリシーに基づいて使用します。</p>
-<p><strong>Unity Ads と AppLovin が収集するもの</strong>（各社自身の一覧。2026年11月27日に確認）：ゲームが広告をリクエストすると、各社の SDK は <strong>IP アドレス</strong>（国やタイムゾーンなどのおおよその位置）、<strong>端末のデータ</strong>（機種、Android のバージョン、言語、画面、ネットワーク、バッテリー、メモリ）、<strong>診断データ</strong>（広告の読み込みとパフォーマンス）、<strong>識別子</strong>（広告 ID、app set ID、各社独自の識別子）、<strong>各社の広告への操作</strong>（表示、タップ、最後まで見た動画）、ゲームの利用時間を受け取ります。Unity Ads は自社の申告に購入履歴も挙げています。ゲームがあなたの名前、メールアドレス、電話番号を渡すことはありません。各社はこれらのデータを、広告の表示・計測・分析、不正防止、そして同意した場合や Google のフォームが表示されない地域では興味・関心に合わせた広告のために、各社のプライバシーポリシー（<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>、<a href="https://legal.applovin.com/privacy/">AppLovin</a>）に従って使います。Unity Ads は、これらのデータを転送時に暗号化していると申告しています。</p>
-<p><strong>Google の同意フォーム：</strong>欧州経済領域、英国、スイス、その他 Google が求める地域では、広告が初めて表示されうるとき（ホーム画面またはマップ。レベルのプレイ中は除く）に、Google のフォームが1回表示されます。回答前に広告がリクエストされることはありません。Google が広告をパーソナライズし、示された目的でデータを使うことに同意するかどうかを選べます。拒否した場合でも、Google はパーソナライズされていない広告や制限付きの広告を表示することがあり、それらはより少ないデータを使用します（広告の回数の計測や不正防止など）。あなたの回答は、Google のフォームの信号を通じて Unity Ads と AppLovin に伝わります。拒否した場合、両社はあなたの興味・関心に基づかない広告（コンテキスト広告）でしか入札できません。</p>
+<p><strong>Unity Ads が収集するもの</strong>（同社自身の一覧。2026年11月27日に確認）：ゲームが広告をリクエストすると、同社の SDK は <strong>IP アドレス</strong>（国やタイムゾーンなどのおおよその位置）、<strong>端末のデータ</strong>（機種、Android のバージョン、言語、画面、ネットワーク、バッテリー、メモリ）、<strong>診断データ</strong>（広告の読み込みとパフォーマンス）、<strong>識別子</strong>（広告 ID、app set ID、同社独自の識別子）、<strong>同社の広告への操作</strong>（表示、タップ、最後まで見た動画）、ゲームの利用時間を受け取ります。Unity Ads は自社の申告に購入履歴も挙げています。ゲームがあなたの名前、メールアドレス、電話番号を渡すことはありません。同社はこれらのデータを、広告の表示・計測・分析、不正防止、そして同意した場合や Google のフォームが表示されない地域では興味・関心に合わせた広告のために、同社のプライバシーポリシー（<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>）に従って使います。Unity Ads は、これらのデータを転送時に暗号化していると申告しています。</p>
+<p><strong>Google の同意フォーム：</strong>欧州経済領域、英国、スイス、その他 Google が求める地域では、広告が初めて表示されうるとき（ホーム画面またはマップ。レベルのプレイ中は除く）に、Google のフォームが1回表示されます。回答前に広告がリクエストされることはありません。Google が広告をパーソナライズし、示された目的でデータを使うことに同意するかどうかを選べます。拒否した場合でも、Google はパーソナライズされていない広告や制限付きの広告を表示することがあり、それらはより少ないデータを使用します（広告の回数の計測や不正防止など）。あなたの回答は、Google のフォームの信号を通じて Unity Ads に伝わります。拒否した場合、同社はあなたの興味・関心に基づかない広告（コンテキスト広告）でしか入札できません。</p>
 <p><strong>選択の変更：</strong>設定 →<strong>「広告の設定」</strong>で Google のフォームを再度開けます（フォームが適用される地域で表示されます）。また、どの Android 端末でも、システム設定（プライバシー → 広告、または Google → 広告。端末により異なります）で広告 ID をリセットまたは削除できます。</p>
 <p><strong>「広告なし」：</strong>この購入で、レベルの合間の広告がずっと表示されなくなります。自分で選んで見る動画は引き続き利用できるため、そのために広告サービスは動作し続けます。</p>
 <p>広告と統計は別々の選択です。統計に同意しても広告はパーソナライズされず、広告に同意しても統計はオンになりません。</p>
@@ -843,14 +835,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <ul>
 <li><strong>Analytics：</strong>詳細なイベントデータは2か月間保存された後、削除されます。集計レポート（「レベル10に到達したプレイヤー数」などの合計）には識別子が含まれず、より長く保存されることがあります。</li>
 <li><strong>Crashlytics：</strong>クラッシュレポートとその識別子は90日間保存されます。</li>
-<li><strong>広告：</strong>Google は広告サービスが収集したデータを、Google 自身の保存ルールに従って保存します（下のリンク）。Unity Ads と AppLovin は、各社のポリシー（第2項のリンク）に従ってデータを保存します。</li>
+<li><strong>広告：</strong>Google は広告サービスが収集したデータを、Google 自身の保存ルールに従って保存します（下のリンク）。Unity Ads は、同社のポリシー（第2項のリンク）に従ってデータを保存します。</li>
 </ul>
 <p>「いいえ」を選ぶと新たな統計は止まり、送信済みのものは上記の期間に従います。これらのデータには名前も連絡先も含まれないため、通常どれがあなたのデータか当社にはわかりません。削除を試みてほしい場合は、ご連絡ください（お問い合わせ参照）。</p>
 
 <h2>8. データを処理する者と場所</h2>
 <p><strong>統計：</strong>Google が当社の委託先（「データ処理者」）として、Firebase の規約とそのデータ処理・セキュリティ条項に基づいて処理します。当社は Firebase の広告シグナルをオフにしています。あなたの統計が広告と結び付けられることはありません。</p>
-<p><strong>広告：</strong>Google は第2項のデータを受け取り、EU ユーザーの同意ポリシーを含む Google 自身のポリシーに基づき、広告、効果測定、不正防止に使用します。Unity Ads（Unity Technologies）と AppLovin（AppLovin Corp.）は第2項のデータを受け取り、各社のポリシーに基づいて使用します。EU 外、特に米国で処理されることがあります。<strong>購入：</strong>支払いは Google Play が処理します。</p>
-<p>データは通信時に暗号化され、Google の規約に定める保護措置のもと、Google が施設を持つどの国でも処理される可能性があります。当社はこれらの Google のサービスと第2項の2つの広告ネットワーク以外にデータを共有せず、販売することもありません。</p>
+<p><strong>広告：</strong>Google は第2項のデータを受け取り、EU ユーザーの同意ポリシーを含む Google 自身のポリシーに基づき、広告、効果測定、不正防止に使用します。Unity Ads（Unity Technologies）は第2項のデータを受け取り、同社のポリシーに基づいて使用します。EU 外、特に米国で処理されることがあります。<strong>購入：</strong>支払いは Google Play が処理します。</p>
+<p>データは通信時に暗号化され、Google の規約に定める保護措置のもと、Google が施設を持つどの国でも処理される可能性があります。当社はこれらの Google のサービスと第2項の広告ネットワーク（Unity Ads）以外にデータを共有せず、販売することもありません。</p>
 <p>詳しくは：<a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Firebase のプライバシーとセキュリティ</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=ja" rel="noopener noreferrer">Google のサービスを使用するアプリから収集した情報の Google による使用</a> · <a href="https://policies.google.com/technologies/retention?hl=ja" rel="noopener noreferrer">Google のデータ保持</a> · <a href="https://policies.google.com/privacy?hl=ja" rel="noopener noreferrer">Google プライバシー ポリシー</a></p>
 
 <h2>9. 権限</h2>
@@ -863,7 +855,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p>Acorn Crew は現在、Android（Google Play）でのみ配信しています。他のバージョンを公開する前に、このページを更新します。</p>
 
 <h2>12. あなたの権利</h2>
-<p>お住まいの地域（例えば欧州の GDPR）によっては、データの開示、訂正、削除を求めたり、利用に異議を述べたりできます。同意は設定からいつでも撤回でき（第6項）、ゲーム内で何かを失うことはありません。データ保護当局（日本では個人情報保護委員会）に申し立てることもできます。Unity Ads と AppLovin については、各社に直接問い合わせることもできます（ポリシーは第2項のリンク）。</p>
+<p>お住まいの地域（例えば欧州の GDPR）によっては、データの開示、訂正、削除を求めたり、利用に異議を述べたりできます。同意は設定からいつでも撤回でき（第6項）、ゲーム内で何かを失うことはありません。データ保護当局（日本では個人情報保護委員会）に申し立てることもできます。Unity Ads については、同社に直接問い合わせることもできます（ポリシーは第2項のリンク）。</p>
 
 <h2>13. 変更</h2>
 <p>このポリシーを変更する場合は、該当するバージョンの公開前に、このページと上部の日付を更新します。</p>
@@ -875,14 +867,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== 한국어 -->
 <section id="ko" lang="ko">
 <h1>Acorn Crew — 개인정보 처리방침</h1>
-<p class="date">시행일: 2026년 11월 27일</p>
+<p class="date">시행일: 2026년 11월 28일</p>
 <p><strong>Acorn Crew</strong>(Android 패키지 <code>com.goodapps.acorncrew</code>)는 GoodApps Studio(이하 “당사”)가 배포하는 퍼즐 게임입니다. 이 페이지는 게임이 기기에 저장하는 것, 보내는 것과 받는 곳, 그리고 여러분이 선택할 수 있는 것을 쉬운 말로 설명합니다.</p>
 
 <div class="short">
 <h2>요약</h2>
 <ul>
 <li><strong>계정을 만들 필요 없음</strong>, 비밀번호 없음. 진행 상황은 <strong>여러분의 기기에</strong> 남습니다. <strong>Google Play 게임즈</strong>를 사용하면 게임이 여러분의 Play 게임즈 프로필과 연결됩니다(로그인은 Google이 알아서 합니다). 진행 상황의 사본도 그곳에 보관됩니다. 저희 서버로는 아무것도 보내지 않습니다.</li>
-<li>이 게임에는 <strong>Google AdMob이 제공하는 광고</strong>가 있습니다. 직접 선택해서 보는 동영상(레벨 5부터)과, 레벨 15부터 일부 레벨 사이에 나오는 전면 광고입니다. Google 광고 서비스와 이를 통해 입찰하는 두 네트워크(Unity Ads, AppLovin)는 IP 주소, 광고와의 상호작용, 기술 데이터, 기기의 <strong>광고 ID</strong>를 받습니다. 법이 요구하는 곳(EU, 영국, 스위스 등)에서는 <strong>Google 동의 양식</strong>이 먼저 묻고, 설정 → <strong>“광고 설정”</strong>에서 다시 열 수 있습니다.</li>
+<li>이 게임에는 <strong>Google AdMob이 제공하는 광고</strong>가 있습니다. 직접 선택해서 보는 동영상(레벨 5부터)과, 레벨 15부터 일부 레벨 사이에 나오는 전면 광고입니다. Google 광고 서비스와 이를 통해 입찰하는 네트워크(Unity Ads)는 IP 주소, 광고와의 상호작용, 기술 데이터, 기기의 <strong>광고 ID</strong>를 받습니다. 법이 요구하는 곳(EU, 영국, 스위스 등)에서는 <strong>Google 동의 양식</strong>이 먼저 묻고, 설정 → <strong>“광고 설정”</strong>에서 다시 열 수 있습니다.</li>
 <li><strong>인앱 구매</strong>(“광고 없이” 등)는 선택 사항이며 <strong>Google Play</strong>가 처리합니다. 당사는 결제 정보를 절대 보지 않습니다.</li>
 <li>플레이 통계와 비정상 종료 보고서는 <strong>“네, 좋아요”를 선택한 경우에만</strong> Google Firebase로 전송됩니다. 광고 ID는 절대 포함되지 않고, 광고에 절대 쓰이지 않습니다.</li>
 <li>이름, 이메일, 연락처는 절대 다루지 않습니다. 데이터를 판매하지 않습니다.</li>
@@ -897,15 +889,15 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p><strong>친구에게 그림 보내기:</strong> 완성한 그림의 공유 아이콘을 누르면, 게임이 그 이미지(그림, 게임 이름, Google Play 페이지 링크)를 만들어 앱 전용 캐시에 두고(다음 이미지가 덮어씁니다) Android 공유 시트를 엽니다. 이미지는 거기서 고른 앱과 사람에게만 갑니다. 시트를 닫으면 아무것도 보내지 않으며, 저희는 이미지를 받지 않습니다.</p>
 
 <h2>2. 광고</h2>
-<p><strong>제공자:</strong> Google AdMob(Google Mobile Ads SDK). 광고마다 AdMob이 경매를 열고, Google의 미디에이션을 통해 다른 광고 네트워크 두 곳도 입찰할 수 있습니다: <strong>Unity Ads</strong>(Unity Technologies)와 <strong>AppLovin</strong>(AppLovin Corp.). 낙찰된 광고는 아래에 적힌 같은 자리에 나옵니다. 그 밖의 광고 네트워크나 배너 광고는 없습니다.</p>
+<p><strong>제공자:</strong> Google AdMob(Google Mobile Ads SDK). 광고마다 AdMob이 경매를 열고, Google의 미디에이션을 통해 다른 광고 네트워크 한 곳도 입찰할 수 있습니다: <strong>Unity Ads</strong>(Unity Technologies). 낙찰된 광고는 아래에 적힌 같은 자리에 나옵니다. 그 밖의 광고 네트워크나 배너 광고는 없습니다.</p>
 <ul>
 <li><strong>레벨 20부터</strong> “내 하트” 패널의 <strong>“동영상 보기 (+1)”</strong> 버튼으로 동영상 1편을 보고 하트 1개를 받습니다. 언제나 여러분의 선택이며, 하루 최대 10번입니다.</li>
 <li><strong>레벨 15부터</strong> 레벨을 클리어하고 넘어갈 때 전면 광고가 나올 수 있습니다. 클리어 3번에 최대 1번, 5분 이상 간격입니다. 실패한 레벨 뒤, 첫 세션 동안, 이벤트 레벨에서는 절대 나오지 않습니다.</li>
 <li>레벨 5에 도달하기 전에는 광고 서비스가 아예 시작되지 않습니다. 광고 데이터가 기기 밖으로 나가지 않습니다.</li>
 </ul>
 <p><strong>Google 광고 서비스가 수집하는 것</strong>(Google이 자사 SDK에 대해 공개한 목록): 대략적인 위치 추정에 쓰일 수 있는 <strong>IP 주소</strong>, 앱 실행·탭·동영상 시청 같은 <strong>상호작용</strong>, 실행 시간·멈춤·전력 사용 같은 <strong>진단 정보</strong>, 그리고 기기의 <strong>광고 ID</strong>와 app set ID 같은 <strong>식별자</strong>. 이 데이터는 전송 중 암호화(TLS)됩니다. Google은 Google 자체 개인정보처리방침에 따라 광고 표시와 측정, 부정행위 방지에 이를 사용합니다.</p>
-<p><strong>Unity Ads와 AppLovin이 수집하는 정보</strong>(각 회사가 직접 밝힌 목록, 2026년 11월 27일 확인): 게임이 광고를 요청하면 각 회사의 SDK는 <strong>IP 주소</strong>(국가, 시간대 같은 대략적인 위치), <strong>기기 데이터</strong>(모델, Android 버전, 언어, 화면, 네트워크, 배터리, 메모리), <strong>진단 데이터</strong>(광고 로딩과 성능), <strong>식별자</strong>(광고 ID, app set ID, 각 회사 자체 식별자), <strong>각 회사 광고와의 상호작용</strong>(노출, 탭, 끝까지 본 동영상), 게임 사용 시간을 받습니다. Unity Ads는 자체 신고에 구매 기록도 포함합니다. 게임은 이름, 이메일, 전화번호를 절대 넘기지 않습니다. 각 회사는 이 데이터를 광고 표시·측정·분석, 부정행위 방지에 쓰고, 동의한 경우나 Google 양식이 나오지 않는 지역에서는 관심사에 맞춘 광고에도 쓰며, 각자의 개인정보처리방침(<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>, <a href="https://legal.applovin.com/privacy/">AppLovin</a>)을 따릅니다. Unity Ads는 이 데이터를 전송 중 암호화한다고 밝힙니다.</p>
-<p><strong>Google 동의 양식:</strong> 유럽 경제 지역, 영국, 스위스 및 Google이 요구하는 그 밖의 지역에서는 광고가 처음 나올 수 있을 때(홈 화면이나 지도에서, 레벨 플레이 중에는 아님) Google 양식이 한 번 열립니다. 답하기 전에는 광고를 요청하지 않습니다. Google이 광고를 맞춤화하고 제시된 목적으로 데이터를 쓰는 것에 동의할지 선택할 수 있습니다. 거부해도 Google은 맞춤화되지 않은 광고나 제한된 광고를 보여줄 수 있으며, 이런 광고는 더 적은 데이터를 사용합니다(예: 광고 횟수 집계, 부정행위 방지). 답변은 Google 양식의 신호를 통해 Unity Ads와 AppLovin에 전달됩니다. 거부하면 두 회사는 관심사에 기반하지 않은 광고(문맥 광고)로만 입찰할 수 있습니다.</p>
+<p><strong>Unity Ads가 수집하는 정보</strong>(Unity Ads가 직접 밝힌 목록, 2026년 11월 27일 확인): 게임이 광고를 요청하면 이 회사의 SDK는 <strong>IP 주소</strong>(국가, 시간대 같은 대략적인 위치), <strong>기기 데이터</strong>(모델, Android 버전, 언어, 화면, 네트워크, 배터리, 메모리), <strong>진단 데이터</strong>(광고 로딩과 성능), <strong>식별자</strong>(광고 ID, app set ID, 이 회사 자체 식별자), <strong>이 회사 광고와의 상호작용</strong>(노출, 탭, 끝까지 본 동영상), 게임 사용 시간을 받습니다. Unity Ads는 자체 신고에 구매 기록도 포함합니다. 게임은 이름, 이메일, 전화번호를 절대 넘기지 않습니다. Unity Ads는 이 데이터를 광고 표시·측정·분석, 부정행위 방지에 쓰고, 동의한 경우나 Google 양식이 나오지 않는 지역에서는 관심사에 맞춘 광고에도 쓰며, 자체 개인정보처리방침(<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>)을 따릅니다. Unity Ads는 이 데이터를 전송 중 암호화한다고 밝힙니다.</p>
+<p><strong>Google 동의 양식:</strong> 유럽 경제 지역, 영국, 스위스 및 Google이 요구하는 그 밖의 지역에서는 광고가 처음 나올 수 있을 때(홈 화면이나 지도에서, 레벨 플레이 중에는 아님) Google 양식이 한 번 열립니다. 답하기 전에는 광고를 요청하지 않습니다. Google이 광고를 맞춤화하고 제시된 목적으로 데이터를 쓰는 것에 동의할지 선택할 수 있습니다. 거부해도 Google은 맞춤화되지 않은 광고나 제한된 광고를 보여줄 수 있으며, 이런 광고는 더 적은 데이터를 사용합니다(예: 광고 횟수 집계, 부정행위 방지). 답변은 Google 양식의 신호를 통해 Unity Ads에 전달됩니다. 거부하면 이 회사는 관심사에 기반하지 않은 광고(문맥 광고)로만 입찰할 수 있습니다.</p>
 <p><strong>선택 바꾸기:</strong> 설정 → <strong>“광고 설정”</strong>에서 Google 양식을 다시 엽니다(양식이 적용되는 지역에서 표시됩니다). 모든 Android 휴대전화에서는 시스템 설정(개인정보 보호 → 광고, 또는 Google → 광고, 기기마다 다름)에서 광고 ID를 재설정하거나 삭제할 수도 있습니다.</p>
 <p><strong>“광고 없이”:</strong> 이 구매로 레벨 사이 광고가 영구히 사라집니다. 직접 선택해서 보는 동영상은 계속 제공되므로, 이를 위해 광고 서비스는 계속 작동합니다.</p>
 <p>광고와 통계는 별개의 선택입니다. 통계에 동의해도 광고가 맞춤화되지 않고, 광고에 동의해도 통계가 켜지지 않습니다.</p>
@@ -948,14 +940,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <ul>
 <li><strong>Analytics:</strong> 상세 이벤트 데이터는 2개월 동안 보관한 뒤 삭제합니다. 집계 보고서(“레벨 10에 도달한 플레이어 수” 같은 합계)에는 식별자가 없으며 더 오래 보관될 수 있습니다.</li>
 <li><strong>Crashlytics:</strong> 비정상 종료 보고서와 그 식별자는 90일 동안 보관합니다.</li>
-<li><strong>광고:</strong> Google은 광고 서비스가 수집한 데이터를 Google 자체 보관 규칙에 따라 보관합니다(아래 링크). Unity Ads와 AppLovin은 각자의 정책(2항의 링크)에 따라 데이터를 보관합니다.</li>
+<li><strong>광고:</strong> Google은 광고 서비스가 수집한 데이터를 Google 자체 보관 규칙에 따라 보관합니다(아래 링크). Unity Ads는 자체 정책(2항의 링크)에 따라 데이터를 보관합니다.</li>
 </ul>
 <p>“아니요”를 고르면 새로운 통계는 멈추고, 이미 보낸 데이터는 위 기간을 따릅니다. 이 데이터에는 이름이나 연락처가 없어서 보통 어떤 데이터가 여러분의 것인지 알 수 없습니다. 삭제를 시도해 주길 원하시면 연락해 주세요(문의 참조).</p>
 
 <h2>8. 데이터를 처리하는 곳</h2>
 <p><strong>통계:</strong> Google이 당사를 대신해 서비스 제공자(“처리자”)로서 Firebase 약관과 그 데이터 처리·보안 약관에 따라 처리합니다. 당사는 Firebase의 광고 신호를 꺼 두었습니다. 여러분의 통계는 광고와 절대 연결되지 않습니다.</p>
-<p><strong>광고:</strong> Google은 2항의 데이터를 받아, EU 사용자 동의 정책을 포함한 Google 자체 정책에 따라 광고, 측정, 부정행위 방지에 사용합니다. Unity Ads(Unity Technologies)와 AppLovin(AppLovin Corp.)은 2항의 데이터를 받아 각자의 정책에 따라 사용하며, EU 밖, 특히 미국에서 처리할 수 있습니다. <strong>구매:</strong> 결제는 Google Play가 처리합니다.</p>
-<p>데이터는 전송 중 암호화되며, Google 약관에 정한 보호 조치에 따라 Google이 시설을 둔 어느 나라에서든 처리될 수 있습니다. 당사는 이러한 Google 서비스와 2항의 두 광고 네트워크 외에는 누구와도 데이터를 공유하지 않으며, 절대 판매하지 않습니다.</p>
+<p><strong>광고:</strong> Google은 2항의 데이터를 받아, EU 사용자 동의 정책을 포함한 Google 자체 정책에 따라 광고, 측정, 부정행위 방지에 사용합니다. Unity Ads(Unity Technologies)는 2항의 데이터를 받아 자체 정책에 따라 사용하며, EU 밖, 특히 미국에서 처리할 수 있습니다. <strong>구매:</strong> 결제는 Google Play가 처리합니다.</p>
+<p>데이터는 전송 중 암호화되며, Google 약관에 정한 보호 조치에 따라 Google이 시설을 둔 어느 나라에서든 처리될 수 있습니다. 당사는 이러한 Google 서비스와 2항의 광고 네트워크(Unity Ads) 외에는 누구와도 데이터를 공유하지 않으며, 절대 판매하지 않습니다.</p>
 <p>자세히: <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Firebase의 개인정보 보호 및 보안</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=ko" rel="noopener noreferrer">Google 서비스를 사용하는 앱의 정보를 Google이 사용하는 방법</a> · <a href="https://policies.google.com/technologies/retention?hl=ko" rel="noopener noreferrer">Google의 데이터 보관 방법</a> · <a href="https://policies.google.com/privacy?hl=ko" rel="noopener noreferrer">Google 개인정보처리방침</a></p>
 
 <h2>9. 권한</h2>
@@ -968,7 +960,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p>Acorn Crew는 현재 Android(Google Play)에서만 배포됩니다. 다른 버전을 출시하기 전에 이 페이지를 업데이트합니다.</p>
 
 <h2>12. 여러분의 권리</h2>
-<p>거주 지역(예: 유럽의 GDPR, 한국의 개인정보 보호법)에 따라 데이터의 열람, 정정, 삭제를 요청하거나 이용에 반대할 수 있습니다. 설정에서 언제든 동의를 철회할 수 있으며(6항), 게임에서 잃는 것은 없습니다. 개인정보 보호 기관(한국은 개인정보보호위원회)에 신고할 수도 있습니다. Unity Ads와 AppLovin에는 직접 문의할 수도 있습니다(정책 링크는 2항).</p>
+<p>거주 지역(예: 유럽의 GDPR, 한국의 개인정보 보호법)에 따라 데이터의 열람, 정정, 삭제를 요청하거나 이용에 반대할 수 있습니다. 설정에서 언제든 동의를 철회할 수 있으며(6항), 게임에서 잃는 것은 없습니다. 개인정보 보호 기관(한국은 개인정보보호위원회)에 신고할 수도 있습니다. Unity Ads에는 직접 문의할 수도 있습니다(정책 링크는 2항).</p>
 
 <h2>13. 변경</h2>
 <p>이 방침이 바뀌면, 해당 버전이 출시되기 전에 이 페이지와 위의 날짜를 업데이트합니다.</p>
@@ -980,14 +972,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== 繁體中文（台灣） -->
 <section id="zh-TW" lang="zh-TW">
 <h1>Acorn Crew — 隱私權政策</h1>
-<p class="date">生效日期：2026 年 11 月 27 日</p>
+<p class="date">生效日期：2026 年 11 月 28 日</p>
 <p><strong>Acorn Crew</strong>（Android 套件 <code>com.goodapps.acorncrew</code>）是由 GoodApps Studio（以下稱「我們」）發行的益智遊戲。本頁以淺白的文字說明：遊戲在你的裝置上保存什麼、傳送什麼、傳給誰，以及你可以做哪些選擇。</p>
 
 <div class="short">
 <h2>重點摘要</h2>
 <ul>
 <li><strong>不需要建立帳號</strong>，也不用密碼。你的進度<strong>保存在你的裝置上</strong>。如果你使用 <strong>Google Play 遊戲</strong>，遊戲會連結你的 Play 遊戲個人資料（由 Google 自動登入），並在那裡保留一份進度副本，不會傳送任何資料到我們的伺服器。</li>
-<li>遊戲中有<strong>由 Google AdMob 提供的廣告</strong>：你自己選擇觀看的影片（第 5 關起），以及從第 15 關起，在部分關卡之間出現的全螢幕廣告。Google 的廣告服務，以及透過它出價的兩個聯播網（Unity Ads、AppLovin），會收到你的 IP 位址、你與廣告的互動、技術資料，以及裝置的<strong>廣告 ID</strong>。在法律要求的地區（歐盟、英國、瑞士等），會先出現 <strong>Google 的同意表單</strong>，你也可以在「設定」→<strong>「廣告選項」</strong>重新開啟。</li>
+<li>遊戲中有<strong>由 Google AdMob 提供的廣告</strong>：你自己選擇觀看的影片（第 5 關起），以及從第 15 關起，在部分關卡之間出現的全螢幕廣告。Google 的廣告服務，以及透過它出價的聯播網（Unity Ads），會收到你的 IP 位址、你與廣告的互動、技術資料，以及裝置的<strong>廣告 ID</strong>。在法律要求的地區（歐盟、英國、瑞士等），會先出現 <strong>Google 的同意表單</strong>，你也可以在「設定」→<strong>「廣告選項」</strong>重新開啟。</li>
 <li><strong>應用程式內購買</strong>（例如「免廣告」）完全自由選擇，由 <strong>Google Play</strong> 處理。我們永遠看不到你的付款資料。</li>
 <li>遊戲統計與當機報告<strong>只有在你選擇「好，我願意」時</strong>才會傳送到 Google Firebase。其中絕不包含你的廣告 ID，也絕不用於廣告。</li>
 <li>絕不蒐集你的姓名、電子郵件或聯絡人。我們絕不販售資料。</li>
@@ -1002,15 +994,15 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p><strong>把畫傳給朋友：</strong>點完成的畫上的分享圖示時，遊戲會產生一張圖片（這幅畫、遊戲名稱、Google Play 頁面的連結），放在遊戲的私人快取裡（下一張會取代它），並開啟 Android 的分享選單。圖片只會傳給你在那裡選擇的應用程式和對象；關閉選單就不會傳出任何東西，我們也永遠收不到。</p>
 
 <h2>2. 廣告</h2>
-<p><strong>提供者：</strong>Google AdMob（Google Mobile Ads SDK）。每則廣告都由 AdMob 進行競價，另外兩個廣告聯播網也能透過 Google 的中介服務出價：<strong>Unity Ads</strong>（Unity Technologies）與 <strong>AppLovin</strong>（AppLovin Corp.）。得標的廣告會出現在下方所列的相同時機。沒有其他廣告聯播網，也沒有橫幅廣告。</p>
+<p><strong>提供者：</strong>Google AdMob（Google Mobile Ads SDK）。每則廣告都由 AdMob 進行競價，另一個廣告聯播網也能透過 Google 的中介服務出價：<strong>Unity Ads</strong>（Unity Technologies）。得標的廣告會出現在下方所列的相同時機。沒有其他廣告聯播網，也沒有橫幅廣告。</p>
 <ul>
 <li><strong>第 20 關起</strong>，在「你的生命」面板中，<strong>「看段影片（+1）」</strong>按鈕可用一支影片換一條生命。看不看永遠由你決定，每天最多 10 次。</li>
 <li><strong>第 15 關起</strong>，在過關後繼續前進時，可能會出現全螢幕廣告：每過 3 關最多一次，且間隔至少 5 分鐘。輸掉關卡後、第一次遊玩期間、活動關卡中都絕不會出現。</li>
 <li>在到達第 5 關之前，廣告服務根本不會啟動：沒有任何廣告資料會離開你的裝置。</li>
 </ul>
 <p><strong>Google 廣告服務蒐集的資料</strong>（Google 為其 SDK 公布的清單）：你的 <strong>IP 位址</strong>，可能用來推估大致位置；<strong>互動</strong>，例如啟動應用程式、點按與觀看影片；<strong>診斷資料</strong>，例如啟動時間、卡頓與耗電；以及<strong>識別碼</strong>：裝置的<strong>廣告 ID</strong> 與 app set ID。這些資料在傳輸時會加密（TLS）。Google 依其自身的隱私權政策，將其用於顯示與評估廣告，以及防範詐欺。</p>
-<p><strong>Unity Ads 與 AppLovin 收集的資料</strong>（各自公布的清單，2026 年 11 月 27 日查閱）：遊戲請求廣告時，它們的 SDK 會收到你的 <strong>IP 位址</strong>（國家、時區等概略位置）、<strong>裝置資料</strong>（型號、Android 版本、語言、螢幕、網路、電池、記憶體）、<strong>診斷資料</strong>（廣告載入與效能）、<strong>識別碼</strong>（廣告 ID、app set ID、它們自己的識別碼）、你<strong>與它們廣告的互動</strong>（觀看、輕觸、看完的影片），以及遊戲的使用時間。Unity Ads 在其申報中也列出購買記錄。遊戲絕不會把你的姓名、電子郵件或電話號碼交給它們。它們依自己的隱私權政策（<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>、<a href="https://legal.applovin.com/privacy/">AppLovin</a>）使用這些資料，用於顯示、衡量與分析廣告及防範詐欺；在你同意時，或在不顯示 Google 表單的地區，也用於依你的興趣調整廣告。Unity Ads 聲明會在傳輸過程中加密這些資料。</p>
-<p><strong>Google 的同意表單：</strong>在歐洲經濟區、英國、瑞士及其他 Google 要求的地區，第一次可能出現廣告時（在主畫面或地圖上，絕不在關卡進行中），Google 的表單會開啟一次。你回答之前，不會請求任何廣告。你可以選擇是否允許 Google 個人化廣告，並將你的資料用於表單列出的目的。如果你拒絕，Google 仍可能顯示非個人化或受限的廣告，這類廣告使用較少的資料（例如用於計算廣告次數與防範詐欺）。你的回答會透過 Google 表單的信號傳給 Unity Ads 與 AppLovin：如果你拒絕，它們只能以不依據你興趣的廣告（情境廣告）出價。</p>
+<p><strong>Unity Ads 收集的資料</strong>（其自行公布的清單，2026 年 11 月 27 日查閱）：遊戲請求廣告時，它的 SDK 會收到你的 <strong>IP 位址</strong>（國家、時區等概略位置）、<strong>裝置資料</strong>（型號、Android 版本、語言、螢幕、網路、電池、記憶體）、<strong>診斷資料</strong>（廣告載入與效能）、<strong>識別碼</strong>（廣告 ID、app set ID、它自己的識別碼）、你<strong>與它的廣告的互動</strong>（觀看、輕觸、看完的影片），以及遊戲的使用時間。Unity Ads 在其申報中也列出購買記錄。遊戲絕不會把你的姓名、電子郵件或電話號碼交給它。它依自己的隱私權政策（<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>）使用這些資料，用於顯示、衡量與分析廣告及防範詐欺；在你同意時，或在不顯示 Google 表單的地區，也用於依你的興趣調整廣告。Unity Ads 聲明會在傳輸過程中加密這些資料。</p>
+<p><strong>Google 的同意表單：</strong>在歐洲經濟區、英國、瑞士及其他 Google 要求的地區，第一次可能出現廣告時（在主畫面或地圖上，絕不在關卡進行中），Google 的表單會開啟一次。你回答之前，不會請求任何廣告。你可以選擇是否允許 Google 個人化廣告，並將你的資料用於表單列出的目的。如果你拒絕，Google 仍可能顯示非個人化或受限的廣告，這類廣告使用較少的資料（例如用於計算廣告次數與防範詐欺）。你的回答會透過 Google 表單的信號傳給 Unity Ads：如果你拒絕，它只能以不依據你興趣的廣告（情境廣告）出價。</p>
 <p><strong>變更你的選擇：</strong>「設定」→<strong>「廣告選項」</strong>可重新開啟 Google 的表單（此項目會在適用表單的地區出現）。在任何 Android 手機上，你也可以在系統設定中重設或刪除廣告 ID（隱私權 → 廣告，或 Google → 廣告，依手機而定）。</p>
 <p><strong>「免廣告」：</strong>這項購買會永久移除關卡之間的廣告。你自己選擇觀看的影片仍可使用，因此廣告服務會為它們保持運作。</p>
 <p>廣告與統計是兩個獨立的選擇：同意統計不會讓廣告個人化，同意廣告也不會開啟統計。</p>
@@ -1053,14 +1045,14 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <ul>
 <li><strong>Analytics：</strong>詳細的事件資料保存 2 個月後刪除。彙總報表（例如「到達第 10 關的玩家人數」這類總數）不含任何識別碼，可能保存較久。</li>
 <li><strong>Crashlytics：</strong>當機報告及其識別碼保存 90 天。</li>
-<li><strong>廣告：</strong>Google 依其自身的保存規則保存廣告服務蒐集的資料（連結見下方）。Unity Ads 與 AppLovin 依各自的政策（連結見第 2 點）保存其資料。</li>
+<li><strong>廣告：</strong>Google 依其自身的保存規則保存廣告服務蒐集的資料（連結見下方）。Unity Ads 依其自身的政策（連結見第 2 點）保存其資料。</li>
 </ul>
 <p>選擇「不用了」會停止任何新的統計；已傳送的資料依上述期限處理。由於這些資料不含姓名或聯絡方式，我們通常無法分辨哪些是你的資料。如果你希望我們嘗試刪除，請與我們聯絡（見「聯絡我們」）。</p>
 
 <h2>8. 誰處理資料，在哪裡處理</h2>
 <p><strong>統計：</strong>Google 以服務供應商（「資料處理者」）的身分代表我們處理，依循 Firebase 條款及其資料處理與安全條款。我們已關閉 Firebase 中的廣告信號：你的統計絕不會與廣告連結。</p>
-<p><strong>廣告：</strong>Google 會收到第 2 點所述的資料，並依其自身政策（包括歐盟使用者同意政策）用於廣告、成效評估與防範詐欺。Unity Ads（Unity Technologies）與 AppLovin（AppLovin Corp.）會收到第 2 點所述的資料，並依各自的政策使用，可能在歐盟以外、特別是美國處理。<strong>購買：</strong>付款由 Google Play 處理。</p>
-<p>資料在傳輸時會加密，並可能在 Google 設有設施的任何國家處理，適用 Google 條款所訂的保護措施。除了這些 Google 服務與第 2 點所列的兩個廣告聯播網，我們不與任何人分享資料，也絕不販售資料。</p>
+<p><strong>廣告：</strong>Google 會收到第 2 點所述的資料，並依其自身政策（包括歐盟使用者同意政策）用於廣告、成效評估與防範詐欺。Unity Ads（Unity Technologies）會收到第 2 點所述的資料，並依其自身的政策使用，可能在歐盟以外、特別是美國處理。<strong>購買：</strong>付款由 Google Play 處理。</p>
+<p>資料在傳輸時會加密，並可能在 Google 設有設施的任何國家處理，適用 Google 條款所訂的保護措施。除了這些 Google 服務與第 2 點所列的廣告聯播網（Unity Ads），我們不與任何人分享資料，也絕不販售資料。</p>
 <p>更多資訊：<a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Firebase 的隱私權與安全性</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=zh-TW" rel="noopener noreferrer">Google 如何使用採用其服務的應用程式所提供的資訊</a> · <a href="https://policies.google.com/technologies/retention?hl=zh-TW" rel="noopener noreferrer">Google 如何保留資料</a> · <a href="https://policies.google.com/privacy?hl=zh-TW" rel="noopener noreferrer">Google 隱私權政策</a></p>
 
 <h2>9. 權限</h2>
@@ -1073,7 +1065,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p>Acorn Crew 目前只在 Android（Google Play）上發行。推出任何其他版本之前，我們會先更新本頁。</p>
 
 <h2>12. 你的權利</h2>
-<p>依你居住的地區（例如歐洲的 GDPR、台灣的個人資料保護法），你可以要求查閱、更正或刪除你的資料，或反對資料的使用。你可以隨時在設定中撤回同意（見第 6 點），不會失去遊戲中的任何東西。你也可以向當地的資料保護主管機關申訴。關於 Unity Ads 與 AppLovin，你也可以直接聯絡它們（政策連結見第 2 點）。</p>
+<p>依你居住的地區（例如歐洲的 GDPR、台灣的個人資料保護法），你可以要求查閱、更正或刪除你的資料，或反對資料的使用。你可以隨時在設定中撤回同意（見第 6 點），不會失去遊戲中的任何東西。你也可以向當地的資料保護主管機關申訴。關於 Unity Ads，你也可以直接聯絡它（政策連結見第 2 點）。</p>
 
 <h2>13. 變更</h2>
 <p>如果本政策有所變更，我們會在相關版本推出前更新本頁及頂端的日期。</p>
@@ -1084,7 +1076,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 
 </main>
 <footer>
-<p>Acorn Crew · <code>com.goodapps.acorncrew</code> · GoodApps Studio · 2026-11-27</p>
+<p>Acorn Crew · <code>com.goodapps.acorncrew</code> · GoodApps Studio · 2026-11-28</p>
 </footer>
 <script>
 (function () {
