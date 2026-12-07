@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Acorn Crew : politique de confidentialité, 9 langues (en, fr, es, de, pt-BR, ja, ko, it, zh-TW : celles du jeu, ui27).
-  Date d'effet : 2026-11-28 (mon23 : AppLovin retirée, fermée aux nouveaux éditeurs ; Unity Ads seule enchérit par AdMob) ; avant, 2026-11-27 (fr92 : Unity Ads et AppLovin enchérissent sur les pubs par la médiation d'AdMob ; ce que collectent leurs SDK, d'après leurs pages relues le jour même ; un refus ne leur laisse que des pubs contextuelles) ; avant, 2026-11-25 (mon16 : les réglages de pubs et de pièces lus par le SDK Firebase Remote Config après le oui, pour les essais A/B ; acq01 : la carte « Nos autres jeux », xpromo_open et xpromo_tap, et la liste lue à Firebase Remote Config après le oui) ; avant, 2026-11-22 (fr73 : la carte de notation de Google Play et l'événement review_ask ; fr72 : envoyer un dessin fini à un ami, par la feuille de partage d'Android, et l'événement image_share) ;
+  Date d'effet : 2026-12-07 (vrai01 : le compteur anonyme du début hors d'Europe, sections 4 bis) ; avant, 2026-11-28 (mon23 : AppLovin retirée, fermée aux nouveaux éditeurs ; Unity Ads seule enchérit par AdMob) ; avant, 2026-11-27 (fr92 : Unity Ads et AppLovin enchérissent sur les pubs par la médiation d'AdMob ; ce que collectent leurs SDK, d'après leurs pages relues le jour même ; un refus ne leur laisse que des pubs contextuelles) ; avant, 2026-11-25 (mon16 : les réglages de pubs et de pièces lus par le SDK Firebase Remote Config après le oui, pour les essais A/B ; acq01 : la carte « Nos autres jeux », xpromo_open et xpromo_tap, et la liste lue à Firebase Remote Config après le oui) ; avant, 2026-11-22 (fr73 : la carte de notation de Google Play et l'événement review_ask ; fr72 : envoyer un dessin fini à un ami, par la feuille de partage d'Android, et l'événement image_share) ;
   avant : 2026-11-21 (fr67 : le jeu se relie au profil Google Play Jeux, connexion automatique de Google, rien vers un serveur à nous ;
   fr69, le même jour : la partie gardée aussi dans les Jeux sauvegardés de Google Play Jeux du joueur, un instantané « acorncrew », sans serveur à nous) ;
   la précédente : 2026-11-16 (fr59 : 5 minutes d'écart entre deux pubs au lieu de 3), puis 2026-11-09 (fr07), avant elle 2026-11-06, qui disait encore « ni pub ni achat ».
@@ -132,7 +132,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== ENGLISH -->
 <section id="en" lang="en">
 <h1>Acorn Crew — Privacy Policy</h1>
-<p class="date">Effective date: November 28, 2026</p>
+<p class="date">Effective date: December 7, 2026</p>
 <p><strong>Acorn Crew</strong> (Android package <code>com.goodapps.acorncrew</code>) is a puzzle game published by GoodApps Studio (“we”). This page explains, in plain words, what the game keeps on your device, what it sends, to whom, and the choices you have.</p>
 
 <div class="short">
@@ -142,6 +142,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li>The game shows <strong>ads served by Google AdMob</strong>: videos you choose to watch (from level 5) and, from level 15, a full-screen ad between some levels. Google’s ad service, and the network that bids through it (Unity Ads), receive your IP address, how you interact with ads, technical data and your device’s <strong>advertising ID</strong>. Where the law requires it (EU, UK, Switzerland…), <strong>Google’s consent form</strong> asks you first, and you can reopen it in Settings → <strong>“Ad choices”</strong>.</li>
 <li><strong>In-app purchases</strong> (such as “No ads”) are optional and processed by <strong>Google Play</strong>. We never see your payment details.</li>
 <li>Gameplay statistics and crash reports go to Google Firebase <strong>only if you choose “Yes, happy to”</strong>. They never include your advertising ID and are never used for ads.</li>
+<li><strong>Outside Europe</strong>, the game also adds 1 to <strong>three anonymous counts</strong> (game opened for the first time, level 1 started, level 1 won), whatever your answer. They carry no identifier: they tell us how many players get started, never who (section 4b).</li>
 <li>Never your name, email or contacts. We never sell data.</li>
 </ul>
 </div>
@@ -184,6 +185,16 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p><strong>Never collected for statistics:</strong> your name, email address, phone number, contacts, photos or files, precise location, advertising ID, Android ID, payment details, or anything you type.</p>
 <p><strong>Why:</strong> to fix bugs and crashes, to tune how hard the levels are, and to see which parts of the game players enjoy. This data is not used for advertising or profiling, and it is never sold. <strong>Legal basis:</strong> your consent (Article 6(1)(a) GDPR).</p>
 
+<h2>4b. Anonymous start counts (outside Europe, Android)</h2>
+<p>To know whether the game opens and whether its first level works, the game adds 1 to a count at three moments: the first launch (the one that creates your game), level 1 started during that launch, and level 1 won for the first time. Each moment is sent once, in a single request, whatever you answer to the statistics question.</p>
+<ul>
+<li><strong>What is sent:</strong> the day (UTC), the moment, the game version, and the country read from your phone’s time zone: Morocco, the Philippines or “other”. Nothing else.</li>
+<li><strong>No identifier:</strong> no player, installation or device ID, no advertising ID, no name. Nothing is written to or read from your device for these counts, and nothing is kept between two requests.</li>
+<li><strong>Only a total:</strong> the request goes to a counting database of ours, hosted on Google Cloud Firestore, which only adds 1 to a total shared by every player of the same day. As with any connection, your IP address passes through Google’s servers while the request travels; we do not record it, and it is not stored with the count.</li>
+<li><strong>Not in Europe:</strong> if your phone’s time zone is in the EU, the EEA, the United Kingdom or Switzerland, or cannot be read, nothing is sent.</li>
+<li>These counts are never linked to the statistics of section 4 or to ads. Because they point to no one, nothing in them can be linked to you; we keep them as long as the game is published.</li>
+</ul>
+
 <h2>5. Before you answer, and after “No thanks”</h2>
 <ul>
 <li>The game starts with all statistics switched off.</li>
@@ -191,6 +202,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li>If you choose “No thanks” (on the question card, or later in Settings), statistics stop at once, crash reports still waiting on the device are deleted, and nothing more is kept.</li>
 <li>Closing the card without answering decides nothing; the game will ask again in a later session.</li>
 <li>This question is only about statistics. Ads have their own choices (section 2).</li>
+<li>Outside Europe, the anonymous counts of section 4b are sent whatever your answer: nothing in them identifies you.</li>
 </ul>
 
 <h2>6. Change your mind at any time</h2>
@@ -206,11 +218,13 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li><strong>Analytics:</strong> detailed event data is kept for 2 months, then deleted. Aggregated reports (totals such as “number of players who reached level 10”) contain no identifier and may be kept longer.</li>
 <li><strong>Crashlytics:</strong> crash reports and their identifiers are kept for 90 days.</li>
 <li><strong>Ads:</strong> Google keeps the data its ad service collects according to its own retention rules (link below). Unity Ads keeps its own under its own policy (linked in section 2).</li>
+<li><strong>Anonymous counts</strong> (section 4b): daily totals with no identifier, kept as long as the game is published.</li>
 </ul>
 <p>Saying no stops any new statistics; what was sent before follows these periods. Because this data contains no name or contact details, we usually cannot tell which data is yours. If you would like us to try to delete it, write to us (see Contact).</p>
 
 <h2>8. Who processes the data, and where</h2>
 <p><strong>Statistics:</strong> Google processes them on our behalf, as a service provider (“data processor”), under the Firebase terms and their data processing and security terms. We have switched off advertising signals in Firebase: your statistics are never linked to ads.</p>
+<p><strong>Anonymous counts:</strong> kept in our own Google Cloud Firestore database (section 4b), which Google hosts for us.</p>
 <p><strong>Ads:</strong> Google receives the ad data described in section 2 and uses it for ads, measurement and fraud prevention under its own policies, including its EU user consent policy. Unity Ads (Unity Technologies) receives the data described in section 2 and uses it under its own policy; it may process it outside the EU, notably in the United States. <strong>Purchases:</strong> Google Play handles payments.</p>
 <p>Data is encrypted in transit and may be processed in any country where Google has facilities, with the safeguards set out in Google’s terms. We share no data outside these Google services and Unity Ads, the ad network named in section 2, and we never sell it.</p>
 <p>More: <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Privacy and Security in Firebase</a> · <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">How Google uses information from apps that use its services</a> · <a href="https://policies.google.com/technologies/retention" rel="noopener noreferrer">How Google retains data</a> · <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a></p>
@@ -237,7 +251,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== FRANÇAIS -->
 <section id="fr" lang="fr">
 <h1>Acorn Crew — Politique de confidentialité</h1>
-<p class="date">Date d’effet : 28 novembre 2026</p>
+<p class="date">Date d’effet : 7 décembre 2026</p>
 <p><strong>Acorn Crew</strong> (package Android <code>com.goodapps.acorncrew</code>) est un jeu de réflexion édité par GoodApps Studio (« nous »). Cette page explique simplement ce que le jeu garde sur votre appareil, ce qu’il envoie, à qui, et ce que vous pouvez choisir.</p>
 
 <div class="short">
@@ -247,6 +261,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li>Le jeu affiche des <strong>publicités servies par Google AdMob</strong> : des vidéos que vous choisissez de regarder (dès le niveau 5) et, dès le niveau 15, une pub plein écran entre certains niveaux. La régie de Google, et la régie qui enchérit par elle (Unity Ads), reçoivent votre adresse IP, vos interactions avec les pubs, des données techniques et l’<strong>identifiant publicitaire</strong> de l’appareil. Là où la loi l’exige (UE, Royaume-Uni, Suisse…), le <strong>formulaire de consentement de Google</strong> vous demande d’abord votre accord, et vous le rouvrez dans les Réglages → <strong>« Choix des pubs »</strong>.</li>
 <li>Les <strong>achats intégrés</strong> (comme « Sans pub ») sont facultatifs et traités par <strong>Google Play</strong>. Nous ne voyons jamais vos données de paiement.</li>
 <li>Les statistiques de jeu et les rapports de plantage partent vers Google Firebase <strong>seulement si vous choisissez « Oui, volontiers »</strong>. Ils ne contiennent jamais votre identifiant publicitaire et ne servent jamais à la publicité.</li>
+<li><strong>Hors d’Europe</strong>, le jeu ajoute aussi 1 à <strong>trois comptes anonymes</strong> (jeu ouvert pour la première fois, niveau 1 commencé, niveau 1 gagné), quelle que soit votre réponse. Ils ne portent aucun identifiant : ils nous disent combien de joueurs commencent, jamais qui (§4 bis).</li>
 <li>Jamais votre nom, votre e-mail ni vos contacts. Nous ne vendons aucune donnée.</li>
 </ul>
 </div>
@@ -289,6 +304,16 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p><strong>Jamais collectés pour les statistiques :</strong> votre nom, votre adresse e-mail, votre numéro de téléphone, vos contacts, vos photos ou fichiers, votre position précise, votre identifiant publicitaire, l’Android ID, vos données de paiement, ni rien de ce que vous tapez.</p>
 <p><strong>Pourquoi :</strong> corriger les bugs et les plantages, régler la difficulté des niveaux, voir ce que les joueurs aiment. Ces données ne servent ni à la publicité ni au profilage, et ne sont jamais vendues. <strong>Base légale :</strong> votre consentement (article 6.1.a du RGPD).</p>
 
+<h2>4 bis. Comptes anonymes du début (hors d’Europe, Android)</h2>
+<p>Pour savoir si le jeu s’ouvre et si son premier niveau marche, le jeu ajoute 1 à un compte à trois moments : le premier lancement (celui qui crée votre partie), le niveau 1 commencé pendant ce lancement, et le niveau 1 gagné pour la première fois. Chaque moment part une seule fois, en une requête, quelle que soit votre réponse à la question des statistiques.</p>
+<ul>
+<li><strong>Ce qui part :</strong> le jour (UTC), le moment, la version du jeu, et le pays lu sur le fuseau horaire du téléphone : Maroc, Philippines ou « autre ». Rien d’autre.</li>
+<li><strong>Aucun identifiant :</strong> ni identifiant de joueur, d’installation ou d’appareil, ni identifiant publicitaire, ni nom. Rien n’est écrit ni lu sur votre appareil pour ces comptes, et rien n’est gardé d’une requête à l’autre.</li>
+<li><strong>Un total, rien de plus :</strong> la requête va vers une base de comptes à nous, hébergée sur Google Cloud Firestore, qui ajoute seulement 1 à un total commun à tous les joueurs du même jour. Comme pour toute connexion, votre adresse IP passe par les serveurs de Google pendant l’envoi ; nous ne l’enregistrons pas, et elle n’est pas gardée avec le compte.</li>
+<li><strong>Pas en Europe :</strong> si le fuseau horaire du téléphone est dans l’UE, l’EEE, au Royaume-Uni ou en Suisse, ou s’il ne se lit pas, rien ne part.</li>
+<li>Ces comptes ne sont jamais reliés aux statistiques du §4 ni aux pubs. Comme ils ne désignent personne, rien en eux ne peut être relié à vous ; nous les gardons tant que le jeu est publié.</li>
+</ul>
+
 <h2>5. Avant votre réponse, et après « Non merci »</h2>
 <ul>
 <li>Le jeu démarre avec toutes les statistiques coupées.</li>
@@ -296,6 +321,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li>Si vous choisissez « Non merci » (sur la carte de la question, ou plus tard dans les Réglages), les statistiques s’arrêtent aussitôt, les rapports de plantage encore en attente sur l’appareil sont effacés, et plus rien n’est gardé.</li>
 <li>Fermer la carte sans répondre ne décide rien ; le jeu reposera la question lors d’une session suivante.</li>
 <li>Cette question ne concerne que les statistiques. Les pubs ont leurs propres choix (§2).</li>
+<li>Hors d’Europe, les comptes anonymes du §4 bis partent quelle que soit votre réponse : rien en eux ne vous identifie.</li>
 </ul>
 
 <h2>6. Changer d’avis quand vous voulez</h2>
@@ -311,11 +337,13 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li><strong>Analytics :</strong> les données détaillées des événements sont gardées 2 mois, puis effacées. Les rapports agrégés (des totaux comme « nombre de joueurs arrivés au niveau 10 ») ne contiennent aucun identifiant et peuvent être gardés plus longtemps.</li>
 <li><strong>Crashlytics :</strong> les rapports de plantage et leurs identifiants sont gardés 90 jours.</li>
 <li><strong>Pubs :</strong> Google garde les données de sa régie selon ses propres règles de conservation (lien plus bas). Unity Ads garde les siennes selon sa propre politique (lien au §2).</li>
+<li><strong>Comptes anonymes</strong> (§4 bis) : des totaux par jour sans identifiant, gardés tant que le jeu est publié.</li>
 </ul>
 <p>Dire non arrête toute nouvelle statistique ; ce qui est déjà parti suit ces durées. Ces données ne contenant ni nom ni coordonnées, nous ne savons en général pas lesquelles sont les vôtres. Si vous souhaitez que nous essayions de les effacer, écrivez-nous (voir Contact).</p>
 
 <h2>8. Qui traite les données, et où</h2>
 <p><strong>Statistiques :</strong> Google les traite pour notre compte, comme sous-traitant (« data processor »), selon les conditions de Firebase et ses conditions de traitement et de sécurité des données. Nous avons coupé les signaux publicitaires dans Firebase : vos statistiques ne sont jamais reliées aux pubs.</p>
+<p><strong>Comptes anonymes :</strong> rangés dans notre propre base Google Cloud Firestore (§4 bis), que Google héberge pour nous.</p>
 <p><strong>Pubs :</strong> Google reçoit les données décrites au §2 et s’en sert pour la publicité, la mesure et la lutte contre la fraude selon ses propres règles, dont sa politique de consentement des utilisateurs de l’UE. Unity Ads (Unity Technologies) reçoit les données décrites au §2 et s’en sert selon sa propre politique ; elle peut les traiter hors de l’UE, notamment aux États-Unis. <strong>Achats :</strong> Google Play traite les paiements.</p>
 <p>Les données sont chiffrées en transit et peuvent être traitées dans tout pays où Google a des installations, avec les garanties prévues par les conditions de Google. Nous ne partageons aucune donnée en dehors de ces services de Google et d’Unity Ads, la régie nommée au §2, et nous n’en vendons jamais.</p>
 <p>En savoir plus : <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Confidentialité et sécurité dans Firebase</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=fr" rel="noopener noreferrer">Comment Google utilise les données des applis qui utilisent ses services</a> · <a href="https://policies.google.com/technologies/retention?hl=fr" rel="noopener noreferrer">Comment Google conserve les données</a> · <a href="https://policies.google.com/privacy?hl=fr" rel="noopener noreferrer">Règles de confidentialité de Google</a></p>
@@ -342,7 +370,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== ESPAÑOL -->
 <section id="es" lang="es">
 <h1>Acorn Crew — Política de privacidad</h1>
-<p class="date">Fecha de entrada en vigor: 28 de noviembre de 2026</p>
+<p class="date">Fecha de entrada en vigor: 7 de diciembre de 2026</p>
 <p><strong>Acorn Crew</strong> (paquete Android <code>com.goodapps.acorncrew</code>) es un juego de puzles publicado por GoodApps Studio («nosotros»). Esta página explica, con palabras sencillas, qué guarda el juego en tu dispositivo, qué envía, a quién, y qué puedes elegir.</p>
 
 <div class="short">
@@ -352,6 +380,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li>El juego muestra <strong>anuncios servidos por Google AdMob</strong>: vídeos que eliges ver (desde el nivel 5) y, desde el nivel 15, un anuncio a pantalla completa entre algunos niveles. El servicio de anuncios de Google, y la red que puja a través de él (Unity Ads), reciben tu dirección IP, tus interacciones con los anuncios, datos técnicos y el <strong>ID de publicidad</strong> del dispositivo. Donde la ley lo exige (UE, Reino Unido, Suiza…), el <strong>formulario de consentimiento de Google</strong> te pregunta primero, y puedes volver a abrirlo en Ajustes → <strong>«Opciones de anuncios»</strong>.</li>
 <li>Las <strong>compras integradas</strong> (como «Sin anuncios») son opcionales y las procesa <strong>Google Play</strong>. Nunca vemos tus datos de pago.</li>
 <li>Las estadísticas de juego y los informes de fallos se envían a Google Firebase <strong>solo si eliges «Sí, claro»</strong>. Nunca incluyen tu ID de publicidad y nunca se usan para anuncios.</li>
+<li><strong>Fuera de Europa</strong>, el juego también suma 1 a <strong>tres recuentos anónimos</strong> (juego abierto por primera vez, nivel 1 empezado, nivel 1 superado), respondas lo que respondas. No llevan ningún identificador: nos dicen cuántos jugadores empiezan, nunca quiénes (apartado 4 bis).</li>
 <li>Nunca tu nombre, tu correo ni tus contactos. Nunca vendemos datos.</li>
 </ul>
 </div>
@@ -394,6 +423,16 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p><strong>Nunca se recogen para las estadísticas:</strong> tu nombre, correo electrónico, número de teléfono, contactos, fotos o archivos, ubicación precisa, ID de publicidad, Android ID, datos de pago, ni nada de lo que escribes.</p>
 <p><strong>Para qué:</strong> corregir errores y fallos, ajustar la dificultad de los niveles y ver qué partes del juego gustan. Estos datos no se usan para publicidad ni para elaborar perfiles, y nunca se venden. <strong>Base legal:</strong> tu consentimiento (artículo 6.1.a del RGPD).</p>
 
+<h2>4 bis. Recuentos anónimos del inicio (fuera de Europa, Android)</h2>
+<p>Para saber si el juego se abre y si su primer nivel funciona, el juego suma 1 a un recuento en tres momentos: el primer inicio (el que crea tu partida), el nivel 1 empezado durante ese inicio y el nivel 1 superado por primera vez. Cada momento se envía una sola vez, en una petición, respondas lo que respondas a la pregunta de las estadísticas.</p>
+<ul>
+<li><strong>Lo que se envía:</strong> el día (UTC), el momento, la versión del juego y el país leído de la zona horaria del teléfono: Marruecos, Filipinas u «otro». Nada más.</li>
+<li><strong>Ningún identificador:</strong> ni identificador de jugador, de instalación o de dispositivo, ni identificador de publicidad, ni nombre. No se escribe ni se lee nada en tu dispositivo para estos recuentos, y no se guarda nada de una petición a otra.</li>
+<li><strong>Solo un total:</strong> la petición va a una base de recuentos nuestra, alojada en Google Cloud Firestore, que solo suma 1 a un total común a todos los jugadores del mismo día. Como en cualquier conexión, tu dirección IP pasa por los servidores de Google durante el envío; no la registramos y no se guarda con el recuento.</li>
+<li><strong>No en Europa:</strong> si la zona horaria del teléfono está en la UE, el EEE, el Reino Unido o Suiza, o no se puede leer, no se envía nada.</li>
+<li>Estos recuentos nunca se vinculan a las estadísticas del apartado 4 ni a los anuncios. Como no señalan a nadie, nada en ellos puede vincularse contigo; los guardamos mientras el juego esté publicado.</li>
+</ul>
+
 <h2>5. Antes de responder, y después de «No, gracias»</h2>
 <ul>
 <li>El juego empieza con todas las estadísticas desactivadas.</li>
@@ -401,6 +440,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li>Si eliges «No, gracias» (en la tarjeta de la pregunta, o más tarde en Ajustes), las estadísticas se detienen al instante, los informes de fallos pendientes en el dispositivo se borran y no se guarda nada más.</li>
 <li>Cerrar la tarjeta sin responder no decide nada; el juego volverá a preguntar en otra sesión.</li>
 <li>Esta pregunta solo trata de las estadísticas. Los anuncios tienen sus propias opciones (apartado 2).</li>
+<li>Fuera de Europa, los recuentos anónimos del apartado 4 bis se envían respondas lo que respondas: nada en ellos te identifica.</li>
 </ul>
 
 <h2>6. Cambia de opinión cuando quieras</h2>
@@ -416,11 +456,13 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li><strong>Analytics:</strong> los datos detallados de eventos se guardan 2 meses y luego se borran. Los informes agregados (totales como «número de jugadores que llegaron al nivel 10») no contienen ningún identificador y pueden guardarse más tiempo.</li>
 <li><strong>Crashlytics:</strong> los informes de fallos y sus identificadores se guardan 90 días.</li>
 <li><strong>Anuncios:</strong> Google guarda los datos que recoge su servicio de anuncios según sus propias reglas de conservación (enlace abajo). Unity Ads conserva los suyos según su propia política (enlace en el apartado 2).</li>
+<li><strong>Recuentos anónimos</strong> (apartado 4 bis): totales por día sin identificador, guardados mientras el juego esté publicado.</li>
 </ul>
 <p>Decir que no detiene cualquier estadística nueva; lo enviado antes sigue estos plazos. Como estos datos no contienen nombre ni datos de contacto, normalmente no podemos saber cuáles son los tuyos. Si quieres que intentemos borrarlos, escríbenos (ver Contacto).</p>
 
 <h2>8. Quién trata los datos, y dónde</h2>
 <p><strong>Estadísticas:</strong> Google las trata en nuestro nombre, como proveedor de servicios («encargado del tratamiento»), según las condiciones de Firebase y sus condiciones de tratamiento y seguridad de datos. Hemos desactivado las señales publicitarias en Firebase: tus estadísticas nunca se vinculan a los anuncios.</p>
+<p><strong>Recuentos anónimos:</strong> guardados en nuestra propia base de Google Cloud Firestore (apartado 4 bis), que Google aloja para nosotros.</p>
 <p><strong>Anuncios:</strong> Google recibe los datos descritos en el apartado 2 y los usa para publicidad, medición y prevención del fraude según sus propias políticas, incluida su política de consentimiento de usuarios de la UE. Unity Ads (Unity Technologies) recibe los datos descritos en el apartado 2 y los usa según su propia política; puede tratarlos fuera de la UE, sobre todo en Estados Unidos. <strong>Compras:</strong> Google Play gestiona los pagos.</p>
 <p>Los datos se cifran en tránsito y pueden tratarse en cualquier país donde Google tenga instalaciones, con las garantías previstas en las condiciones de Google. No compartimos datos fuera de estos servicios de Google y de Unity Ads, la red publicitaria nombrada en el apartado 2, y nunca los vendemos.</p>
 <p>Más información: <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Privacidad y seguridad en Firebase</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=es" rel="noopener noreferrer">Cómo usa Google la información de las apps que usan sus servicios</a> · <a href="https://policies.google.com/technologies/retention?hl=es" rel="noopener noreferrer">Cómo conserva Google los datos</a> · <a href="https://policies.google.com/privacy?hl=es" rel="noopener noreferrer">Política de privacidad de Google</a></p>
@@ -447,7 +489,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== DEUTSCH -->
 <section id="de" lang="de">
 <h1>Acorn Crew — Datenschutzerklärung</h1>
-<p class="date">Gültig ab: 28. November 2026</p>
+<p class="date">Gültig ab: 7. Dezember 2026</p>
 <p><strong>Acorn Crew</strong> (Android-Paket <code>com.goodapps.acorncrew</code>) ist ein Puzzlespiel von GoodApps Studio („wir“). Diese Seite erklärt in einfachen Worten, was das Spiel auf deinem Gerät speichert, was es sendet, an wen, und welche Wahl du hast.</p>
 
 <div class="short">
@@ -457,6 +499,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li>Das Spiel zeigt <strong>Werbung von Google AdMob</strong>: Videos, die du freiwillig ansiehst (ab Level 5), und ab Level 15 eine Vollbildanzeige zwischen manchen Levels. Der Werbedienst von Google und das Netzwerk, das darüber mitbietet (Unity Ads), erhalten deine IP-Adresse, deine Interaktionen mit der Werbung, technische Daten und die <strong>Werbe-ID</strong> des Geräts. Wo das Gesetz es verlangt (EU, Vereinigtes Königreich, Schweiz …), fragt dich zuerst das <strong>Einwilligungsformular von Google</strong>; du öffnest es wieder unter Einstellungen → <strong>„Werbe-Einstellungen“</strong>.</li>
 <li><strong>In-App-Käufe</strong> (etwa „Ohne Werbung“) sind freiwillig und werden von <strong>Google Play</strong> abgewickelt. Deine Zahlungsdaten sehen wir nie.</li>
 <li>Spielstatistiken und Absturzberichte gehen an Google Firebase, <strong>nur wenn du „Ja, gerne“ wählst</strong>. Sie enthalten nie deine Werbe-ID und dienen nie der Werbung.</li>
+<li><strong>Außerhalb Europas</strong> zählt das Spiel außerdem <strong>drei anonyme Zähler</strong> um 1 hoch (Spiel zum ersten Mal geöffnet, Level 1 begonnen, Level 1 geschafft), egal wie du antwortest. Sie enthalten keine Kennung: Sie sagen uns, wie viele Spieler anfangen, nie wer (Abschnitt 4a).</li>
 <li>Nie dein Name, deine E-Mail oder deine Kontakte. Wir verkaufen keine Daten.</li>
 </ul>
 </div>
@@ -499,6 +542,16 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p><strong>Nie für die Statistik erhoben:</strong> dein Name, deine E-Mail-Adresse, Telefonnummer, Kontakte, Fotos oder Dateien, genauer Standort, Werbe-ID, Android-ID, Zahlungsdaten oder irgendetwas, das du eintippst.</p>
 <p><strong>Wozu:</strong> um Fehler und Abstürze zu beheben, die Schwierigkeit der Level abzustimmen und zu sehen, welche Teile des Spiels gefallen. Diese Daten dienen weder der Werbung noch der Profilbildung und werden nie verkauft. <strong>Rechtsgrundlage:</strong> deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).</p>
 
+<h2>4a. Anonyme Zähler für den Einstieg (außerhalb Europas, Android)</h2>
+<p>Damit wir wissen, ob sich das Spiel öffnet und ob sein erstes Level funktioniert, zählt das Spiel an drei Stellen einen Zähler um 1 hoch: beim ersten Start (dem, der deinen Spielstand anlegt), wenn Level 1 in diesem Start beginnt, und wenn du Level 1 zum ersten Mal schaffst. Jede Stelle wird einmal gesendet, in einer einzigen Anfrage, egal wie du auf die Statistik-Frage antwortest.</p>
+<ul>
+<li><strong>Was gesendet wird:</strong> der Tag (UTC), die Stelle, die Spielversion und das Land, gelesen aus der Zeitzone deines Handys: Marokko, Philippinen oder „anderes“. Sonst nichts.</li>
+<li><strong>Keine Kennung:</strong> keine Spieler-, Installations- oder Gerätekennung, keine Werbe-ID, kein Name. Für diese Zähler wird nichts auf deinem Gerät gespeichert oder gelesen, und zwischen zwei Anfragen wird nichts aufbewahrt.</li>
+<li><strong>Nur eine Summe:</strong> Die Anfrage geht an eine eigene Zähl-Datenbank bei Google Cloud Firestore, die nur eine Summe für alle Spieler desselben Tages um 1 erhöht. Wie bei jeder Verbindung läuft deine IP-Adresse beim Senden über die Server von Google; wir speichern sie nicht, und sie wird nicht mit dem Zähler gespeichert.</li>
+<li><strong>Nicht in Europa:</strong> Liegt die Zeitzone deines Handys in der EU, im EWR, im Vereinigten Königreich oder in der Schweiz, oder lässt sie sich nicht lesen, wird nichts gesendet.</li>
+<li>Diese Zähler werden nie mit der Statistik aus Abschnitt 4 oder mit Werbung verknüpft. Da sie auf niemanden verweisen, lässt sich nichts darin mit dir verbinden; wir bewahren sie auf, solange das Spiel veröffentlicht ist.</li>
+</ul>
+
 <h2>5. Vor deiner Antwort und nach „Nein, danke“</h2>
 <ul>
 <li>Das Spiel startet mit ausgeschalteter Statistik.</li>
@@ -506,6 +559,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li>Wählst du „Nein, danke“ (auf der Fragekarte oder später in den Einstellungen), stoppt die Statistik sofort, noch wartende Absturzberichte auf dem Gerät werden gelöscht, und es wird nichts mehr gespeichert.</li>
 <li>Schließt du die Karte ohne Antwort, ist nichts entschieden; das Spiel fragt in einer späteren Sitzung erneut.</li>
 <li>Diese Frage betrifft nur die Statistik. Für Werbung gibt es eigene Einstellungen (Abschnitt 2).</li>
+<li>Außerhalb Europas werden die anonymen Zähler aus Abschnitt 4a gesendet, egal wie du antwortest: Nichts darin identifiziert dich.</li>
 </ul>
 
 <h2>6. Jederzeit umentscheiden</h2>
@@ -521,11 +575,13 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li><strong>Analytics:</strong> Detaillierte Ereignisdaten werden 2 Monate gespeichert und dann gelöscht. Zusammengefasste Berichte (Summen wie „Zahl der Spieler, die Level 10 erreicht haben“) enthalten keine Kennung und können länger aufbewahrt werden.</li>
 <li><strong>Crashlytics:</strong> Absturzberichte und ihre Kennungen werden 90 Tage gespeichert.</li>
 <li><strong>Werbung:</strong> Google bewahrt die Daten seines Werbedienstes nach eigenen Aufbewahrungsregeln auf (Link unten). Unity Ads bewahrt seine Daten nach seinen eigenen Richtlinien auf (Link in Abschnitt 2).</li>
+<li><strong>Anonyme Zähler</strong> (Abschnitt 4a): Tagessummen ohne Kennung, aufbewahrt, solange das Spiel veröffentlicht ist.</li>
 </ul>
 <p>Ein Nein stoppt jede neue Statistik; bereits Gesendetes folgt diesen Fristen. Da diese Daten weder Namen noch Kontaktdaten enthalten, können wir meist nicht erkennen, welche deine sind. Möchtest du, dass wir versuchen, sie zu löschen, schreib uns (siehe Kontakt).</p>
 
 <h2>8. Wer die Daten verarbeitet, und wo</h2>
 <p><strong>Statistik:</strong> Google verarbeitet sie in unserem Auftrag als Dienstleister („Auftragsverarbeiter“) nach den Firebase-Bedingungen und deren Bedingungen zur Datenverarbeitung und -sicherheit. Wir haben die Werbesignale in Firebase abgeschaltet: Deine Statistik wird nie mit Werbung verknüpft.</p>
+<p><strong>Anonyme Zähler:</strong> gespeichert in unserer eigenen Datenbank bei Google Cloud Firestore (Abschnitt 4a), die Google für uns betreibt.</p>
 <p><strong>Werbung:</strong> Google erhält die in Abschnitt 2 beschriebenen Daten und nutzt sie für Werbung, Messung und Betrugsprävention nach seinen eigenen Richtlinien, einschließlich seiner Richtlinie zur Einwilligung von Nutzern in der EU. Unity Ads (Unity Technologies) erhält die in Abschnitt 2 beschriebenen Daten und nutzt sie nach seinen eigenen Richtlinien; es kann sie außerhalb der EU verarbeiten, insbesondere in den USA. <strong>Käufe:</strong> Google Play wickelt die Zahlungen ab.</p>
 <p>Die Daten werden bei der Übertragung verschlüsselt und können in jedem Land verarbeitet werden, in dem Google Einrichtungen hat, mit den in den Bedingungen von Google vorgesehenen Garantien. Wir geben keine Daten an andere als diese Google-Dienste und Unity Ads, das in Abschnitt 2 genannte Werbenetzwerk, weiter und verkaufen sie nie.</p>
 <p>Mehr: <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Datenschutz und Sicherheit in Firebase</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=de" rel="noopener noreferrer">Wie Google Daten aus Apps nutzt, die seine Dienste verwenden</a> · <a href="https://policies.google.com/technologies/retention?hl=de" rel="noopener noreferrer">Wie Google Daten aufbewahrt</a> · <a href="https://policies.google.com/privacy?hl=de" rel="noopener noreferrer">Datenschutzerklärung von Google</a></p>
@@ -552,7 +608,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== PORTUGUÊS (BRASIL) -->
 <section id="pt-BR" lang="pt-BR">
 <h1>Acorn Crew — Política de privacidade</h1>
-<p class="date">Data de vigência: 28 de novembro de 2026</p>
+<p class="date">Data de vigência: 7 de dezembro de 2026</p>
 <p><strong>Acorn Crew</strong> (pacote Android <code>com.goodapps.acorncrew</code>) é um jogo de quebra-cabeça publicado pela GoodApps Studio (“nós”). Esta página explica, em palavras simples, o que o jogo guarda no seu dispositivo, o que envia, para quem, e quais escolhas você tem.</p>
 
 <div class="short">
@@ -562,6 +618,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li>O jogo mostra <strong>anúncios exibidos pelo Google AdMob</strong>: vídeos que você escolhe assistir (a partir do nível 5) e, a partir do nível 15, um anúncio em tela cheia entre alguns níveis. O serviço de anúncios do Google, e a rede que dá lances por ele (Unity Ads), recebem seu endereço IP, suas interações com os anúncios, dados técnicos e o <strong>ID de publicidade</strong> do aparelho. Onde a lei exige (UE, Reino Unido, Suíça…), o <strong>formulário de consentimento do Google</strong> pergunta primeiro, e você pode reabri-lo em Configurações → <strong>“Escolhas de anúncios”</strong>.</li>
 <li>As <strong>compras no app</strong> (como “Sem anúncios”) são opcionais e processadas pelo <strong>Google Play</strong>. Nunca vemos seus dados de pagamento.</li>
 <li>Estatísticas de jogo e relatórios de falhas vão para o Google Firebase <strong>somente se você escolher “Sim, claro”</strong>. Eles nunca incluem seu ID de publicidade e nunca são usados para anúncios.</li>
+<li><strong>Fora da Europa</strong>, o jogo também soma 1 a <strong>três contagens anônimas</strong> (jogo aberto pela primeira vez, nível 1 iniciado, nível 1 vencido), seja qual for a sua resposta. Elas não levam nenhum identificador: dizem quantos jogadores começam, nunca quem (seção 4-A).</li>
 <li>Nunca seu nome, e-mail ou contatos. Nunca vendemos dados.</li>
 </ul>
 </div>
@@ -604,6 +661,16 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p><strong>Nunca coletados para as estatísticas:</strong> seu nome, e-mail, número de telefone, contatos, fotos ou arquivos, localização precisa, ID de publicidade, Android ID, dados de pagamento, nem nada que você digite.</p>
 <p><strong>Por quê:</strong> para corrigir bugs e falhas, ajustar a dificuldade dos níveis e ver de quais partes do jogo os jogadores gostam. Esses dados não são usados para publicidade nem para criar perfis, e nunca são vendidos. <strong>Base legal:</strong> seu consentimento (art. 7º, I, da LGPD; art. 6(1)(a) do RGPD).</p>
 
+<h2>4-A. Contagens anônimas do início (fora da Europa, Android)</h2>
+<p>Para saber se o jogo abre e se o primeiro nível funciona, o jogo soma 1 a uma contagem em três momentos: a primeira abertura (a que cria o seu jogo), o nível 1 iniciado nessa abertura e o nível 1 vencido pela primeira vez. Cada momento é enviado uma só vez, em uma única solicitação, seja qual for a sua resposta à pergunta das estatísticas.</p>
+<ul>
+<li><strong>O que é enviado:</strong> o dia (UTC), o momento, a versão do jogo e o país lido no fuso horário do celular: Marrocos, Filipinas ou “outro”. Nada mais.</li>
+<li><strong>Nenhum identificador:</strong> nenhum identificador de jogador, de instalação ou de aparelho, nenhum ID de publicidade, nenhum nome. Nada é gravado nem lido no seu aparelho para essas contagens, e nada é guardado de uma solicitação para outra.</li>
+<li><strong>Só um total:</strong> a solicitação vai para um banco de contagens nosso, hospedado no Google Cloud Firestore, que só soma 1 a um total comum a todos os jogadores do mesmo dia. Como em qualquer conexão, o seu endereço IP passa pelos servidores do Google durante o envio; não o registramos, e ele não é guardado com a contagem.</li>
+<li><strong>Não na Europa:</strong> se o fuso horário do celular estiver na UE, no EEE, no Reino Unido ou na Suíça, ou não puder ser lido, nada é enviado.</li>
+<li>Essas contagens nunca são ligadas às estatísticas da seção 4 nem aos anúncios. Como não apontam para ninguém, nada nelas pode ser ligado a você; nós as guardamos enquanto o jogo estiver publicado.</li>
+</ul>
+
 <h2>5. Antes de responder, e depois de “Não, obrigado”</h2>
 <ul>
 <li>O jogo começa com todas as estatísticas desligadas.</li>
@@ -611,6 +678,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li>Se você escolher “Não, obrigado” (no cartão da pergunta, ou depois nas Configurações), as estatísticas param na hora, os relatórios de falhas ainda pendentes no dispositivo são apagados e nada mais é guardado.</li>
 <li>Fechar o cartão sem responder não decide nada; o jogo vai perguntar de novo em outra sessão.</li>
 <li>Essa pergunta é só sobre estatísticas. Os anúncios têm escolhas próprias (seção 2).</li>
+<li>Fora da Europa, as contagens anônimas da seção 4-A são enviadas seja qual for a sua resposta: nada nelas identifica você.</li>
 </ul>
 
 <h2>6. Mude de ideia quando quiser</h2>
@@ -626,11 +694,13 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li><strong>Analytics:</strong> os dados detalhados de eventos são guardados por 2 meses e depois apagados. Relatórios agregados (totais como “número de jogadores que chegaram ao nível 10”) não contêm identificador e podem ser guardados por mais tempo.</li>
 <li><strong>Crashlytics:</strong> os relatórios de falhas e seus identificadores são guardados por 90 dias.</li>
 <li><strong>Anúncios:</strong> o Google guarda os dados coletados pelo serviço de anúncios conforme as próprias regras de retenção (link abaixo). A Unity Ads guarda os dela conforme a própria política (link na seção 2).</li>
+<li><strong>Contagens anônimas</strong> (seção 4-A): totais por dia sem identificador, guardados enquanto o jogo estiver publicado.</li>
 </ul>
 <p>Dizer não interrompe qualquer nova estatística; o que já foi enviado segue esses prazos. Como esses dados não contêm nome nem contato, normalmente não conseguimos saber quais são os seus. Se quiser que tentemos apagá-los, escreva para nós (veja Contato).</p>
 
 <h2>8. Quem trata os dados, e onde</h2>
 <p><strong>Estatísticas:</strong> o Google as trata em nosso nome, como prestador de serviços (“operador”), conforme os termos do Firebase e seus termos de tratamento e segurança de dados. Desligamos os sinais de publicidade no Firebase: suas estatísticas nunca são ligadas a anúncios.</p>
+<p><strong>Contagens anônimas:</strong> guardadas no nosso próprio banco do Google Cloud Firestore (seção 4-A), que o Google hospeda para nós.</p>
 <p><strong>Anúncios:</strong> o Google recebe os dados descritos na seção 2 e os usa para publicidade, medição e prevenção de fraudes conforme as próprias políticas, incluindo a política de consentimento de usuários da UE. A Unity Ads (Unity Technologies) recebe os dados descritos na seção 2 e os usa conforme a própria política; pode tratá-los fora da UE, em especial nos Estados Unidos. <strong>Compras:</strong> o Google Play processa os pagamentos.</p>
 <p>Os dados são criptografados em trânsito e podem ser tratados em qualquer país onde o Google tenha instalações, com as salvaguardas previstas nos termos do Google. Não compartilhamos dados com ninguém além desses serviços do Google e da Unity Ads, a rede de anúncios citada na seção 2, e nunca os vendemos.</p>
 <p>Saiba mais: <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Privacidade e segurança no Firebase</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" rel="noopener noreferrer">Como o Google usa informações de apps que usam seus serviços</a> · <a href="https://policies.google.com/technologies/retention?hl=pt-BR" rel="noopener noreferrer">Como o Google retém dados</a> · <a href="https://policies.google.com/privacy?hl=pt-BR" rel="noopener noreferrer">Política de Privacidade do Google</a></p>
@@ -657,7 +727,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== ITALIANO -->
 <section id="it" lang="it">
 <h1>Acorn Crew — Informativa sulla privacy</h1>
-<p class="date">Data di entrata in vigore: 28 novembre 2026</p>
+<p class="date">Data di entrata in vigore: 7 dicembre 2026</p>
 <p><strong>Acorn Crew</strong> (pacchetto Android <code>com.goodapps.acorncrew</code>) è un gioco rompicapo pubblicato da GoodApps Studio («noi»). Questa pagina spiega, con parole semplici, che cosa il gioco conserva sul tuo dispositivo, che cosa invia, a chi, e quali scelte hai.</p>
 
 <div class="short">
@@ -667,6 +737,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li>Il gioco mostra <strong>annunci forniti da Google AdMob</strong>: video che scegli di guardare (dal livello 5) e, dal livello 15, un annuncio a schermo intero tra alcuni livelli. Il servizio pubblicitario di Google, e la rete che fa offerte tramite esso (Unity Ads), ricevono il tuo indirizzo IP, le tue interazioni con gli annunci, dati tecnici e l’<strong>ID pubblicità</strong> del dispositivo. Dove la legge lo richiede (UE, Regno Unito, Svizzera…), il <strong>modulo di consenso di Google</strong> te lo chiede prima, e puoi riaprirlo in Impostazioni → <strong>«Scelte sugli annunci»</strong>.</li>
 <li>Gli <strong>acquisti in-app</strong> (come «Senza pubblicità») sono facoltativi e gestiti da <strong>Google Play</strong>. Non vediamo mai i tuoi dati di pagamento.</li>
 <li>Statistiche di gioco e rapporti sugli arresti anomali vanno a Google Firebase <strong>solo se scegli «Sì, volentieri»</strong>. Non contengono mai il tuo ID pubblicità e non servono mai alla pubblicità.</li>
+<li><strong>Fuori dall’Europa</strong>, il gioco aggiunge anche 1 a <strong>tre conteggi anonimi</strong> (gioco aperto per la prima volta, livello 1 iniziato, livello 1 superato), qualunque sia la tua risposta. Non contengono alcun identificativo: ci dicono quanti giocatori iniziano, mai chi (punto 4-bis).</li>
 <li>Mai il tuo nome, la tua email o i tuoi contatti. Non vendiamo mai dati.</li>
 </ul>
 </div>
@@ -709,6 +780,16 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p><strong>Mai raccolti per le statistiche:</strong> il tuo nome, indirizzo email, numero di telefono, contatti, foto o file, posizione precisa, ID pubblicità, Android ID, dati di pagamento, né nulla di ciò che scrivi.</p>
 <p><strong>Perché:</strong> per correggere bug e arresti anomali, regolare la difficoltà dei livelli e capire quali parti del gioco piacciono. Questi dati non servono alla pubblicità né alla profilazione e non vengono mai venduti. <strong>Base giuridica:</strong> il tuo consenso (art. 6, par. 1, lett. a del GDPR).</p>
 
+<h2>4-bis. Conteggi anonimi dell’inizio (fuori dall’Europa, Android)</h2>
+<p>Per sapere se il gioco si apre e se il primo livello funziona, il gioco aggiunge 1 a un conteggio in tre momenti: il primo avvio (quello che crea la tua partita), il livello 1 iniziato durante quell’avvio e il livello 1 superato per la prima volta. Ogni momento viene inviato una sola volta, con una sola richiesta, qualunque sia la tua risposta alla domanda sulle statistiche.</p>
+<ul>
+<li><strong>Cosa viene inviato:</strong> il giorno (UTC), il momento, la versione del gioco e il paese letto dal fuso orario del telefono: Marocco, Filippine o «altro». Nient’altro.</li>
+<li><strong>Nessun identificativo:</strong> nessun identificativo di giocatore, installazione o dispositivo, nessun ID pubblicitario, nessun nome. Per questi conteggi non viene scritto né letto nulla sul tuo dispositivo, e nulla viene conservato da una richiesta all’altra.</li>
+<li><strong>Solo un totale:</strong> la richiesta va a un nostro database di conteggi, ospitato su Google Cloud Firestore, che aggiunge solo 1 a un totale comune a tutti i giocatori dello stesso giorno. Come per ogni connessione, il tuo indirizzo IP passa dai server di Google durante l’invio; non lo registriamo e non viene conservato con il conteggio.</li>
+<li><strong>Non in Europa:</strong> se il fuso orario del telefono è nell’UE, nel SEE, nel Regno Unito o in Svizzera, o non si può leggere, non viene inviato nulla.</li>
+<li>Questi conteggi non sono mai collegati alle statistiche del punto 4 né agli annunci. Poiché non indicano nessuno, nulla in essi può essere collegato a te; li conserviamo finché il gioco è pubblicato.</li>
+</ul>
+
 <h2>5. Prima della tua risposta, e dopo «No, grazie»</h2>
 <ul>
 <li>Il gioco parte con tutte le statistiche disattivate.</li>
@@ -716,6 +797,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li>Se scegli «No, grazie» (sulla scheda della domanda, o più tardi nelle Impostazioni), le statistiche si fermano subito, i rapporti ancora in attesa sul dispositivo vengono cancellati e non viene conservato altro.</li>
 <li>Chiudere la scheda senza rispondere non decide nulla; il gioco lo chiederà di nuovo in una sessione successiva.</li>
 <li>Questa domanda riguarda solo le statistiche. Gli annunci hanno le loro scelte (punto 2).</li>
+<li>Fuori dall’Europa, i conteggi anonimi del punto 4-bis vengono inviati qualunque sia la tua risposta: nulla in essi ti identifica.</li>
 </ul>
 
 <h2>6. Cambia idea quando vuoi</h2>
@@ -731,11 +813,13 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li><strong>Analytics:</strong> i dati dettagliati degli eventi sono conservati per 2 mesi, poi cancellati. I report aggregati (totali come «numero di giocatori arrivati al livello 10») non contengono identificatori e possono essere conservati più a lungo.</li>
 <li><strong>Crashlytics:</strong> i rapporti sugli arresti anomali e i loro identificatori sono conservati per 90 giorni.</li>
 <li><strong>Annunci:</strong> Google conserva i dati raccolti dal suo servizio pubblicitario secondo le proprie regole di conservazione (link sotto). Unity Ads conserva i suoi secondo la propria informativa (link al punto 2).</li>
+<li><strong>Conteggi anonimi</strong> (punto 4-bis): totali giornalieri senza identificativo, conservati finché il gioco è pubblicato.</li>
 </ul>
 <p>Dire no ferma ogni nuova statistica; ciò che è già stato inviato segue questi periodi. Poiché questi dati non contengono né nome né recapiti, di solito non possiamo sapere quali sono i tuoi. Se vuoi che proviamo a cancellarli, scrivici (vedi Contatti).</p>
 
 <h2>8. Chi tratta i dati, e dove</h2>
 <p><strong>Statistiche:</strong> Google le tratta per nostro conto, come fornitore di servizi («responsabile del trattamento»), secondo i termini di Firebase e i relativi termini sul trattamento e la sicurezza dei dati. Abbiamo disattivato i segnali pubblicitari in Firebase: le tue statistiche non sono mai collegate agli annunci.</p>
+<p><strong>Conteggi anonimi:</strong> conservati nel nostro database su Google Cloud Firestore (punto 4-bis), che Google ospita per noi.</p>
 <p><strong>Annunci:</strong> Google riceve i dati descritti al punto 2 e li usa per pubblicità, misurazione e prevenzione delle frodi secondo le proprie norme, incluse le norme sul consenso degli utenti dell’UE. Unity Ads (Unity Technologies) riceve i dati descritti al punto 2 e li usa secondo la propria informativa; può trattarli fuori dall’UE, in particolare negli Stati Uniti. <strong>Acquisti:</strong> Google Play gestisce i pagamenti.</p>
 <p>I dati sono crittografati in transito e possono essere trattati in qualsiasi paese in cui Google ha strutture, con le garanzie previste dai termini di Google. Non condividiamo dati con nessuno al di fuori di questi servizi di Google e di Unity Ads, la rete pubblicitaria indicata al punto 2, e non li vendiamo mai.</p>
 <p>Per saperne di più: <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Privacy e sicurezza in Firebase</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=it" rel="noopener noreferrer">Come Google utilizza le informazioni delle app che usano i suoi servizi</a> · <a href="https://policies.google.com/technologies/retention?hl=it" rel="noopener noreferrer">Come Google conserva i dati</a> · <a href="https://policies.google.com/privacy?hl=it" rel="noopener noreferrer">Norme sulla privacy di Google</a></p>
@@ -762,7 +846,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== 日本語 -->
 <section id="ja" lang="ja">
 <h1>Acorn Crew — プライバシーポリシー</h1>
-<p class="date">施行日：2026年11月28日</p>
+<p class="date">施行日：2026年12月7日</p>
 <p><strong>Acorn Crew</strong>（Android パッケージ <code>com.goodapps.acorncrew</code>）は、GoodApps Studio（以下「当社」）が配信するパズルゲームです。このページでは、ゲームが端末に保存するもの、送信するものとその送信先、そしてあなたが選べることを、わかりやすく説明します。</p>
 
 <div class="short">
@@ -772,6 +856,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li>このゲームには <strong>Google AdMob が配信する広告</strong>があります。自分で選んで見る動画（レベル5から）と、レベル15からは一部のレベルの合間に表示される全画面広告です。Google の広告サービスと、それを通じて入札するネットワーク（Unity Ads）は、IP アドレス、広告の操作、技術データ、端末の<strong>広告 ID</strong> を受け取ります。法律で必要な地域（EU、英国、スイスなど）では、まず <strong>Google の同意フォーム</strong>が表示され、設定 →<strong>「広告の設定」</strong>からいつでも開き直せます。</li>
 <li><strong>アプリ内購入</strong>（「広告なし」など）は任意で、<strong>Google Play</strong> が処理します。当社が支払い情報を見ることはありません。</li>
 <li>プレイ統計とクラッシュレポートは、<strong>「はい、協力する」を選んだ場合にのみ</strong> Google Firebase に送信されます。広告 ID は含まれず、広告には一切使われません。</li>
+<li><strong>ヨーロッパ以外</strong>では、回答にかかわらず、ゲームは<strong>3つの匿名カウント</strong>（初めてゲームを開いた、レベル1を始めた、レベル1をクリアした）にそれぞれ1を加えます。識別子は一切含まれず、何人のプレイヤーが始めたかはわかっても、誰なのかはわかりません（第4-2項）。</li>
 <li>名前、メールアドレス、連絡先は一切扱いません。データを販売することはありません。</li>
 </ul>
 </div>
@@ -814,6 +899,16 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p><strong>統計のために収集しないもの：</strong>名前、メールアドレス、電話番号、連絡先、写真やファイル、正確な位置情報、広告 ID、Android ID、支払い情報、入力した文字。</p>
 <p><strong>目的：</strong>バグやクラッシュの修正、レベルの難易度調整、ゲームのどこが楽しまれているかの把握のためです。これらのデータを広告やプロファイリングに使うことはなく、販売することもありません。<strong>法的根拠：</strong>あなたの同意（GDPR 第6条1項(a)）。</p>
 
+<h2>4-2. 始めたときの匿名カウント（ヨーロッパ以外、Android）</h2>
+<p>ゲームが正しく開くか、最初のレベルがうまく遊べるかを知るため、ゲームは3つのタイミングでカウントに1を加えます。最初の起動（あなたのゲームデータを作る起動）、その起動中にレベル1を始めたとき、そしてレベル1を初めてクリアしたときです。統計の質問への回答にかかわらず、それぞれ1回だけ、1回のリクエストで送られます。</p>
+<ul>
+<li><strong>送られるもの：</strong>日付（UTC）、タイミング、ゲームのバージョン、スマートフォンのタイムゾーンから読み取った国（モロッコ、フィリピン、または「その他」）。それ以外は何も送りません。</li>
+<li><strong>識別子なし：</strong>プレイヤー、インストール、端末の識別子も、広告IDも、名前も送りません。このカウントのために端末に何かを書き込んだり読み取ったりすることはなく、リクエストの間に何も残しません。</li>
+<li><strong>合計だけ：</strong>リクエストは、Google Cloud Firestore 上にある当社のカウント用データベースに届き、同じ日のすべてのプレイヤーに共通の合計に1を加えるだけです。どの通信とも同じく、送信中にあなたのIPアドレスはGoogleのサーバーを通りますが、当社は記録せず、カウントと一緒に保存されることもありません。</li>
+<li><strong>ヨーロッパでは送らない：</strong>スマートフォンのタイムゾーンがEU、EEA、イギリス、スイスにある場合、または読み取れない場合は、何も送りません。</li>
+<li>このカウントは、第4項の統計や広告と結びつけられることはありません。誰も指し示さないため、あなたと結びつけられる情報は含まれていません。ゲームが公開されている間、保存します。</li>
+</ul>
+
 <h2>5. 回答する前と「いいえ」を選んだ後</h2>
 <ul>
 <li>ゲームはすべての統計がオフの状態で起動します。</li>
@@ -821,6 +916,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li>「いいえ」を選ぶと（質問カードで、または後で設定から）、統計はすぐに停止し、端末で送信待ちのクラッシュレポートは削除され、それ以降は何も保存されません。</li>
 <li>回答せずにカードを閉じた場合は何も決まりません。後のセッションで改めてお聞きします。</li>
 <li>この質問は統計だけに関するものです。広告には別の選択があります（第2項）。</li>
+<li>ヨーロッパ以外では、第4-2項の匿名カウントは回答にかかわらず送られます。あなたを特定する情報は含まれていません。</li>
 </ul>
 
 <h2>6. いつでも考えを変えられます</h2>
@@ -836,11 +932,13 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li><strong>Analytics：</strong>詳細なイベントデータは2か月間保存された後、削除されます。集計レポート（「レベル10に到達したプレイヤー数」などの合計）には識別子が含まれず、より長く保存されることがあります。</li>
 <li><strong>Crashlytics：</strong>クラッシュレポートとその識別子は90日間保存されます。</li>
 <li><strong>広告：</strong>Google は広告サービスが収集したデータを、Google 自身の保存ルールに従って保存します（下のリンク）。Unity Ads は、同社のポリシー（第2項のリンク）に従ってデータを保存します。</li>
+<li><strong>匿名カウント</strong>（第4-2項）：識別子のない1日ごとの合計で、ゲームが公開されている間保存します。</li>
 </ul>
 <p>「いいえ」を選ぶと新たな統計は止まり、送信済みのものは上記の期間に従います。これらのデータには名前も連絡先も含まれないため、通常どれがあなたのデータか当社にはわかりません。削除を試みてほしい場合は、ご連絡ください（お問い合わせ参照）。</p>
 
 <h2>8. データを処理する者と場所</h2>
 <p><strong>統計：</strong>Google が当社の委託先（「データ処理者」）として、Firebase の規約とそのデータ処理・セキュリティ条項に基づいて処理します。当社は Firebase の広告シグナルをオフにしています。あなたの統計が広告と結び付けられることはありません。</p>
+<p><strong>匿名カウント：</strong>当社の Google Cloud Firestore データベース（第4-2項）に保存され、Googleが当社のためにホストしています。</p>
 <p><strong>広告：</strong>Google は第2項のデータを受け取り、EU ユーザーの同意ポリシーを含む Google 自身のポリシーに基づき、広告、効果測定、不正防止に使用します。Unity Ads（Unity Technologies）は第2項のデータを受け取り、同社のポリシーに基づいて使用します。EU 外、特に米国で処理されることがあります。<strong>購入：</strong>支払いは Google Play が処理します。</p>
 <p>データは通信時に暗号化され、Google の規約に定める保護措置のもと、Google が施設を持つどの国でも処理される可能性があります。当社はこれらの Google のサービスと第2項の広告ネットワーク（Unity Ads）以外にデータを共有せず、販売することもありません。</p>
 <p>詳しくは：<a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Firebase のプライバシーとセキュリティ</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=ja" rel="noopener noreferrer">Google のサービスを使用するアプリから収集した情報の Google による使用</a> · <a href="https://policies.google.com/technologies/retention?hl=ja" rel="noopener noreferrer">Google のデータ保持</a> · <a href="https://policies.google.com/privacy?hl=ja" rel="noopener noreferrer">Google プライバシー ポリシー</a></p>
@@ -867,7 +965,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== 한국어 -->
 <section id="ko" lang="ko">
 <h1>Acorn Crew — 개인정보 처리방침</h1>
-<p class="date">시행일: 2026년 11월 28일</p>
+<p class="date">시행일: 2026년 12월 7일</p>
 <p><strong>Acorn Crew</strong>(Android 패키지 <code>com.goodapps.acorncrew</code>)는 GoodApps Studio(이하 “당사”)가 배포하는 퍼즐 게임입니다. 이 페이지는 게임이 기기에 저장하는 것, 보내는 것과 받는 곳, 그리고 여러분이 선택할 수 있는 것을 쉬운 말로 설명합니다.</p>
 
 <div class="short">
@@ -877,6 +975,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li>이 게임에는 <strong>Google AdMob이 제공하는 광고</strong>가 있습니다. 직접 선택해서 보는 동영상(레벨 5부터)과, 레벨 15부터 일부 레벨 사이에 나오는 전면 광고입니다. Google 광고 서비스와 이를 통해 입찰하는 네트워크(Unity Ads)는 IP 주소, 광고와의 상호작용, 기술 데이터, 기기의 <strong>광고 ID</strong>를 받습니다. 법이 요구하는 곳(EU, 영국, 스위스 등)에서는 <strong>Google 동의 양식</strong>이 먼저 묻고, 설정 → <strong>“광고 설정”</strong>에서 다시 열 수 있습니다.</li>
 <li><strong>인앱 구매</strong>(“광고 없이” 등)는 선택 사항이며 <strong>Google Play</strong>가 처리합니다. 당사는 결제 정보를 절대 보지 않습니다.</li>
 <li>플레이 통계와 비정상 종료 보고서는 <strong>“네, 좋아요”를 선택한 경우에만</strong> Google Firebase로 전송됩니다. 광고 ID는 절대 포함되지 않고, 광고에 절대 쓰이지 않습니다.</li>
+<li><strong>유럽 이외 지역</strong>에서는 답변과 상관없이 게임이 <strong>익명 카운트 3개</strong>(처음으로 게임을 엶, 레벨 1 시작, 레벨 1 클리어)에 각각 1을 더합니다. 식별자는 전혀 없으며, 몇 명이 시작했는지는 알려 주지만 누구인지는 알려 주지 않습니다(4-2항).</li>
 <li>이름, 이메일, 연락처는 절대 다루지 않습니다. 데이터를 판매하지 않습니다.</li>
 </ul>
 </div>
@@ -919,6 +1018,16 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p><strong>통계를 위해 절대 수집하지 않는 것:</strong> 이름, 이메일 주소, 전화번호, 연락처, 사진이나 파일, 정확한 위치, 광고 ID, Android ID, 결제 정보, 입력한 내용.</p>
 <p><strong>목적:</strong> 버그와 비정상 종료 수정, 레벨 난이도 조정, 게임의 어떤 부분이 사랑받는지 파악. 이 데이터는 광고나 프로파일링에 쓰이지 않으며 절대 판매되지 않습니다. <strong>법적 근거:</strong> 여러분의 동의(GDPR 제6조 제1항 (a)).</p>
 
+<h2>4-2. 시작 단계의 익명 카운트 (유럽 이외 지역, Android)</h2>
+<p>게임이 제대로 열리는지, 첫 레벨이 잘 되는지 알기 위해 게임은 세 순간에 카운트에 1을 더합니다. 첫 실행(게임 데이터를 만드는 실행), 그 실행 중 레벨 1 시작, 그리고 레벨 1 첫 클리어입니다. 통계 질문에 어떻게 답하든 각 순간은 한 번씩, 요청 하나로 보내집니다.</p>
+<ul>
+<li><strong>보내는 것:</strong> 날짜(UTC), 순간, 게임 버전, 그리고 휴대폰의 시간대에서 읽은 국가(모로코, 필리핀 또는 “기타”). 그 밖에는 아무것도 보내지 않습니다.</li>
+<li><strong>식별자 없음:</strong> 플레이어·설치·기기 식별자, 광고 ID, 이름을 보내지 않습니다. 이 카운트를 위해 기기에 아무것도 쓰거나 읽지 않으며, 요청 사이에 아무것도 보관하지 않습니다.</li>
+<li><strong>합계만:</strong> 요청은 Google Cloud Firestore에 있는 저희 카운트 데이터베이스로 가며, 같은 날 모든 플레이어에게 공통인 합계에 1을 더할 뿐입니다. 모든 연결과 마찬가지로 전송 중에 IP 주소가 Google 서버를 거치지만, 저희는 이를 기록하지 않으며 카운트와 함께 저장되지도 않습니다.</li>
+<li><strong>유럽에서는 보내지 않음:</strong> 휴대폰의 시간대가 EU, EEA, 영국, 스위스에 있거나 읽을 수 없으면 아무것도 보내지 않습니다.</li>
+<li>이 카운트는 4항의 통계나 광고와 연결되지 않습니다. 누구도 가리키지 않으므로 여러분과 연결할 수 있는 내용이 없습니다. 게임이 출시되어 있는 동안 보관합니다.</li>
+</ul>
+
 <h2>5. 답하기 전, 그리고 “아니요” 이후</h2>
 <ul>
 <li>게임은 모든 통계가 꺼진 상태로 시작합니다.</li>
@@ -926,6 +1035,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li>“아니요”를 선택하면(질문 카드에서, 또는 나중에 설정에서) 통계가 즉시 멈추고, 기기에서 전송 대기 중인 비정상 종료 보고서는 삭제되며, 더 이상 아무것도 보관하지 않습니다.</li>
 <li>답하지 않고 카드를 닫으면 아무것도 결정되지 않으며, 다음 세션에서 다시 묻습니다.</li>
 <li>이 질문은 통계에 관한 것뿐입니다. 광고는 별도의 선택이 있습니다(2항).</li>
+<li>유럽 이외 지역에서는 4-2항의 익명 카운트가 답변과 상관없이 보내집니다. 여러분을 식별하는 내용은 없습니다.</li>
 </ul>
 
 <h2>6. 언제든지 마음을 바꿀 수 있습니다</h2>
@@ -941,11 +1051,13 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li><strong>Analytics:</strong> 상세 이벤트 데이터는 2개월 동안 보관한 뒤 삭제합니다. 집계 보고서(“레벨 10에 도달한 플레이어 수” 같은 합계)에는 식별자가 없으며 더 오래 보관될 수 있습니다.</li>
 <li><strong>Crashlytics:</strong> 비정상 종료 보고서와 그 식별자는 90일 동안 보관합니다.</li>
 <li><strong>광고:</strong> Google은 광고 서비스가 수집한 데이터를 Google 자체 보관 규칙에 따라 보관합니다(아래 링크). Unity Ads는 자체 정책(2항의 링크)에 따라 데이터를 보관합니다.</li>
+<li><strong>익명 카운트</strong>(4-2항): 식별자 없는 하루 단위 합계로, 게임이 출시되어 있는 동안 보관합니다.</li>
 </ul>
 <p>“아니요”를 고르면 새로운 통계는 멈추고, 이미 보낸 데이터는 위 기간을 따릅니다. 이 데이터에는 이름이나 연락처가 없어서 보통 어떤 데이터가 여러분의 것인지 알 수 없습니다. 삭제를 시도해 주길 원하시면 연락해 주세요(문의 참조).</p>
 
 <h2>8. 데이터를 처리하는 곳</h2>
 <p><strong>통계:</strong> Google이 당사를 대신해 서비스 제공자(“처리자”)로서 Firebase 약관과 그 데이터 처리·보안 약관에 따라 처리합니다. 당사는 Firebase의 광고 신호를 꺼 두었습니다. 여러분의 통계는 광고와 절대 연결되지 않습니다.</p>
+<p><strong>익명 카운트:</strong> 저희의 Google Cloud Firestore 데이터베이스(4-2항)에 저장되며, Google이 저희를 위해 호스팅합니다.</p>
 <p><strong>광고:</strong> Google은 2항의 데이터를 받아, EU 사용자 동의 정책을 포함한 Google 자체 정책에 따라 광고, 측정, 부정행위 방지에 사용합니다. Unity Ads(Unity Technologies)는 2항의 데이터를 받아 자체 정책에 따라 사용하며, EU 밖, 특히 미국에서 처리할 수 있습니다. <strong>구매:</strong> 결제는 Google Play가 처리합니다.</p>
 <p>데이터는 전송 중 암호화되며, Google 약관에 정한 보호 조치에 따라 Google이 시설을 둔 어느 나라에서든 처리될 수 있습니다. 당사는 이러한 Google 서비스와 2항의 광고 네트워크(Unity Ads) 외에는 누구와도 데이터를 공유하지 않으며, 절대 판매하지 않습니다.</p>
 <p>자세히: <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Firebase의 개인정보 보호 및 보안</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=ko" rel="noopener noreferrer">Google 서비스를 사용하는 앱의 정보를 Google이 사용하는 방법</a> · <a href="https://policies.google.com/technologies/retention?hl=ko" rel="noopener noreferrer">Google의 데이터 보관 방법</a> · <a href="https://policies.google.com/privacy?hl=ko" rel="noopener noreferrer">Google 개인정보처리방침</a></p>
@@ -972,7 +1084,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <!-- ============================================================== 繁體中文（台灣） -->
 <section id="zh-TW" lang="zh-TW">
 <h1>Acorn Crew — 隱私權政策</h1>
-<p class="date">生效日期：2026 年 11 月 28 日</p>
+<p class="date">生效日期：2026 年 12 月 7 日</p>
 <p><strong>Acorn Crew</strong>（Android 套件 <code>com.goodapps.acorncrew</code>）是由 GoodApps Studio（以下稱「我們」）發行的益智遊戲。本頁以淺白的文字說明：遊戲在你的裝置上保存什麼、傳送什麼、傳給誰，以及你可以做哪些選擇。</p>
 
 <div class="short">
@@ -982,6 +1094,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li>遊戲中有<strong>由 Google AdMob 提供的廣告</strong>：你自己選擇觀看的影片（第 5 關起），以及從第 15 關起，在部分關卡之間出現的全螢幕廣告。Google 的廣告服務，以及透過它出價的聯播網（Unity Ads），會收到你的 IP 位址、你與廣告的互動、技術資料，以及裝置的<strong>廣告 ID</strong>。在法律要求的地區（歐盟、英國、瑞士等），會先出現 <strong>Google 的同意表單</strong>，你也可以在「設定」→<strong>「廣告選項」</strong>重新開啟。</li>
 <li><strong>應用程式內購買</strong>（例如「免廣告」）完全自由選擇，由 <strong>Google Play</strong> 處理。我們永遠看不到你的付款資料。</li>
 <li>遊戲統計與當機報告<strong>只有在你選擇「好，我願意」時</strong>才會傳送到 Google Firebase。其中絕不包含你的廣告 ID，也絕不用於廣告。</li>
+<li><strong>在歐洲以外</strong>，無論你怎麼回答，遊戲也會在<strong>三個匿名計數</strong>（第一次開啟遊戲、開始第 1 關、過了第 1 關）各加 1。計數不含任何識別碼：只告訴我們有多少玩家開始玩，從不告訴我們是誰（第 4-1 點）。</li>
 <li>絕不蒐集你的姓名、電子郵件或聯絡人。我們絕不販售資料。</li>
 </ul>
 </div>
@@ -1024,6 +1137,16 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <p><strong>統計絕不蒐集：</strong>你的姓名、電子郵件地址、電話號碼、聯絡人、照片或檔案、精確位置、廣告 ID、Android ID、付款資料，或你輸入的任何內容。</p>
 <p><strong>目的：</strong>修正錯誤與當機、調整關卡難度，並了解玩家喜歡遊戲的哪些部分。這些資料不用於廣告或建立個人檔案，也絕不販售。<strong>法律依據：</strong>你的同意（GDPR 第 6 條第 1 項 (a) 款）。</p>
 
+<h2>4-1. 開始時的匿名計數（歐洲以外，Android）</h2>
+<p>為了知道遊戲能不能順利開啟、第一關是否正常，遊戲會在三個時刻把計數加 1：第一次啟動（建立你的遊戲進度的那一次）、在那次啟動中開始第 1 關，以及第一次過了第 1 關。無論你對統計問題怎麼回答，每個時刻只送出一次，只用一個請求。</p>
+<ul>
+<li><strong>送出的內容：</strong>日期（UTC）、時刻、遊戲版本，以及從手機時區讀出的國家：摩洛哥、菲律賓或「其他」。沒有別的。</li>
+<li><strong>沒有識別碼：</strong>沒有玩家、安裝或裝置的識別碼，沒有廣告 ID，也沒有姓名。為了這些計數，不會在你的裝置上寫入或讀取任何東西，兩次請求之間也不保留任何東西。</li>
+<li><strong>只有總數：</strong>請求會送到我們自己的計數資料庫，架在 Google Cloud Firestore 上，它只會在同一天所有玩家共用的總數上加 1。和任何連線一樣，傳送時你的 IP 位址會經過 Google 的伺服器；我們不會記錄它，它也不會和計數一起保存。</li>
+<li><strong>歐洲不送：</strong>如果手機的時區在歐盟、歐洲經濟區、英國或瑞士，或讀不到時區，就什麼都不送。</li>
+<li>這些計數從不和第 4 點的統計或廣告連結。因為它們不指向任何人，裡面沒有能和你連結的內容；遊戲上架期間我們會保留它們。</li>
+</ul>
+
 <h2>5. 回答之前，以及選擇「不用了」之後</h2>
 <ul>
 <li>遊戲啟動時，所有統計都是關閉的。</li>
@@ -1031,6 +1154,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li>如果你選擇「不用了」（在問題卡片上，或之後在設定中），統計會立即停止，裝置上尚待傳送的當機報告會被刪除，之後不再保存任何資料。</li>
 <li>不回答就關閉卡片，不代表任何決定；遊戲會在之後的工作階段再問一次。</li>
 <li>這個問題只與統計有關。廣告有自己的選項（第 2 點）。</li>
+<li>在歐洲以外，第 4-1 點的匿名計數無論你怎麼回答都會送出：裡面沒有能認出你的內容。</li>
 </ul>
 
 <h2>6. 隨時改變心意</h2>
@@ -1046,11 +1170,13 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 <li><strong>Analytics：</strong>詳細的事件資料保存 2 個月後刪除。彙總報表（例如「到達第 10 關的玩家人數」這類總數）不含任何識別碼，可能保存較久。</li>
 <li><strong>Crashlytics：</strong>當機報告及其識別碼保存 90 天。</li>
 <li><strong>廣告：</strong>Google 依其自身的保存規則保存廣告服務蒐集的資料（連結見下方）。Unity Ads 依其自身的政策（連結見第 2 點）保存其資料。</li>
+<li><strong>匿名計數</strong>（第 4-1 點）：不含識別碼的每日總數，遊戲上架期間保留。</li>
 </ul>
 <p>選擇「不用了」會停止任何新的統計；已傳送的資料依上述期限處理。由於這些資料不含姓名或聯絡方式，我們通常無法分辨哪些是你的資料。如果你希望我們嘗試刪除，請與我們聯絡（見「聯絡我們」）。</p>
 
 <h2>8. 誰處理資料，在哪裡處理</h2>
 <p><strong>統計：</strong>Google 以服務供應商（「資料處理者」）的身分代表我們處理，依循 Firebase 條款及其資料處理與安全條款。我們已關閉 Firebase 中的廣告信號：你的統計絕不會與廣告連結。</p>
+<p><strong>匿名計數：</strong>存在我們自己的 Google Cloud Firestore 資料庫（第 4-1 點），由 Google 代我們託管。</p>
 <p><strong>廣告：</strong>Google 會收到第 2 點所述的資料，並依其自身政策（包括歐盟使用者同意政策）用於廣告、成效評估與防範詐欺。Unity Ads（Unity Technologies）會收到第 2 點所述的資料，並依其自身的政策使用，可能在歐盟以外、特別是美國處理。<strong>購買：</strong>付款由 Google Play 處理。</p>
 <p>資料在傳輸時會加密，並可能在 Google 設有設施的任何國家處理，適用 Google 條款所訂的保護措施。除了這些 Google 服務與第 2 點所列的廣告聯播網（Unity Ads），我們不與任何人分享資料，也絕不販售資料。</p>
 <p>更多資訊：<a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Firebase 的隱私權與安全性</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=zh-TW" rel="noopener noreferrer">Google 如何使用採用其服務的應用程式所提供的資訊</a> · <a href="https://policies.google.com/technologies/retention?hl=zh-TW" rel="noopener noreferrer">Google 如何保留資料</a> · <a href="https://policies.google.com/privacy?hl=zh-TW" rel="noopener noreferrer">Google 隱私權政策</a></p>
@@ -1076,7 +1202,7 @@ footer{color:var(--mute);font-size:.85rem;padding-top:2rem;padding-bottom:2.5rem
 
 </main>
 <footer>
-<p>Acorn Crew · <code>com.goodapps.acorncrew</code> · GoodApps Studio · 2026-11-28</p>
+<p>Acorn Crew · <code>com.goodapps.acorncrew</code> · GoodApps Studio · 2026-12-07</p>
 </footer>
 <script>
 (function () {
